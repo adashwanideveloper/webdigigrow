@@ -3,6 +3,7 @@ import BlogGrid from "@/components/blocks/BlogGrid";
 import ContactBlock from "@/components/blocks/ContactBlock";
 import Faq from "@/components/blocks/Faq";
 import BuildPicker from "@/components/home/BuildPicker";
+import Showcase from "@/components/home/Showcase";
 import { HeroDecor, ProcessFlow, WorldReach } from "@/components/home/HomeGraphics";
 import Icon from "@/components/ui/Icon";
 import { blogPosts } from "@/data/blogPosts";
@@ -360,6 +361,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <Showcase />
 
       {/* ---------- 3. Website development ---------- */}
       <section className="hp-section" id="website-development">

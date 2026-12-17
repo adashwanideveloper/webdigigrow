@@ -1118,6 +1118,564 @@ em.is-amber {
   background: #8430ce;
 }
 
+/* ---------- 2b. Showcase: big picture tiles ---------- */
+
+.hp-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.hp-bento__tile {
+  --bg: var(--blue-tint);
+  --ink: var(--hp-ink);
+  --accent: var(--blue);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 440px;
+  overflow: hidden;
+  border-radius: 32px;
+  background: var(--bg);
+  color: var(--ink);
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+}
+
+.hp-bento__tile:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 34px 60px -36px rgba(16, 40, 90, 0.55);
+}
+
+.hp-bento__tile--apps {
+  grid-column: span 7;
+  --bg: #0b57d0;
+  --ink: #fff;
+  --accent: #fff;
+}
+
+.hp-bento__tile--web {
+  grid-column: span 5;
+  --bg: #e6f4ea;
+  --accent: #137333;
+}
+
+.hp-bento__tile--crm,
+.hp-bento__tile--store,
+.hp-bento__tile--auto {
+  grid-column: span 4;
+  min-height: 400px;
+}
+
+.hp-bento__tile--crm {
+  --bg: #fef3d0;
+  --accent: #8a5a00;
+}
+
+.hp-bento__tile--store {
+  --bg: #f3e8fd;
+  --accent: #7627bb;
+}
+
+.hp-bento__tile--auto {
+  --bg: #e4f7fb;
+  --accent: #00676e;
+}
+
+.hp-bento__text {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 34px 34px 0;
+}
+
+.hp-bento__text small {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0.9;
+}
+
+.hp-bento__text strong {
+  max-width: 18ch;
+  font-size: clamp(24px, 2.3vw, 32px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.hp-bento__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.hp-bento__go svg {
+  transition: transform 0.3s var(--ease);
+}
+
+.hp-bento__tile:hover .hp-bento__go svg {
+  transform: translateX(4px);
+}
+
+.hp-bento__art {
+  position: relative;
+  flex: 1;
+  margin-top: 24px;
+  transition: transform 0.6s var(--ease);
+}
+
+.hp-bento__tile:hover .hp-bento__art {
+  transform: translateY(-8px);
+}
+
+/* Three phones fanned out. */
+.hp-phones {
+  min-height: 250px;
+}
+
+.hp-mini-phone {
+  position: absolute;
+  bottom: -40px;
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  width: 200px;
+  height: 290px;
+  padding: 26px 12px 12px;
+  border: 6px solid #10213f;
+  border-radius: 34px;
+  background: #fff;
+  color: var(--hp-ink);
+  box-shadow: 0 30px 50px -24px rgba(0, 0, 0, 0.5);
+  transition: transform 0.6s var(--ease);
+}
+
+.hp-mini-phone__notch {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 60px;
+  height: 12px;
+  margin-left: -30px;
+  border-radius: 999px;
+  background: #10213f;
+}
+
+.hp-mini-phone strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.hp-mini-phone__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 12px;
+}
+
+.hp-mini-phone__row i {
+  font-style: normal;
+  font-weight: 600;
+}
+
+.hp-mini-phone__row em {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.hp-mini-phone__btn {
+  margin-top: 4px;
+  padding: 9px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.hp-mini-phone--0 {
+  left: 8%;
+  transform: rotate(-9deg) translateY(30px);
+}
+
+.hp-mini-phone--1 {
+  left: 50%;
+  z-index: 2;
+  margin-left: -100px;
+}
+
+.hp-mini-phone--1 .hp-mini-phone__btn {
+  background: var(--green);
+}
+
+.hp-mini-phone--2 {
+  right: 8%;
+  transform: rotate(9deg) translateY(30px);
+}
+
+.hp-bento__tile:hover .hp-mini-phone--0 {
+  transform: rotate(-13deg) translate(-14px, 18px);
+}
+
+.hp-bento__tile:hover .hp-mini-phone--2 {
+  transform: rotate(13deg) translate(14px, 18px);
+}
+
+/* Laptop with a website on screen. */
+.hp-laptop {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  padding: 0 24px 34px;
+}
+
+.hp-laptop__screen {
+  display: grid;
+  gap: 10px;
+  width: min(100%, 380px);
+  padding: 12px 14px 16px;
+  border: 8px solid #10213f;
+  border-bottom-width: 12px;
+  border-radius: 16px 16px 6px 6px;
+  background: #fff;
+}
+
+.hp-laptop__bar {
+  display: flex;
+  gap: 5px;
+}
+
+.hp-laptop__bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f28b82;
+}
+
+.hp-laptop__bar i:nth-child(2) {
+  background: #fdd663;
+}
+
+.hp-laptop__bar i:nth-child(3) {
+  background: #81c995;
+}
+
+.hp-laptop__hero {
+  display: grid;
+  gap: 7px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--green-tint);
+}
+
+.hp-laptop__hero b {
+  width: 80%;
+  height: 12px;
+  border-radius: 4px;
+  background: #137333;
+}
+
+.hp-laptop__hero b.short {
+  width: 55%;
+  background: #81c995;
+}
+
+.hp-laptop__hero span {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.hp-laptop__hero em {
+  width: 60px;
+  height: 18px;
+  border-radius: 999px;
+}
+
+.hp-laptop__hero em.is-blue {
+  background: var(--blue);
+}
+
+.hp-laptop__hero em.is-green {
+  background: var(--green);
+}
+
+.hp-laptop__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.hp-laptop__cards i {
+  height: 46px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.hp-laptop__base {
+  width: min(115%, 440px);
+  height: 14px;
+  border-radius: 0 0 14px 14px;
+  background: #c7d0dc;
+}
+
+.hp-laptop__badge {
+  position: absolute;
+  top: 0;
+  right: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  color: #137333;
+  box-shadow: 0 14px 28px -16px rgba(16, 40, 90, 0.5);
+  animation: hp-float-sm 4s ease-in-out infinite;
+}
+
+/* CRM board. */
+.hp-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px;
+  padding: 0 24px 28px;
+}
+
+.hp-board__col {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.hp-board__col small {
+  font-size: 12px;
+  font-weight: 700;
+  color: #8a5a00;
+}
+
+.hp-board__card {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 16px -12px rgba(16, 40, 90, 0.5);
+}
+
+.hp-board__card b {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--hp-ink);
+}
+
+.hp-board__card i {
+  width: 60%;
+  height: 6px;
+  border-radius: 999px;
+  background: #fbbc04;
+}
+
+.hp-board__card.is-1 i {
+  background: var(--blue);
+}
+
+.hp-board__card.is-2 i {
+  background: var(--green);
+}
+
+.hp-bento__tile:hover .hp-board__col:nth-child(2) .hp-board__card:first-of-type {
+  transform: translateX(10px) rotate(3deg);
+}
+
+.hp-board__card {
+  transition: transform 0.5s var(--ease);
+}
+
+/* Store product grid. */
+.hp-store {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: end;
+  gap: 12px;
+  padding: 0 28px 28px;
+}
+
+.hp-store__item {
+  display: grid;
+  gap: 7px;
+  padding: 10px;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.hp-store__item i {
+  height: 54px;
+  border-radius: 10px;
+  opacity: 0.85;
+}
+
+.hp-store__item b {
+  width: 70%;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.hp-store__item em {
+  width: 40%;
+  height: 7px;
+  border-radius: 999px;
+  background: #d7aefb;
+}
+
+.hp-store__cart {
+  position: absolute;
+  top: -6px;
+  right: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #8430ce;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  animation: hp-float-sm 3.6s ease-in-out infinite;
+}
+
+/* WhatsApp chat. */
+.hp-chat {
+  display: grid;
+  align-content: end;
+  gap: 10px;
+  padding: 0 28px 30px;
+}
+
+.hp-chat__msg {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--hp-ink);
+}
+
+.hp-chat__msg.is-in {
+  justify-self: start;
+  background: #fff;
+  border-bottom-left-radius: 4px;
+}
+
+.hp-chat__msg.is-out {
+  justify-self: end;
+  background: #d9fdd3;
+  border-bottom-right-radius: 4px;
+}
+
+.hp-chat__bot {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #00676e;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hp-bento-wrap .hp-chat__msg,
+.hp-bento-wrap .hp-store__item {
+  animation: hp-rise 0.7s var(--ease) both;
+}
+
+.hp-chat__msg:nth-child(2) {
+  animation-delay: 0.3s !important;
+}
+
+.hp-chat__msg:nth-child(3) {
+  animation-delay: 0.6s !important;
+}
+
+@media (max-width: 1100px) {
+  .hp-bento__tile--apps,
+  .hp-bento__tile--web {
+    grid-column: span 12;
+  }
+
+  .hp-bento__tile--crm,
+  .hp-bento__tile--store {
+    grid-column: span 6;
+  }
+
+  .hp-bento__tile--auto {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 700px) {
+  .hp-bento__tile--crm,
+  .hp-bento__tile--store {
+    grid-column: span 12;
+  }
+
+  .hp-bento__text {
+    padding: 26px 24px 0;
+  }
+
+  .hp-mini-phone {
+    width: 150px;
+    height: 240px;
+    padding: 22px 8px 8px;
+  }
+
+  .hp-mini-phone--1 {
+    margin-left: -75px;
+  }
+
+  .hp-mini-phone--0 {
+    left: -2%;
+  }
+
+  .hp-mini-phone--2 {
+    right: -2%;
+  }
+
+  .hp-mini-phone__row {
+    padding: 7px;
+    font-size: 10.5px;
+  }
+
+  .hp-mini-phone__row em {
+    font-size: 9.5px;
+    padding: 2px 5px;
+  }
+}
+
 /* ---------- 3–4. Website and application sections ---------- */
 
 .hp-pillar {
