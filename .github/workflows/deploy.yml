@@ -24,6 +24,9 @@ jobs:
           username: ${{ secrets.USERNAME }}
           key: ${{ secrets.SSH_KEY }}
           port: ${{ secrets.SSH_PORT || 22 }}
+          # The server sometimes takes longer than the default 30s to accept
+          # the connection; give it more time before failing the deploy.
+          timeout: 90s
           command_timeout: 15m
           # ssh-action v1 dropped `script_stop`; `set -e` below stops on the first error.
           script: |
