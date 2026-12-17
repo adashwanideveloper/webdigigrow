@@ -17,6 +17,7 @@ const routes = [
   { path: "/faq",                        priority: 0.7, changeFrequency: "monthly" },
   { path: "/blog",                       priority: 0.7, changeFrequency: "weekly"  },
   { path: "/contact",                    priority: 0.8, changeFrequency: "monthly" },
+  { path: "/get-a-quote",                priority: 0.7, changeFrequency: "monthly" },
   // Service pages — SEO-friendly slugs
   { path: "/website-development",        priority: 0.9, changeFrequency: "monthly" },
   { path: "/app-development",            priority: 0.9, changeFrequency: "monthly" },

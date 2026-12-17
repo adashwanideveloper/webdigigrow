@@ -2,7 +2,7 @@ import { business } from "./business";
 
 // Text for the Privacy Policy and Terms pages. Plain language, no street
 // address: WebDigiGrow is a service-area business.
-export const LEGAL_UPDATED = "11 December 2026";
+export const LEGAL_UPDATED = "17 December 2026";
 
 export const privacySections = [
   {
@@ -19,7 +19,7 @@ export const privacySections = [
     body: [
       "We only collect information that helps us reply to you and provide our services:",
       [
-        "Enquiry details you send us through a form on this website: your name, phone number, email address, the service you are interested in, your budget range, your message and the page you sent it from.",
+        "Enquiry details you send us through a form on this website: your name, phone number, email address, business name and city if you give them, the service you are interested in, your project details and timeline, your budget range, your message, the page you sent it from, and how you found our website (the first page you opened and whether you came from a search engine, an advert or another website). We keep this last detail only in your browser tab until you send a form.",
         "Messages and details you share when you call us, chat with us on WhatsApp or email us.",
         "Project information you give us once we work together, such as content, logins to accounts you ask us to set up, and business details needed for the work.",
         "Basic technical information, such as your IP address and the time you sent a form, which we use to limit repeated submissions and stop spam and abuse of our enquiry form.",

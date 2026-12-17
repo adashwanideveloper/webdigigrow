@@ -675,3 +675,355 @@
     padding: 18px 14px 14px;
   }
 }
+
+/* ---------- Project planner (/get-a-quote) ---------- */
+
+.pp-hero {
+  padding-bottom: 8px;
+}
+
+.pp-hero h1 {
+  max-width: 760px;
+}
+
+.pp-hero .hm-hero__lead {
+  max-width: 720px;
+}
+
+.pp-section {
+  padding-top: 32px;
+}
+
+.pp-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 32px;
+  align-items: start;
+}
+
+.pp-card {
+  padding: 32px;
+  border: 1px solid var(--line-2);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 24px 50px -36px rgba(20, 34, 72, 0.35);
+}
+
+.pp-progress {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.pp-progress li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.pp-progress li.is-current {
+  background: var(--blue-tint);
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.pp-progress li.is-done {
+  color: var(--ink-2);
+}
+
+.pp-progress__num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.is-current .pp-progress__num {
+  background: var(--blue);
+  color: #fff;
+}
+
+.is-done .pp-progress__num {
+  background: var(--green);
+  color: #fff;
+}
+
+.pp-step {
+  display: grid;
+  gap: 22px;
+}
+
+.pp-step[hidden] {
+  display: none;
+}
+
+.pp-step__head h2 {
+  margin: 0;
+  font-size: clamp(22px, 2.2vw, 28px);
+  outline: none;
+}
+
+.pp-step__head p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.pp-types {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pp-type {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 16px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.pp-type:hover {
+  border-color: var(--blue-soft);
+}
+
+.pp-type input,
+.pp-chip input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.pp-type__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--blue-tint);
+  color: var(--blue);
+}
+
+.pp-type strong {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pp-type small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.pp-type:has(input:checked) {
+  border-color: var(--blue);
+  background: var(--blue-tint);
+  box-shadow: 0 0 0 1px var(--blue) inset;
+}
+
+.pp-type:has(input:checked) .pp-type__icon {
+  background: var(--blue);
+  color: #fff;
+}
+
+.pp-type:has(input:focus-visible),
+.pp-chip:has(input:focus-visible) {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.pp-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pp-group legend,
+.pp-group > label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pp-chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.pp-chip span {
+  display: inline-block;
+  padding: 9px 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 14.5px;
+  color: var(--ink-2);
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.pp-chip:hover span {
+  border-color: var(--blue-soft);
+}
+
+.pp-chip input:checked + span {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+
+.pp-hint {
+  margin: -6px 0 0;
+  color: #b3261e;
+  font-size: 14.5px;
+}
+
+.pp-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.pp-form .form-note {
+  margin-top: 0;
+}
+
+.pp-aside {
+  display: grid;
+  gap: 18px;
+}
+
+.pp-next {
+  position: static;
+}
+
+.pp-next ol {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pp-next li {
+  display: flex;
+  gap: 12px;
+}
+
+.pp-next__num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pp-next strong {
+  display: block;
+  font-size: 15.5px;
+  color: var(--ink);
+}
+
+.pp-next small {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.pp-rating {
+  max-width: none;
+}
+
+.pp-talk {
+  display: grid;
+  gap: 10px;
+}
+
+.pp-talk p {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media (max-width: 1000px) {
+  .pp-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pp-types {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .pp-card {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+
+  .pp-types {
+    grid-template-columns: 1fr;
+  }
+
+  .pp-progress {
+    gap: 6px;
+  }
+
+  .pp-progress li {
+    justify-content: center;
+    padding: 8px 4px;
+  }
+
+  .pp-progress__label {
+    display: none;
+  }
+}
+
+.pp-link {
+  display: block;
+  margin-top: 12px;
+  text-align: center;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--blue);
+}
+
+.pp-link:hover {
+  text-decoration: underline;
+}

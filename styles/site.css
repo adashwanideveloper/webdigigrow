@@ -1154,3 +1154,22 @@
     bottom: calc(76px + env(safe-area-inset-bottom));
   }
 }
+
+/* Link from the quote dialog and contact form to the project planner. */
+.quote-dialog__planner,
+.contact__planner {
+  margin: 14px 0 0;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.quote-dialog__planner a,
+.contact__planner a {
+  font-weight: 500;
+  color: var(--blue);
+}
+
+.quote-dialog__planner a:hover,
+.contact__planner a:hover {
+  text-decoration: underline;
+}

@@ -3,13 +3,14 @@
 import { useEffect, useState, useTransition } from "react";
 import { submitEnquiry } from "@/app/actions/enquiry";
 import { business, whatsappLink } from "@/data/business";
+import { attributionFields } from "@/lib/attribution";
 import { track } from "@/lib/track";
 import Icon from "@/components/ui/Icon";
 
 // Wraps a form's fields (passed as children) and sends them to the
 // submitEnquiry Server Action. The submit is handled here rather than through
 // <form action>, so the visitor's typing is kept if validation fails.
-export default function EnquiryForm({ source, className = "", children }) {
+export default function EnquiryForm({ source, className = "", children, onSent }) {
   const [result, setResult] = useState(null);
   const [pending, startTransition] = useTransition();
   // When the form appeared in the browser; the server ignores submits faster
@@ -21,7 +22,8 @@ export default function EnquiryForm({ source, className = "", children }) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     formData.set("page", window.location.pathname);
-    const summary = [formData.get("name"), formData.get("service"), formData.get("message")]
+    for (const [key, value] of Object.entries(attributionFields())) if (value) formData.set(key, value);
+    const summary = [formData.get("name"), formData.getAll("service").join(", "), formData.get("message")]
       .filter(Boolean)
       .join(" | ");
 
@@ -29,7 +31,10 @@ export default function EnquiryForm({ source, className = "", children }) {
       try {
         const res = await submitEnquiry(formData);
         setResult({ ...res, summary });
-        if (res.ok) track("generate_lead", { form: source });
+        if (res.ok) {
+          track("generate_lead", { form: source });
+          onSent?.();
+        }
       } catch {
         setResult({ ok: false, error: "Something went wrong. Please WhatsApp or call us instead.", summary });
       }

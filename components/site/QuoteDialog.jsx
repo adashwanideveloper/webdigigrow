@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { usePathname } from "next/navigation";
@@ -77,6 +78,12 @@ export default function QuoteDialog() {
         <EnquiryForm key={formKey} source="quote-popup">
           <EnquiryFields idPrefix="qd" />
         </EnquiryForm>
+        <p className="quote-dialog__planner">
+          Not sure what you need?{" "}
+          <Link href="/get-a-quote" onClick={() => ref.current?.close()}>
+            Plan your project step by step
+          </Link>
+        </p>
         <div className="quote-dialog__alt">
           <span>Prefer to talk?</span>
           <a href={`tel:${business.phone}`}>

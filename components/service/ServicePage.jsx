@@ -17,6 +17,25 @@ import { services } from "@/data/services";
 // sx- pieces). Every section heading carries the page's search phrase, and
 // the content lives in data/servicePages/<slug>.js.
 
+// Which project planner option each page ticks (see /get-a-quote).
+const plannerType = {
+  "/website-development": "website",
+  "/ecommerce-website-development": "store",
+  "/app-development": "app",
+  "/android-app-development": "app",
+  "/ios-app-development": "app",
+  "/mvp-development": "app",
+  "/web-application-development": "webapp",
+  "/crm-development": "software",
+  "/custom-software-development": "software",
+  "/clinic-management-software": "software",
+  "/field-sales-tracking-app": "software",
+  "/dashboard-development": "dashboard",
+  "/ai-ml-automation": "automation",
+  "/whatsapp-business-api-automation": "automation",
+  "/digital-marketing-seo": "seo"
+};
+
 function Label({ children }) {
   return <span className="hm-label">{children}</span>;
 }
@@ -189,6 +208,9 @@ export default function ServicePage({ page }) {
             <button type="button" className="btn btn--grad btn--block" data-quote>
               Get a fixed quote
             </button>
+            <Link className="pp-link" href={plannerType[page.route] ? `/get-a-quote?type=${plannerType[page.route]}` : "/get-a-quote"}>
+              Or plan your project step by step
+            </Link>
           </aside>
         </div>
       </section>

@@ -85,15 +85,27 @@ async function sendEmail(entry) {
     auth: { user: SMTP_USER, pass: SMTP_PASS }
   });
 
+  // Planner answers and lead source appear only when present.
+  const optional = [
+    ["Company", entry.company],
+    ["City / country", entry.location],
+    ["Starting point", entry.stage],
+    ["Must-haves", entry.features],
+    ["Timeline", entry.timeline]
+  ].filter(([, v]) => v);
   const rows = [
     ["Name", entry.name],
     ["Phone", entry.phone],
     ["Email", entry.email || "-"],
     ["Service", entry.service || "-"],
     ["Budget", entry.budget || "-"],
+    ...optional,
     ["Message", entry.message || "-"],
     ["Form", entry.source],
-    ["Page", entry.page || "-"],
+    ["Sent from page", entry.page || "-"],
+    ["First page of visit", entry.landing || "-"],
+    ["Came from", entry.came_from || "-"],
+    ...(entry.campaign ? [["Campaign", entry.campaign]] : []),
     ["Time", entry.time]
   ];
 
@@ -121,11 +133,20 @@ export async function submitEnquiry(formData) {
     name: clean(formData.get("name"), 80),
     phone: clean(formData.get("phone"), 24),
     email: clean(formData.get("email"), 120),
-    service: clean(formData.get("service"), 80),
+    // The project planner allows several choices for these two.
+    service: clean(formData.getAll("service").join(", "), 160),
     budget: clean(formData.get("budget"), 60),
     message: clean(formData.get("message"), 2000),
+    company: clean(formData.get("company"), 100),
+    location: clean(formData.get("location"), 80),
+    stage: clean(formData.get("stage"), 80),
+    features: clean(formData.getAll("features").join(", "), 400),
+    timeline: clean(formData.get("timeline"), 60),
     source: clean(formData.get("source"), 40) || "website",
     page: clean(formData.get("page"), 200),
+    landing: clean(formData.get("landing"), 200),
+    came_from: clean(formData.get("came_from"), 120),
+    campaign: clean(formData.get("campaign"), 120),
     time: new Date().toISOString()
   };
 

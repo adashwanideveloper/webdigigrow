@@ -99,6 +99,11 @@ export function areaServedSchema() {
   return business.areaServed.map((name) => ({ "@type": COUNTRIES.has(name) ? "Country" : "City", name }));
 }
 
-export function whatsappLink(text = "Hello WebDigiGrow, I want to discuss a website or app project.") {
+// The message used when a WhatsApp button has no page-specific text. When a
+// visitor taps such a button, components/common/Analytics.jsx adds the page
+// they were reading, so each chat shows where it started.
+export const DEFAULT_WA_TEXT = "Hello WebDigiGrow, I want to discuss a website or app project.";
+
+export function whatsappLink(text = DEFAULT_WA_TEXT) {
   return `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(text)}`;
 }

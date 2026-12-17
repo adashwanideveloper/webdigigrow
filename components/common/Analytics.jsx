@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Script from "next/script";
+import { DEFAULT_WA_TEXT } from "@/data/business";
+import { captureVisit } from "@/lib/attribution";
 import { track } from "@/lib/track";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
@@ -11,7 +13,25 @@ const KEY = "wdg-cookie-consent";
 // Loads Google Analytics 4 only when NEXT_PUBLIC_GA_ID is set AND the visitor
 // has accepted analytics cookies (needed for visitors from the UK and EU under
 // GDPR, and good practice everywhere). Until then no analytics cookie is set.
-// Also records a conversion event for every call, WhatsApp and email click.
+// Also records a conversion event for every call, WhatsApp and email click,
+// notes how the visitor arrived (sent only with an enquiry they submit), and
+// adds the page topic to general WhatsApp messages.
+// A general WhatsApp button gets the heading of the page the visitor is on,
+// e.g. "...about your Business Dashboard Development page", so the chat
+// shows which page it came from. Buttons with their own message are left as
+// they are.
+function withPageTopic(link) {
+  try {
+    const url = new URL(link.href);
+    if (url.searchParams.get("text") !== DEFAULT_WA_TEXT) return;
+    const topic = (document.querySelector("h1")?.textContent || "").replace(/\s+/g, " ").trim().slice(0, 90);
+    if (!topic || window.location.pathname === "/") return;
+    // encodeURIComponent writes spaces as %20; WhatsApp can show "+" literally.
+    const text = `Hello WebDigiGrow, I was reading your "${topic}" page and want to discuss a project.`;
+    link.href = `${url.origin}${url.pathname}?text=${encodeURIComponent(text)}`;
+  } catch {}
+}
+
 export default function Analytics() {
   const [consent, setConsent] = useState(null); // null = not loaded yet
   const [open, setOpen] = useState(false);
@@ -32,12 +52,17 @@ export default function Analytics() {
   }, []);
 
   useEffect(() => {
+    captureVisit();
+
     function onClick(event) {
       const link = event.target.closest?.("a[href]");
       if (!link) return;
       const href = link.getAttribute("href") || "";
       if (href.startsWith("tel:")) track("click_call", { link_url: href });
-      else if (href.includes("wa.me/")) track("click_whatsapp", { link_url: href.split("?")[0] });
+      else if (href.includes("wa.me/")) {
+        withPageTopic(link);
+        track("click_whatsapp", { link_url: href.split("?")[0], page: window.location.pathname });
+      }
       else if (href.startsWith("mailto:")) track("click_email", { link_url: href });
     }
     document.addEventListener("click", onClick, { capture: true });

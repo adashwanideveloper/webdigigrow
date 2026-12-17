@@ -1,3 +1,4 @@
+import Link from "next/link";
 import EnquiryForm from "@/components/common/EnquiryForm";
 import EnquiryFields from "@/components/site/EnquiryFields";
 import Icon from "@/components/ui/Icon";
@@ -59,6 +60,9 @@ export default function ContactBlock({ id = "contact", heading = "Let's talk abo
           <EnquiryForm source={`${id}-section`}>
             <EnquiryFields idPrefix={id} />
           </EnquiryForm>
+          <p className="contact__planner">
+            Prefer a guided form? <Link href="/get-a-quote">Use the 2-minute project planner</Link>
+          </p>
         </div>
       </div>
     </section>

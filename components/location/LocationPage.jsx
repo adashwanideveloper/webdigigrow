@@ -415,6 +415,9 @@ export default function LocationPage({ page, hub = false }) {
             <button type="button" className="btn btn--grad btn--block" data-quote>
               Get a fixed quote
             </button>
+            <Link className="pp-link" href="/get-a-quote">
+              Or plan your project step by step
+            </Link>
           </aside>
         </div>
       </section>
