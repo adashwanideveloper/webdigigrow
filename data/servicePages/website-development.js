@@ -7,7 +7,7 @@ const websiteDevelopment = {
   serviceType: "Website design and development",
   tone: "blue",
   meta: {
-    title: "Website Development Company in Delhi, India | WebDigiGrow",
+    title: "Website Development Services in Delhi, India | WebDigiGrow",
     description:
       "Website development company in Delhi: business websites, e-commerce stores and web apps that load fast, rank on Google and bring enquiries. Fixed quote.",
     keywords: [
@@ -24,7 +24,7 @@ const websiteDevelopment = {
 
   hero: {
     kicker: "Website design & development · Delhi, India",
-    h1: "Website Development Company in Delhi",
+    h1: "Website Development Services in Delhi",
     lead:
       "We design and build business websites, online stores and web applications that load fast on any phone, show up on Google and turn visitors into calls, WhatsApp chats and enquiries. For businesses in Delhi NCR, across India and abroad.",
     whatsapp: "Hello WebDigiGrow, I want to discuss a new website.",
