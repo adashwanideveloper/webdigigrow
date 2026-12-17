@@ -81,19 +81,19 @@ const crmDevelopment = {
         icon: "whatsapp",
         title: "CRM with WhatsApp integration",
         text: "Send and receive WhatsApp messages from the CRM, with templates, automatic replies and every chat saved to the lead.",
-        link: ["WhatsApp automation guide", "/blog/whatsapp-business-api-lead-automation"]
+        link: ["WhatsApp Business API automation", "/whatsapp-business-api-automation"]
       },
       {
         icon: "headphones",
         title: "Service & support CRM",
         text: "Tickets, service visits, AMC renewals and customer history, so your support team always knows the full story.",
-        link: ["Customer portal guide", "/blog/customer-portal-development"]
+        link: ["Web application development", "/web-application-development"]
       },
       {
         icon: "barChart",
         title: "Sales dashboards & reports",
         text: "Live views of leads, conversions, revenue and team performance, by source, product, branch and salesperson.",
-        link: ["Business dashboard guide", "/blog/business-dashboard-development"]
+        link: ["Business dashboard development", "/dashboard-development"]
       }
     ]
   },

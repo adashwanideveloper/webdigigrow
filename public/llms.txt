@@ -27,6 +27,18 @@ The business name is "WebDigiGrow Website & App Development" (short form:
 - Branding & Design: https://webdigigrow.com/branding-design
 - Digital Marketing & SEO: https://webdigigrow.com/digital-marketing-seo
 
+## Solutions
+
+- Web Application Development: https://webdigigrow.com/web-application-development
+- E-commerce Website Development (Shopify, WooCommerce, custom): https://webdigigrow.com/ecommerce-website-development
+- Android App Development: https://webdigigrow.com/android-app-development
+- iOS App Development: https://webdigigrow.com/ios-app-development
+- MVP Development for Startups: https://webdigigrow.com/mvp-development
+- Business Dashboard Development: https://webdigigrow.com/dashboard-development
+- Field Sales Tracking App: https://webdigigrow.com/field-sales-tracking-app
+- Clinic Management Software: https://webdigigrow.com/clinic-management-software
+- WhatsApp Business API Automation: https://webdigigrow.com/whatsapp-business-api-automation
+
 ## Clients outside India
 
 - Offshore website & app development from India: https://webdigigrow.com/offshore-development-india

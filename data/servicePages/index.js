@@ -6,6 +6,16 @@ import crmDevelopment from "./crm-development";
 import customSoftwareDevelopment from "./custom-software-development";
 import digitalMarketingSeo from "./digital-marketing-seo";
 import websiteDevelopment from "./website-development";
+// Focused solution pages (see data/solutions.js).
+import webApplicationDevelopment from "./web-application-development";
+import ecommerceWebsiteDevelopment from "./ecommerce-website-development";
+import androidAppDevelopment from "./android-app-development";
+import iosAppDevelopment from "./ios-app-development";
+import mvpDevelopment from "./mvp-development";
+import dashboardDevelopment from "./dashboard-development";
+import fieldSalesTrackingApp from "./field-sales-tracking-app";
+import clinicManagementSoftware from "./clinic-management-software";
+import whatsappBusinessApiAutomation from "./whatsapp-business-api-automation";
 
 export const servicePages = {
   "website-development": websiteDevelopment,
@@ -14,5 +24,14 @@ export const servicePages = {
   "custom-software-development": customSoftwareDevelopment,
   "ai-ml-automation": aiMlAutomation,
   "digital-marketing-seo": digitalMarketingSeo,
-  "branding-design": brandingDesign
+  "branding-design": brandingDesign,
+  "web-application-development": webApplicationDevelopment,
+  "ecommerce-website-development": ecommerceWebsiteDevelopment,
+  "android-app-development": androidAppDevelopment,
+  "ios-app-development": iosAppDevelopment,
+  "mvp-development": mvpDevelopment,
+  "dashboard-development": dashboardDevelopment,
+  "field-sales-tracking-app": fieldSalesTrackingApp,
+  "clinic-management-software": clinicManagementSoftware,
+  "whatsapp-business-api-automation": whatsappBusinessApiAutomation
 };

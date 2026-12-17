@@ -6,6 +6,7 @@ import { business, googleMapsLink, whatsappLink } from "@/data/business";
 import { cities, cityPath } from "@/data/cities";
 import { HUB_PATH, regionPath, regions } from "@/data/regions";
 import { services } from "@/data/services";
+import { solutions } from "@/data/solutions";
 
 const company = [
   { href: "/about", label: "About Us" },
@@ -81,6 +82,17 @@ export default function Footer() {
           <h3>Services</h3>
           <ul className="footer-links">
             {services.map((s) => (
+              <li key={s.path}>
+                <Link href={s.path}>{s.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="footer-col">
+          <h3>Solutions</h3>
+          <ul className="footer-links">
+            {solutions.map((s) => (
               <li key={s.path}>
                 <Link href={s.path}>{s.name}</Link>
               </li>

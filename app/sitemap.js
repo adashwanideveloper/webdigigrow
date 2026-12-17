@@ -1,4 +1,5 @@
 import { blogPosts } from "@/data/blogPosts";
+import { solutions } from "@/data/solutions";
 import { cities, cityPath } from "@/data/cities";
 import { HUB_PATH, regionPath, regions } from "@/data/regions";
 
@@ -6,7 +7,7 @@ const siteUrl = "https://webdigigrow.com";
 
 // When the site's pages last changed in a meaningful way. Update this when
 // page content is revised, so Google can trust the dates it sees here.
-const SITE_UPDATED = new Date("2026-12-11");
+const SITE_UPDATED = new Date("2026-12-17");
 
 const routes = [
   { path: "/",                           priority: 1,   changeFrequency: "weekly"  },
@@ -36,6 +37,13 @@ export default function sitemap() {
     changeFrequency: route.changeFrequency,
     priority: route.priority
   }));
+  // Focused solution pages (dashboards, MVPs, clinic software and so on).
+  const solutionPages = solutions.map((s) => ({
+    url: `${siteUrl}${s.path}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.8
+  }));
   // Delhi NCR city pages.
   const places = cities.map((c) => ({
     url: `${siteUrl}${cityPath(c.slug)}`,
@@ -57,5 +65,5 @@ export default function sitemap() {
     changeFrequency: "monthly",
     priority: 0.7
   }));
-  return [...pages, ...abroad, ...places, ...posts];
+  return [...pages, ...solutionPages, ...abroad, ...places, ...posts];
 }

@@ -64,7 +64,7 @@ const customSoftwareDevelopment = {
         icon: "barChart",
         title: "Business dashboard development",
         text: "Live dashboards for sales, operations, finance and marketing, pulling data from your CRM, ERP, spreadsheets and ad accounts.",
-        link: ["Business dashboard guide", "/blog/business-dashboard-development"]
+        link: ["Business dashboard development", "/dashboard-development"]
       },
       {
         icon: "grid",
@@ -82,7 +82,7 @@ const customSoftwareDevelopment = {
         icon: "layout",
         title: "Customer, dealer & vendor portals",
         text: "Secure portals where customers, dealers or suppliers place orders, track status, download documents and raise requests.",
-        link: ["Customer portal guide", "/blog/customer-portal-development"]
+        link: ["Web application development", "/web-application-development"]
       },
       {
         icon: "rocket",

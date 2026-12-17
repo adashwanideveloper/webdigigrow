@@ -100,7 +100,7 @@ export default function ServicePage({ page }) {
         <div className="container hm-hero__inner">
           <div className="hm-hero__copy">
             <p className="hm-hero__kicker">
-              <Icon name={info.icon || "globe"} size={16} /> {page.hero.kicker}
+              <Icon name={page.icon || info.icon || "globe"} size={16} /> {page.hero.kicker}
             </p>
             <h1>{page.hero.h1}</h1>
             <p className="hm-hero__lead">{page.hero.lead}</p>

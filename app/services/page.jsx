@@ -11,6 +11,7 @@ import { business, whatsappLink } from "@/data/business";
 import { generalFaqs } from "@/data/content";
 import { pageMetadata } from "@/data/seo";
 import { services } from "@/data/services";
+import { solutions } from "@/data/solutions";
 
 export const metadata = pageMetadata({
   title: "Website, App & Software Development Services | WebDigiGrow",
@@ -108,6 +109,35 @@ export default function ServicesPage() {
       </PageHero>
 
       <LpServices standalone />
+
+      <section className="hm-section hm-section--soft">
+        <div className="container">
+          <div className="hm-head" data-reveal>
+            <span className="lp-eyebrow">Solutions</span>
+            <h2>Specific systems we build</h2>
+            <p>
+              Focused pages for the projects businesses ask us about most, from dashboards and clinic software to Android, iOS and
+              e-commerce development.
+            </p>
+          </div>
+          <ul className="hm-solutions">
+            {solutions.map((s, i) => (
+              <li key={s.path} data-reveal style={{ "--delay": `${(i % 3) * 60}ms` }}>
+                <Link href={s.path}>
+                  <span className="hm-solutions__icon">
+                    <Icon name={s.icon} size={20} />
+                  </span>
+                  <span>
+                    <strong>{s.name}</strong>
+                    <small>{s.note}</small>
+                  </span>
+                  <Icon name="arrowRight" size={16} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section className="section sp-included sp--blue">
         <div className="container">

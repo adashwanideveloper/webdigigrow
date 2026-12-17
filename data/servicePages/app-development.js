@@ -63,13 +63,13 @@ const appDevelopment = {
         icon: "smartphone",
         title: "Android app development",
         text: "Apps for India's most used platform, tested on budget and mid-range phones so they stay fast on 4G and older Android versions.",
-        link: ["Android app guide", "/blog/android-app-development-business"]
+        link: ["Android app development", "/android-app-development"]
       },
       {
         icon: "smartphone",
         title: "iOS app development",
         text: "iPhone and iPad apps that follow Apple's design and privacy rules, prepared for App Store review from the first sprint.",
-        link: ["iOS app guide", "/blog/ios-app-development-india"]
+        link: ["iOS app development", "/ios-app-development"]
       },
       {
         icon: "layers",
@@ -87,13 +87,13 @@ const appDevelopment = {
         icon: "mapPin",
         title: "Field team & business apps",
         text: "Apps for sales teams, delivery staff and technicians: visits, orders, attendance, photos and offline mode for weak signal.",
-        link: ["Field sales app guide", "/blog/field-sales-tracking-app"]
+        link: ["Field sales tracking app", "/field-sales-tracking-app"]
       },
       {
         icon: "rocket",
         title: "MVP apps for startups",
         text: "A focused first version that tests your idea with real users quickly, built on a codebase that can grow with you.",
-        link: ["MVP development guide", "/blog/mvp-app-development"]
+        link: ["MVP development for startups", "/mvp-development"]
       }
     ]
   },

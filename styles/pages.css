@@ -730,6 +730,46 @@
   text-decoration: underline;
 }
 
+.post-callout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 18px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--green-tint);
+  color: var(--ink-2);
+  font-size: 15.5px;
+  line-height: 1.5;
+  transition: box-shadow 0.2s;
+}
+
+.post-callout:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.post-callout strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.post-callout > svg {
+  flex: none;
+  margin-left: auto;
+  color: var(--green);
+}
+
+.post-callout__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--green);
+}
+
 .post-service {
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr);

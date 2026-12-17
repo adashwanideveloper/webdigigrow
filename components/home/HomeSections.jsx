@@ -232,16 +232,16 @@ export function HmServices() {
 
 const solutions = [
   { href: "/website-development", icon: "globe", title: "Business websites", text: "Company, service and multi-location sites" },
-  { href: "/blog/ecommerce-website-development-india", icon: "cart", title: "E-commerce & Shopify stores", text: "Catalogue, cart, payments and shipping" },
-  { href: "/blog/customer-portal-development", icon: "layout", title: "Web applications & portals", text: "Customer, dealer and partner portals" },
+  { href: "/ecommerce-website-development", icon: "cart", title: "E-commerce & Shopify stores", text: "Catalogue, cart, payments and shipping" },
+  { href: "/web-application-development", icon: "layout", title: "Web applications & portals", text: "Customer, dealer and partner portals" },
   { href: "/app-development", icon: "smartphone", title: "Android & iOS apps", text: "Booking, ordering, delivery and loyalty apps" },
-  { href: "/blog/business-dashboard-development", icon: "barChart", title: "Business dashboards", text: "Sales, operations and finance in one view" },
+  { href: "/dashboard-development", icon: "barChart", title: "Business dashboards", text: "Sales, operations and finance in one view" },
   { href: "/crm-development", icon: "users", title: "CRM & lead management", text: "Every enquiry tracked to a sale" },
-  { href: "/blog/clinic-management-software", icon: "heartPulse", title: "Clinic management software", text: "Appointments, records and billing" },
-  { href: "/blog/field-sales-tracking-app", icon: "mapPin", title: "Field sales tracking apps", text: "Visits, orders and attendance on the go" },
-  { href: "/blog/whatsapp-business-api-lead-automation", icon: "whatsapp", title: "WhatsApp Business API automation", text: "Replies, reminders and lead routing" },
+  { href: "/clinic-management-software", icon: "heartPulse", title: "Clinic management software", text: "Appointments, records and billing" },
+  { href: "/field-sales-tracking-app", icon: "mapPin", title: "Field sales tracking apps", text: "Visits, orders and attendance on the go" },
+  { href: "/whatsapp-business-api-automation", icon: "whatsapp", title: "WhatsApp Business API automation", text: "Replies, reminders and lead routing" },
   { href: "/blog/online-booking-system", icon: "calendar", title: "Online booking systems", text: "Slots, payments and reminders" },
-  { href: "/blog/mvp-app-development", icon: "rocket", title: "MVPs for startups", text: "A focused first version, launched fast" },
+  { href: "/mvp-development", icon: "rocket", title: "MVPs for startups", text: "A focused first version, launched fast" },
   { href: "/custom-software-development", icon: "grid", title: "ERP & inventory software", text: "Stock, orders, production and invoices" }
 ];
 

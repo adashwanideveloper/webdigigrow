@@ -11,6 +11,7 @@ import { blogPosts, getBlogPost } from "@/data/blogPosts";
 import { business, SITE_URL, whatsappLink } from "@/data/business";
 import { pageMetadata } from "@/data/seo";
 import { services } from "@/data/services";
+import { solutionForPost } from "@/data/solutions";
 import { plainText, wordCount } from "@/lib/blog-source.mjs";
 
 export async function generateStaticParams() {
@@ -128,7 +129,15 @@ export default async function BlogPostPage({ params }) {
   const related = others.filter((p) => p.category === post.category).slice(0, 3);
   const url = `${SITE_URL}/blog/${post.slug}`;
   const headings = post.content.filter((b) => b.type === "h2");
-  const service = post.service ? services.find((s) => s.path === post.service) : null;
+  // Posts that are the guide for a solution page send readers there; the
+  // card borrows the picture of the main service the solution belongs to.
+  const solution = solutionForPost(post.slug);
+  const solutionParent = solution ? services.find((s) => s.path === solution.parent) : null;
+  const service = solution
+    ? { path: solution.path, name: solution.name, short: solution.short, image: solutionParent.image, imageAlt: solutionParent.imageAlt }
+    : post.service
+      ? services.find((s) => s.path === post.service)
+      : null;
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -193,6 +202,17 @@ export default async function BlogPostPage({ params }) {
             <div className="article__cover">
               <Image src={post.image} alt={post.imageAlt} width={1200} height={630} sizes="(max-width: 960px) 100vw, 800px" preload />
             </div>
+            {solution ? (
+              <Link href={solution.path} className="post-callout">
+                <span className="post-callout__icon">
+                  <Icon name={solution.icon} size={18} />
+                </span>
+                <span>
+                  Want this built for your business? See our <strong>{solution.name}</strong> service.
+                </span>
+                <Icon name="arrowRight" size={18} />
+              </Link>
+            ) : null}
             {headings.length > 3 ? (
               <details className="toc" open>
                 <summary>

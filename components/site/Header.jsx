@@ -8,6 +8,7 @@ import Icon from "@/components/ui/Icon";
 import Logo from "@/components/ui/Logo";
 import { business, whatsappLink } from "@/data/business";
 import { services } from "@/data/services";
+import { solutions } from "@/data/solutions";
 
 const links = [
   { href: "/offshore-development-india", label: "Worldwide" },
@@ -17,7 +18,7 @@ const links = [
   { href: "/contact", label: "Contact" }
 ];
 
-const servicePaths = new Set([...services.map((s) => s.path), "/services"]);
+const servicePaths = new Set([...services.map((s) => s.path), ...solutions.map((s) => s.path), "/services"]);
 
 export default function Header() {
   const pathname = usePathname();
@@ -77,17 +78,27 @@ export default function Header() {
                 Services <Icon name="chevronDown" size={16} />
               </Link>
               <div className="mega">
-                {services.map((s) => (
-                  <Link key={s.path} href={s.path} className={`mega__link${s.featured ? " mega__link--featured" : ""}`}>
-                    <span className="mega__icon">
-                      <Icon name={s.icon} size={20} />
-                    </span>
-                    <span>
-                      <strong>{s.name}</strong>
-                      <small>{s.menuNote}</small>
-                    </span>
-                  </Link>
-                ))}
+                <div className="mega__main">
+                  {services.map((s) => (
+                    <Link key={s.path} href={s.path} className={`mega__link${s.featured ? " mega__link--featured" : ""}`}>
+                      <span className="mega__icon">
+                        <Icon name={s.icon} size={20} />
+                      </span>
+                      <span>
+                        <strong>{s.name}</strong>
+                        <small>{s.menuNote}</small>
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+                <div className="mega__side">
+                  <p className="mega__label">Solutions</p>
+                  {solutions.map((s) => (
+                    <Link key={s.path} href={s.path} className="mega__mini">
+                      <Icon name={s.icon} size={16} /> {s.name}
+                    </Link>
+                  ))}
+                </div>
               </div>
             </div>
             {links.map((l) => (
@@ -167,6 +178,18 @@ export default function Header() {
                 <Link href="/services" aria-current={current("/services")}>
                   <Icon name="arrowRight" size={18} /> All services
                 </Link>
+              </div>
+            </details>
+            <details open={solutions.some((s) => s.path === pathname)}>
+              <summary>
+                Solutions <Icon name="chevronDown" size={18} />
+              </summary>
+              <div className="drawer__sub">
+                {solutions.map((s) => (
+                  <Link key={s.path} href={s.path} aria-current={current(s.path)}>
+                    <Icon name={s.icon} size={18} /> {s.name}
+                  </Link>
+                ))}
               </div>
             </details>
             {links.map((l) => (

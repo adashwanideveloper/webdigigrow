@@ -69,13 +69,13 @@ const websiteDevelopment = {
         icon: "cart",
         title: "E-commerce website development",
         text: "Online stores on Shopify, WooCommerce or a custom build, with product filters, UPI, card and cash-on-delivery payments, shipping rules and order emails.",
-        link: ["E-commerce development guide", "/blog/ecommerce-website-development-india"]
+        link: ["E-commerce website development", "/ecommerce-website-development"]
       },
       {
         icon: "layout",
         title: "Web application development",
         text: "Customer portals, booking systems, dashboards and members' areas with secure logins, user roles and connections to the tools you already use.",
-        link: ["Customer portal guide", "/blog/customer-portal-development"]
+        link: ["Web application development", "/web-application-development"]
       },
       {
         icon: "target",

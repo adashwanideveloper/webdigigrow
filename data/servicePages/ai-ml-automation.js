@@ -69,7 +69,7 @@ const aiMlAutomation = {
         icon: "whatsapp",
         title: "WhatsApp Business API automation",
         text: "Instant replies, order and booking updates, payment reminders and lead follow-ups through the official WhatsApp API.",
-        link: ["WhatsApp automation guide", "/blog/whatsapp-business-api-lead-automation"]
+        link: ["WhatsApp Business API automation", "/whatsapp-business-api-automation"]
       },
       {
         icon: "fileText",
