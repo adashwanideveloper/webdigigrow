@@ -3,6 +3,7 @@ import Link from "next/link";
 import Icon from "@/components/ui/Icon";
 import { business, googleMapsLink, whatsappLink } from "@/data/business";
 import { cities, cityPath } from "@/data/cities";
+import { INDIA_PATH, indiaCities, indiaCityPath } from "@/data/indiaCities";
 import { HUB_PATH, regionPath, regions } from "@/data/regions";
 
 // The home page sections. The tone is deliberately calm: plain labels,
@@ -457,6 +458,14 @@ export function HmReach() {
                   <Link href={cityPath(c.slug)}>Website development in {c.name}</Link>
                 </li>
               ))}
+              {indiaCities.map((c) => (
+                <li key={c.slug}>
+                  <Link href={indiaCityPath(c.slug)}>Website &amp; app development in {c.name}</Link>
+                </li>
+              ))}
+              <li>
+                <Link href={INDIA_PATH}>Website &amp; app development across India</Link>
+              </li>
             </ul>
           </div>
           <div className="hm-reach__card" data-reveal style={{ "--delay": "90ms" }}>

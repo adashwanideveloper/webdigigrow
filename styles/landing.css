@@ -4799,3 +4799,20 @@
 .rg-near {
   padding-top: clamp(40px, 5vw, 64px);
 }
+
+/* North-west Delhi areas on the Delhi page: three across. */
+.city-hoods__grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .city-hoods__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .city-hoods__grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -8,6 +8,7 @@ import Icon from "@/components/ui/Icon";
 import JsonLd from "@/components/ui/JsonLd";
 import { business, googleMapsLink, SITE_URL, whatsappLink } from "@/data/business";
 import { cities, cityPath } from "@/data/cities";
+import { INDIA_PATH, indiaCities, indiaCityPath } from "@/data/indiaCities";
 import { services } from "@/data/services";
 
 const serviceTones = ["blue", "green", "violet", "teal", "pink", "orange", "amber"];
@@ -106,6 +107,29 @@ export default function CityPage({ city }) {
         </div>
       </section>
 
+      {city.localities ? (
+        <section className="section city-hoods">
+          <div className="container">
+            <div className="lp-head lp-head--center" data-reveal>
+              <span className="lp-eyebrow">Local areas</span>
+              <h2>{city.localities.title}</h2>
+              <p>{city.localities.intro}</p>
+            </div>
+            <ul className="city-ind__grid city-hoods__grid">
+              {city.localities.items.map((it, i) => (
+                <li key={it.name} className={`city-ind__card lp-icon--${it.tone}`} data-reveal style={{ "--delay": `${(i % 3) * 80}ms`, "--i": i }}>
+                  <span className="city-ind__icon">
+                    <Icon name="mapPin" size={24} />
+                  </span>
+                  <h3>Website development in {it.name}</h3>
+                  <p>{it.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
       <section className="section city-svc">
         <div className="container">
           <div className="lp-head lp-head--center" data-reveal>
@@ -169,7 +193,7 @@ export default function CityPage({ city }) {
         <div className="container">
           <div className="city-near__box" data-reveal>
             <div>
-              <span className="lp-eyebrow">Across Delhi NCR</span>
+              <span className="lp-eyebrow">Across Delhi NCR and India</span>
               <h2>We also build websites and apps in</h2>
             </div>
             <ul>
@@ -180,6 +204,18 @@ export default function CityPage({ city }) {
                   </Link>
                 </li>
               ))}
+              {indiaCities.map((c) => (
+                <li key={c.slug}>
+                  <Link href={indiaCityPath(c.slug)}>
+                    <Icon name="mapPin" size={15} /> {c.name}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href={INDIA_PATH}>
+                  <Icon name="globe" size={15} /> All of India
+                </Link>
+              </li>
             </ul>
           </div>
         </div>

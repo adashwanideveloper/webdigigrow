@@ -1,5 +1,6 @@
 import { blogPosts } from "@/data/blogPosts";
 import { solutions } from "@/data/solutions";
+import { INDIA_PATH, indiaCities, indiaCityPath } from "@/data/indiaCities";
 import { cities, cityPath } from "@/data/cities";
 import { HUB_PATH, regionPath, regions } from "@/data/regions";
 
@@ -51,6 +52,13 @@ export default function sitemap() {
     changeFrequency: "monthly",
     priority: 0.8
   }));
+  // India hub and the cities we serve remotely.
+  const india = [INDIA_PATH, ...indiaCities.map((c) => indiaCityPath(c.slug))].map((p, i) => ({
+    url: `${siteUrl}${p}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: i === 0 ? 0.9 : 0.8
+  }));
   // International hub and country pages.
   const abroad = [HUB_PATH, ...regions.map((r) => regionPath(r.slug))].map((p, i) => ({
     url: `${siteUrl}${p}`,
@@ -65,5 +73,5 @@ export default function sitemap() {
     changeFrequency: "monthly",
     priority: 0.7
   }));
-  return [...pages, ...solutionPages, ...abroad, ...places, ...posts];
+  return [...pages, ...solutionPages, ...abroad, ...places, ...india, ...posts];
 }

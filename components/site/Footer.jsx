@@ -4,6 +4,7 @@ import Icon from "@/components/ui/Icon";
 import Logo from "@/components/ui/Logo";
 import { business, googleMapsLink, whatsappLink } from "@/data/business";
 import { cities, cityPath } from "@/data/cities";
+import { INDIA_PATH, indiaCities, indiaCityPath } from "@/data/indiaCities";
 import { HUB_PATH, regionPath, regions } from "@/data/regions";
 import { services } from "@/data/services";
 import { solutions } from "@/data/solutions";
@@ -147,7 +148,12 @@ export default function Footer() {
                       {c.name}
                     </Link>
                   ))}
-                  <span>&amp; all of India</span>
+                  {indiaCities.map((c) => (
+                    <Link key={c.slug} href={indiaCityPath(c.slug)} title={`Website & app development in ${c.name}`}>
+                      {c.name}
+                    </Link>
+                  ))}
+                  <Link href={INDIA_PATH}>&amp; all of India</Link>
                 </span>
               </span>
             </li>

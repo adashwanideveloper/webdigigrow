@@ -17,7 +17,12 @@ export const cities = [
       "app development company in Delhi",
       "website designer in Delhi",
       "web development company New Delhi",
-      "mobile app developers Delhi"
+      "mobile app developers Delhi",
+      "website design and development company in Wazirpur",
+      "website development company in Ashok Vihar",
+      "website designer in Pitampura",
+      "website development company in Rohini",
+      "web development company Netaji Subhash Place"
     ],
     heading: "Website & app development company in Delhi",
     intro:
@@ -27,6 +32,11 @@ export const cities = [
       "That is why every website we build for Delhi businesses opens fast on mid-range phones, explains clearly what you offer and where you serve, and puts Call, WhatsApp and directions one tap away. We set up Google Search Console, Analytics and your Business Profile links so you can see which pages bring enquiries."
     ],
     areas: [
+      "Wazirpur",
+      "Ashok Vihar",
+      "Netaji Subhash Place",
+      "Shalimar Bagh",
+      "Model Town",
       "Connaught Place",
       "Karol Bagh",
       "Lajpat Nagar",
@@ -42,6 +52,45 @@ export const cities = [
       "Nehru Place",
       "Chandni Chowk"
     ],
+    // North and north-west Delhi, where Search Console shows the site
+    // already ranking for local searches.
+    localities: {
+      title: "Website and app development in North-West Delhi",
+      intro:
+        "North and north-west Delhi mixes industrial areas, busy local markets and office hubs. Here is what businesses in each area usually ask us to build.",
+      items: [
+        {
+          name: "Wazirpur",
+          tone: "blue",
+          text: "Wazirpur Industrial Area is home to steel and stainless steel units, fabricators and wholesalers. We build product catalogue websites that win enquiries from buyers in other states, quote request forms that reach the right person, and stock, order and dealer systems connected to Tally."
+        },
+        {
+          name: "Ashok Vihar",
+          tone: "green",
+          text: "Across Ashok Vihar's phases, clinics, schools, coaching centres, CA firms and showrooms serve customers who search on their phones first. We build fast, mobile-first websites with appointment or enquiry booking, WhatsApp buttons and Google Business Profile support."
+        },
+        {
+          name: "Pitampura",
+          tone: "violet",
+          text: "Pitampura's coaching institutes, clinics, restaurants and boutiques compete for the same local searches. We build course and service pages that rank nearby, demo-class and appointment booking, and simple online ordering."
+        },
+        {
+          name: "Rohini",
+          tone: "teal",
+          text: "Rohini's sectors hold hospitals and clinics, schools, coaching centres, property dealers and retail. We build websites with sector-level local SEO, admission and appointment CRMs, and apps for repeat customers."
+        },
+        {
+          name: "Netaji Subhash Place",
+          tone: "orange",
+          text: "NSP's office towers house corporate offices, IT and consulting firms, CA and law practices and startups. We build credible company websites, client portals, CRMs and custom software, and MVPs for new products."
+        },
+        {
+          name: "Shalimar Bagh & Model Town",
+          tone: "pink",
+          text: "Clinics, diagnostic labs, schools, salons and family businesses here rely on referrals and Google Maps. We build websites and booking systems that turn those searches into calls and visits."
+        }
+      ]
+    },
     industries: [
       {
         icon: "cart",
@@ -80,6 +129,10 @@ export const cities = [
       [
         "Will my Delhi business show up on Google Maps?",
         "Your website and Google Business Profile work together. We build location and service pages, add the right structured data and link your profile, which helps Google show you for local searches in your part of Delhi."
+      ],
+      [
+        "Do you work with businesses in Wazirpur, Ashok Vihar, Pitampura and Rohini?",
+        "Yes. We work with businesses across north and north-west Delhi, including Wazirpur Industrial Area, Ashok Vihar, Pitampura, Rohini, Netaji Subhash Place, Shalimar Bagh and Model Town. We build websites, apps, CRMs and business software for manufacturers, clinics, institutes, offices and shops in these areas."
       ],
       [
         "Do I need to meet you in person?",
