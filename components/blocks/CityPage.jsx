@@ -70,7 +70,7 @@ export default function CityPage({ city }) {
           <span className="city__stars" aria-hidden="true">
             ★★★★★
           </span>
-          <span>from {business.googleReviewCount} Google reviews</span>
+          <span>rating on Google</span>
         </a>
       </PageHero>
 

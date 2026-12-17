@@ -55,7 +55,6 @@ export const business = {
   googleMapsUrl: "https://share.google/v1S4IihhSCKWy47F9",
   // Shown on the site as a trust badge. Update when the profile changes.
   googleRating: 5.0,
-  googleReviewCount: 27,
   yearsInBusiness: 4,
 
   hours: [

@@ -3,14 +3,14 @@ import BlogGrid from "@/components/blocks/BlogGrid";
 import ContactBlock from "@/components/blocks/ContactBlock";
 import Faq from "@/components/blocks/Faq";
 import BuildPicker from "@/components/home/BuildPicker";
-import NcrMap from "@/components/landing/NcrMap";
+import { HeroDecor, ProcessFlow, WorldReach } from "@/components/home/HomeGraphics";
 import Icon from "@/components/ui/Icon";
 import { blogPosts } from "@/data/blogPosts";
 import { business, googleMapsLink, whatsappLink } from "@/data/business";
 import { cities, cityPath } from "@/data/cities";
-import { chooseItems, delhiAreas, homeFaqs } from "@/data/home";
+import { chooseItems, homeFaqs } from "@/data/home";
 import { INDIA_PATH, indiaCities, indiaCityPath } from "@/data/indiaCities";
-import { HUB_PATH, regionPath, regions } from "@/data/regions";
+import { regionPath, regions } from "@/data/regions";
 
 // The home page. Styles: styles/homepage.css (hp- classes). Every picture on
 // it is drawn in code, so text stays sharp on any screen.
@@ -93,6 +93,21 @@ function HeroScene() {
         ))}
         <span className="hp-phone__btn">+ New order</span>
       </div>
+
+      <span className="hp-tile hp-tile--code">
+        <Icon name="code" size={20} />
+      </span>
+      <span className="hp-tile hp-tile--chart">
+        <Icon name="barChart" size={20} />
+      </span>
+      <span className="hp-tile hp-tile--app">
+        <Icon name="smartphone" size={20} />
+      </span>
+
+      <svg className="hp-cursor" viewBox="0 0 24 24">
+        <path d="M5 3l0 16 4.5-4.2 3 6.6 3.2-1.4-3-6.4 6.3-.2z" />
+      </svg>
+      <span className="hp-click" />
 
       <div className="hp-chip hp-chip--lead">
         <span className="hp-chip__icon is-green">
@@ -241,24 +256,28 @@ function AppScene() {
 
 /* ---------- The page ---------- */
 
+const buildWords = ["business websites", "Android & iOS apps", "CRM software", "online stores", "dashboards & portals"];
+
 export default function HomePage() {
   const places = [
-    ...cities.slice(0, 3).map((c) => ({ href: cityPath(c.slug), label: c.name })),
-    ...indiaCities.slice(0, 3).map((c) => ({ href: indiaCityPath(c.slug), label: c.name })),
-    ...regions.filter((r) => ["usa", "uk", "uae"].includes(r.slug)).map((r) => ({ href: regionPath(r.slug), label: r.short }))
+    ...cities.map((c) => ({ href: cityPath(c.slug), label: c.name, tone: "blue" })),
+    ...indiaCities.map((c) => ({ href: indiaCityPath(c.slug), label: c.name, tone: "green" })),
+    ...regions.map((r) => ({ href: regionPath(r.slug), label: r.short, tone: "violet" })),
+    { href: INDIA_PATH, label: "All of India", tone: "green" }
   ];
 
   return (
     <div className="hp">
       {/* ---------- 1. Hero ---------- */}
       <section className="hp-hero">
+        <HeroDecor />
         <div className="container hp-hero__inner">
           <div className="hp-hero__copy">
             <a className="hp-hero__badge" href={googleMapsLink()} target="_blank" rel="noopener noreferrer">
               <Icon name="google" size={16} />
               <strong>{business.googleRating.toFixed(1)}</strong>
               <Stars size={13} />
-              <span>{business.googleReviewCount} reviews · Delhi, India</span>
+              <span>rated on Google · Delhi, India</span>
             </a>
             <h1>
               Website &amp; Application Development Company in{" "}
@@ -269,6 +288,18 @@ export default function HomePage() {
                 </svg>
               </span>
             </h1>
+            <p className="hp-hero__build">
+              <span className="hp-hero__build-label">We build</span>
+              <span className="hp-rotator" aria-hidden="true">
+                <span className="hp-rotator__track">
+                  {buildWords.map((w) => (
+                    <span key={w}>{w}</span>
+                  ))}
+                  <span>{buildWords[0]}</span>
+                </span>
+              </span>
+              <span className="sr-only">{buildWords.join(", ")}</span>
+            </p>
             <p className="hp-hero__lead">
               We design and build websites that bring enquiries, and the apps, portals and business software that save your team
               hours every week. A fixed quote before we start, a working preview every week, and everything in your name.
@@ -307,20 +338,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ---------- 2. Where we work ---------- */}
-      <section className="hp-strip" aria-label="Where we work">
-        <div className="container hp-strip__inner">
-          <p>Working with businesses in</p>
-          <ul>
-            {places.map((p) => (
-              <li key={p.href}>
-                <Link href={p.href}>{p.label}</Link>
-              </li>
+      {/* ---------- 2. Places we work, scrolling ---------- */}
+      <section className="hp-strip" aria-label="Where our clients are">
+        <div className="hp-strip__inner">
+          <p className="hp-strip__label">
+            <Icon name="globe" size={18} /> Clients across
+          </p>
+          <div className="hp-marquee">
+            {[0, 1].map((copy) => (
+              <ul key={copy} className="hp-marquee__list" aria-hidden={copy === 1 ? "true" : undefined}>
+                {places.map((p) => (
+                  <li key={p.href}>
+                    <Link href={p.href} tabIndex={copy === 1 ? -1 : undefined}>
+                      <span className={`hp-marquee__dot is-${p.tone}`} />
+                      {p.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             ))}
-            <li>
-              <Link href={INDIA_PATH}>All of India</Link>
-            </li>
-          </ul>
+          </div>
         </div>
       </section>
 
@@ -432,7 +469,7 @@ export default function HomePage() {
               </span>
               <strong>{business.googleRating.toFixed(1)}</strong>
               <Stars size={18} />
-              <span>Rated by {business.googleReviewCount} clients</span>
+              <span>Rated by our clients on Google</span>
               <span className="hp-link">
                 Read the reviews <Icon name="arrowUpRight" size={16} />
               </span>
@@ -462,33 +499,19 @@ export default function HomePage() {
       </section>
 
       {/* ---------- 7. Process ---------- */}
-      <section className="hp-section" id="process">
+      <section className="hp-section hp-process" id="process">
         <div className="container">
-          <div className="hp-head" data-reveal>
+          <div className="hp-head hp-head--center" data-reveal>
             <span className="hp-label">How we work</span>
             <h2>From first call to launch in four steps</h2>
             <p>You always know what is happening this week, what comes next and what it costs.</p>
           </div>
-          <ol className="hp-steps">
-            {[
-              ["Day 1", "Discovery call", "We learn how your business works and what the website or app must achieve. Free, with no obligation."],
-              ["Within days", "Scope & fixed quote", "Pages or features, timeline and cost, written down and agreed before work begins."],
-              ["Every week", "Design & build", "You approve the design first, then click through a working preview every week."],
-              ["Launch", "Go live & support", "We test on real phones, launch, set up Search Console and analytics, and stay for updates."]
-            ].map(([when, title, text], i) => (
-              <li key={title} data-reveal style={{ "--delay": `${i * 90}ms` }}>
-                <span className="hp-steps__num">0{i + 1}</span>
-                <small>{when}</small>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </li>
-            ))}
-          </ol>
+          <ProcessFlow />
         </div>
       </section>
 
       {/* ---------- 8. How to choose ---------- */}
-      <section className="hp-section hp-section--soft" id="how-to-choose">
+      <section className="hp-section" id="how-to-choose">
         <div className="container hp-choose">
           <div className="hp-choose__intro" data-reveal>
             <span className="hp-label">Choosing a partner</span>
@@ -513,47 +536,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ---------- 9. Delhi and beyond ---------- */}
-      <section className="hp-section" id="delhi">
-        <div className="container hp-local">
-          <div className="hp-local__map" data-reveal>
-            <NcrMap />
-          </div>
-          <div className="hp-local__copy" data-reveal style={{ "--delay": "90ms" }}>
+      {/* ---------- 9. Where we work: Delhi, India and the world ---------- */}
+      <section className="hp-section hp-world" id="where-we-work">
+        <div className="container">
+          <div className="hp-head hp-head--center" data-reveal>
             <span className="hp-label">Where we work</span>
-            <h2>Serving businesses across Delhi, NCR and beyond</h2>
-            <p className="hp-lead">
-              From the industrial units of Wazirpur to offices in Netaji Subhash Place and clinics in Rohini, we build websites and
-              apps for businesses all over Delhi. Most projects run over calls and WhatsApp, so where you are matters less than
-              what you need.
+            <h2>Working with clients across India and around the world</h2>
+            <p>
+              From the industrial units of Wazirpur and offices in Netaji Subhash Place to companies in the USA, UK, Canada,
+              Germany, the UAE and Australia, our clients work with us over calls, WhatsApp and video, wherever they are.
             </p>
-            <div className="hp-areas">
-              {delhiAreas.map((g) => (
-                <div key={g.title}>
-                  <h3>{g.title}</h3>
-                  <p>{g.areas.join(" · ")}</p>
-                </div>
-              ))}
-            </div>
-            <ul className="hp-pills">
-              <li>
-                <Link href={cityPath("delhi")}>Website development in Delhi</Link>
-              </li>
-              {cities
-                .filter((c) => c.slug !== "delhi")
-                .map((c) => (
-                  <li key={c.slug}>
-                    <Link href={cityPath(c.slug)}>{c.name}</Link>
-                  </li>
-                ))}
-              <li>
-                <Link href={INDIA_PATH}>Across India</Link>
-              </li>
-              <li>
-                <Link href={HUB_PATH}>Clients abroad</Link>
-              </li>
-            </ul>
           </div>
+          <WorldReach />
         </div>
       </section>
 

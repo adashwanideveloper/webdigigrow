@@ -232,7 +232,7 @@ export default function LocationPage({ page, hub = false }) {
           </span>
           <strong>{business.googleRating.toFixed(1)}</strong>
           <Stars />
-          <span className="hm-rating__count">Rated by {business.googleReviewCount} clients</span>
+          <span className="hm-rating__count">Rated by our clients on Google</span>
           <span className="text-link">
             Read the reviews <Icon name="arrowUpRight" size={16} />
           </span>
@@ -338,7 +338,7 @@ export default function LocationPage({ page, hub = false }) {
                   <Icon name="google" size={18} />
                   <strong>{business.googleRating.toFixed(1)}</strong>
                   <Stars />
-                  <span>{business.googleReviewCount} Google reviews</span>
+                  <span>Google rating</span>
                 </a>
               </li>
               <li>

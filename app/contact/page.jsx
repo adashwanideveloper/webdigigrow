@@ -61,7 +61,7 @@ function ContactCard() {
           <Icon name="mapPin" size={16} /> {business.serviceAreaLabel}
         </span>
         <a href={googleMapsLink()} target="_blank" rel="noopener noreferrer">
-          <Icon name="google" size={16} /> {business.googleRating.toFixed(1)} from {business.googleReviewCount} Google reviews
+          <Icon name="google" size={16} /> {business.googleRating.toFixed(1)} rating on Google
         </a>
       </div>
     </div>

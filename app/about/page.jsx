@@ -86,7 +86,7 @@ function CompanyCard() {
             <Icon key={i} name="star" size={15} />
           ))}
         </span>
-        <span>{business.googleReviewCount} Google reviews</span>
+        <span>Rated on Google</span>
         <Icon name="arrowUpRight" size={16} />
       </a>
     </div>

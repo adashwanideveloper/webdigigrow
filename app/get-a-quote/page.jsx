@@ -83,7 +83,7 @@ export default function GetAQuotePage() {
                     <Icon key={i} name="star" size={14} />
                   ))}
                 </span>
-                <span className="hm-rating__count">Rated by {business.googleReviewCount} clients</span>
+                <span className="hm-rating__count">Rated by our clients on Google</span>
               </a>
 
               <div className="pp-talk">

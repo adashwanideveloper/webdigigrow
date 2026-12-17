@@ -202,7 +202,7 @@ export default function CompanyOverview() {
           </div>
           <div>
             <b>{business.googleRating.toFixed(1)}★</b>
-            <span>Google rating from {business.googleReviewCount} reviews</span>
+            <span>Google rating</span>
           </div>
           <div>
             <b>100%</b>
@@ -406,7 +406,7 @@ export default function CompanyOverview() {
               <Icon name="clock" size={16} /> Monday to Saturday, 10 am to 7 pm
             </span>
             <span>
-              <Icon name="star" size={16} /> {business.googleRating.toFixed(1)} on Google from {business.googleReviewCount} reviews
+              <Icon name="star" size={16} /> {business.googleRating.toFixed(1)} rating on Google
             </span>
           </div>
         </div>

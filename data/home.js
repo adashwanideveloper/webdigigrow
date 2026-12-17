@@ -101,7 +101,7 @@ export const chooseItems = [
   ["Who owns the code, domain and accounts?", "You do, from day one. Domain, hosting, source code and app store accounts are registered in your name."],
   ["Will it be fast and ready for Google?", "Mobile-first design, Core Web Vitals, clean page structure and SEO basics are part of every build, not an add-on."],
   ["What happens after launch?", "Fixes, updates and new features come from the same team that built it, usually with a reply the same working day."],
-  ["What do their clients say?", "Check genuine reviews, not just a portfolio. We are rated 5.0 on Google from 27 client reviews."]
+  ["What do their clients say?", "Check genuine reviews, not just a portfolio. We are rated 5.0 on Google by our clients."]
 ];
 
 // Delhi areas, grouped the way people describe the city.
@@ -114,7 +114,7 @@ export const delhiAreas = [
 export const homeFaqs = [
   [
     "Which is the best website development company in Delhi?",
-    "The best company for you is the one that gives a fixed written quote, shows you progress every week, hands over all code and accounts, and has genuine client reviews. WebDigiGrow does all four and is rated 5.0 on Google from 27 reviews. Compare two or three companies on these points before you decide."
+    "The best company for you is the one that gives a fixed written quote, shows you progress every week, hands over all code and accounts, and has genuine client reviews. WebDigiGrow does all four and is rated 5.0 on Google by its clients. Compare two or three companies on these points before you decide."
   ],
   [
     "Is WebDigiGrow also an application development company?",

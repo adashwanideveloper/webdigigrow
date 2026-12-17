@@ -65,7 +65,7 @@ export default function LpWhy() {
                 <Icon key={i} name="star" size={18} />
               ))}
             </span>
-            <small>Rated by {business.googleReviewCount} clients</small>
+            <small>Rated by our clients on Google</small>
             <span className="lp-score__link">
               Read the reviews <Icon name="arrowUpRight" size={15} />
             </span>
