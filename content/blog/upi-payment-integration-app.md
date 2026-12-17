@@ -6,8 +6,8 @@ tag: Payments
 date: 08 Dec 2026
 imageAlt: Mobile app checkout with UPI, cards and wallet payment options
 excerpt: A smooth checkout decides whether customers complete their payment. This guide explains how UPI and payment gateways work in mobile apps, the main payment flows, security, refunds and common pitfalls.
-metaTitle: UPI & Payment Gateway Integration in Apps | WebDigiGrow
-metaDescription: How UPI and payment gateway integration works in mobile apps: UPI intent and collect flows, cards, wallets, subscriptions, refunds, security and verifying payments.
+metaTitle: UPI Payment Gateway Integration for Apps: Guide | WebDigiGrow
+metaDescription: How UPI payment gateway integration works in apps and websites: intent and collect flows, cards, subscriptions, refunds, security and verification.
 service: /app-development
 ---
 

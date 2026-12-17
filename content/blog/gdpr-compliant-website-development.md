@@ -6,8 +6,8 @@ tag: Security
 date: 11 Dec 2026
 imageAlt: Cookie consent, privacy settings and secure data handling on a GDPR-ready website
 excerpt: If your customers are in the UK or the EU, your website and app must handle personal data with care. Here is what GDPR means in practice for forms, cookies, analytics, hosting and the team that builds it.
-metaTitle: GDPR-Ready Website & App Development Guide | WebDigiGrow
-metaDescription: What GDPR means for your website or app: cookie consent, forms, analytics, hosting, data processing agreements and privacy by design, explained simply.
+metaTitle: How to Make Your Website GDPR Compliant | WebDigiGrow
+metaDescription: How to make your website or app GDPR compliant: cookie consent, forms, analytics, hosting, data processing agreements and privacy by design.
 service: /website-development
 ---
 

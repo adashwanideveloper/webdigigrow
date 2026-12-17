@@ -19,9 +19,9 @@ import { pageMetadata } from "@/data/seo";
 import { structuredData, websiteData } from "@/data/structuredData";
 
 export const metadata = pageMetadata({
-  title: "WebDigiGrow Website & App Development Company in Delhi NCR",
+  title: "Website & Application Development Company in Delhi | WebDigiGrow",
   description:
-    "Website and mobile app development company in Delhi. Business websites, e-commerce, Android & iOS apps and CRM, with a fixed quote and code you own.",
+    "Website and application development company in Delhi: business websites, Android & iOS apps, CRM and software. Fixed quotes, rated 5.0 on Google.",
   path: "/",
   keywords: [
     "website and app development company in Delhi",

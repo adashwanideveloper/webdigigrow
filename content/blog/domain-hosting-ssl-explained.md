@@ -6,8 +6,8 @@ tag: Web Basics
 date: 08 Dec 2026
 imageAlt: Domain name, web hosting server and SSL padlock explained
 excerpt: Domain, hosting and SSL are the three foundations of every website, yet many business owners are unsure what each one does. This plain-language guide explains them and what you should own.
-metaTitle: Domain vs Hosting vs SSL Explained Simply | WebDigiGrow
-metaDescription: Domain, web hosting and SSL explained in plain language for business owners, with tips on choosing, renewing and owning each one.
+metaTitle: Web Hosting, Domain & SSL Explained Simply | WebDigiGrow
+metaDescription: What web hosting is, how it differs from a domain and an SSL certificate, and how to choose, renew and own each one. Plain language, no jargon.
 service: /website-development
 ---
 

@@ -7,13 +7,14 @@ const ecommerceWebsiteDevelopment = {
   icon: "cart",
   tone: "green",
   meta: {
-    title: "E-commerce Website Development Company in Delhi | WebDigiGrow",
+    title: "E-commerce & Shopify Development Company in Delhi | WebDigiGrow",
     description:
       "E-commerce website development on Shopify, WooCommerce or custom code: fast product pages, UPI and card payments, shipping, GST invoices and SEO.",
     keywords: [
       "ecommerce website development",
       "ecommerce website development company in Delhi",
       "Shopify development company",
+      "Shopify agency in Delhi",
       "Shopify developer Delhi",
       "WooCommerce development",
       "online store development India",

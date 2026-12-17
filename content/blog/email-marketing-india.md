@@ -6,8 +6,8 @@ tag: Email
 date: 08 Dec 2026
 imageAlt: Email marketing campaign planned for Indian business customers
 excerpt: Email is still one of the most reliable marketing channels, especially for B2B and repeat customers. Here is how Indian businesses can build lists, send useful campaigns, automate follow-ups and measure results.
-metaTitle: Email Marketing for Indian Businesses: Guide | WebDigiGrow
-metaDescription: Email marketing for Indian businesses: building a permission-based list, campaign types, automation, writing tips, deliverability and results.
+metaTitle: Email Marketing in India: A Guide for Businesses | WebDigiGrow
+metaDescription: Email marketing in India for growing businesses: building a permission-based list, campaigns, automation, writing tips, deliverability and results.
 service: /digital-marketing-seo
 ---
 

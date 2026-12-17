@@ -6,8 +6,8 @@ tag: Branding
 date: 08 Dec 2026
 imageAlt: Business rebranding from an old logo to a refreshed identity
 excerpt: A rebrand can reposition your business for growth, or confuse loyal customers if handled badly. Here is how to know when to rebrand, refresh or stay put, and how to plan a smooth transition.
-metaTitle: Rebranding Your Business: When and How | WebDigiGrow
-metaDescription: How to rebrand a business well: signs it is time, refresh vs full rebrand, research, protecting SEO and recognition, planning the rollout and announcing the change.
+metaTitle: Rebranding Your Business: When, Why and How | WebDigiGrow
+metaDescription: Business rebranding done well: signs it is time, refresh vs full rebrand, research, protecting SEO and recognition, rollout and announcing it.
 service: /branding-design
 ---
 

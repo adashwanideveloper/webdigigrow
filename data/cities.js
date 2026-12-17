@@ -9,9 +9,9 @@ export const cities = [
     slug: "delhi",
     name: "Delhi",
     pin: "Delhi",
-    metaTitle: "Website & App Development Company in Delhi | WebDigiGrow",
+    metaTitle: "Website Designers in Delhi: Wazirpur, Rohini, NSP | WebDigiGrow",
     metaDescription:
-      "Website and mobile app development company in Delhi. Fast business websites, Android and iOS apps, CRM and local SEO for shops, clinics and institutes.",
+      "Website design and development in Delhi for businesses in Wazirpur, Ashok Vihar, Pitampura, Rohini and Netaji Subhash Place. Websites, apps and CRM.",
     keywords: [
       "website development company in Delhi",
       "app development company in Delhi",

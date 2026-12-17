@@ -6,8 +6,8 @@ tag: Sales
 date: 08 Dec 2026
 imageAlt: Field sales team app with visit check-ins, orders and attendance
 excerpt: Managing a field sales team with calls and spreadsheets is hard. A field sales app brings attendance, beat plans, visits, orders and reports together. Here is what it should include and how to roll it out.
-metaTitle: Field Sales Tracking App: Features & Rollout | WebDigiGrow
-metaDescription: What a field sales tracking app should include: attendance, beat plans, visit check-ins, order taking, collections, expenses, offline mode and manager dashboards.
+metaTitle: Field Sales App Features: What Your Team Needs | WebDigiGrow
+metaDescription: What a field sales tracking app should include: attendance, beat plans, GPS check-ins, order taking, expenses, offline mode and manager dashboards.
 service: /app-development
 ---
 

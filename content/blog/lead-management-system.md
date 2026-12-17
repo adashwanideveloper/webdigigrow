@@ -6,8 +6,8 @@ tag: CRM
 date: 08 Dec 2026
 imageAlt: Lead management system capturing, assigning and tracking enquiries
 excerpt: Every lost enquiry is lost revenue. A lead management system captures leads from every channel, routes them to the right person and makes sure follow-ups happen. Here is how it works.
-metaTitle: Lead Management System: How It Works | WebDigiGrow
-metaDescription: What a lead management system does: capture leads from every channel, remove duplicates, assign and alert, track follow-ups, score leads and report on sources.
+metaTitle: Online Lead Management System: How It Works | WebDigiGrow
+metaDescription: How an online lead management system works: capture leads from every channel, assign and alert, track follow-ups, score leads and report on sources.
 service: /crm-development
 ---
 

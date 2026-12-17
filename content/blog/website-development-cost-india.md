@@ -7,8 +7,8 @@ date: 05 Jun 2026
 updated: 08 Dec 2026
 imageAlt: Factors that decide the cost of a business website in India
 excerpt: Two website quotes for the "same" project can be very different. Here is what actually drives the cost of a business website in India, which parts are worth paying for, and how to get a quote you can compare fairly.
-metaTitle: Website Development Cost in India: What Decides It | WebDigiGrow
-metaDescription: What decides the cost of a business website in India? Pages, design, features, content, SEO and support explained, plus how to compare quotes fairly.
+metaTitle: Website Development Cost & Pricing in India | WebDigiGrow
+metaDescription: What decides website development cost and pricing in India: pages, design, features, content, SEO and support explained, plus how to compare quotes fairly.
 service: /website-development
 ---
 

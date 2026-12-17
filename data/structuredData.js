@@ -14,7 +14,7 @@ export const websiteData = {
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
   "name": business.name,
-  "alternateName": [business.shortName, "WebDigiGrow.com"],
+  "alternateName": [business.shortName, "Web Digi Grow", "WebDigiGrow.com"],
   "url": `${SITE_URL}/`,
   "publisher": { "@id": `${SITE_URL}/#business` }
 };
@@ -25,7 +25,7 @@ export const structuredData = {
   "@type": "ProfessionalService",
   "@id": `${SITE_URL}/#business`,
   "name": business.name,
-  "alternateName": business.shortName,
+  "alternateName": [business.shortName, "Web Digi Grow"],
   "url": `${SITE_URL}/`,
   "logo": `${SITE_URL}/logo.png`,
   "image": `${SITE_URL}/brand/og-image.png`,

@@ -202,13 +202,14 @@ export default async function BlogPostPage({ params }) {
             <div className="article__cover">
               <Image src={post.image} alt={post.imageAlt} width={1200} height={630} sizes="(max-width: 960px) 100vw, 800px" preload />
             </div>
-            {solution ? (
-              <Link href={solution.path} className="post-callout">
+            {service ? (
+              <Link href={service.path} className="post-callout">
                 <span className="post-callout__icon">
-                  <Icon name={solution.icon} size={18} />
+                  <Icon name={solution ? solution.icon : service.icon} size={18} />
                 </span>
                 <span>
-                  Want this built for your business? See our <strong>{solution.name}</strong> service.
+                  {solution ? "Want this built for your business?" : "Need help with this?"} See our <strong>{service.name}</strong>{" "}
+                  service.
                 </span>
                 <Icon name="arrowRight" size={18} />
               </Link>
