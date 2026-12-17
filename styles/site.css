@@ -15,20 +15,9 @@
 .topbar {
   position: relative;
   z-index: 51;
-  background: var(--grad-brand);
-  background-size: 200% 100%;
-  animation: topbar-flow 14s ease-in-out infinite alternate;
-  color: #fff;
+  background: var(--surface-2);
+  color: var(--ink-2);
   font-size: 14px;
-}
-
-@keyframes topbar-flow {
-  from {
-    background-position: 0% 50%;
-  }
-  to {
-    background-position: 100% 50%;
-  }
 }
 
 .topbar__inner {
@@ -36,7 +25,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 42px;
+  min-height: 38px;
 }
 
 .topbar p {
@@ -49,84 +38,45 @@
   gap: 10px;
   min-width: 0;
   white-space: nowrap;
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--muted);
 }
 
 .topbar__note strong {
   font-weight: 600;
-  color: #fff;
-}
-
-.topbar__hours {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  color: var(--ink-2);
 }
 
 .topbar__sep {
   opacity: 0.6;
 }
 
-.topbar__dot {
-  width: 8px;
-  height: 8px;
-  flex: none;
-  border-radius: 50%;
-  background: #b9f6ca;
-  box-shadow: 0 0 0 0 rgba(185, 246, 202, 0.7);
-  animation: topbar-ping 2s ease-out infinite;
-}
-
-@keyframes topbar-ping {
-  70% {
-    box-shadow: 0 0 0 8px rgba(185, 246, 202, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(185, 246, 202, 0);
-  }
-}
-
-.topbar__mobile {
-  display: none;
-}
-
 .topbar__contact {
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: 22px;
   flex: none;
+  white-space: nowrap;
 }
 
-.topbar__btn {
+.topbar__contact a {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #fff;
   font-weight: 500;
-  white-space: nowrap;
-  transition: background-color 0.2s, transform 0.2s var(--ease);
+  color: var(--ink);
 }
 
-.topbar__btn:hover {
-  background: rgba(255, 255, 255, 0.28);
-  transform: translateY(-1px);
+.topbar__contact a:hover {
+  color: var(--blue);
 }
 
-.topbar__btn--wa {
-  background: #fff;
-  border-color: #fff;
-  color: var(--green-dark);
-}
-
-.topbar__btn--wa:hover {
-  background: #eafff1;
+.topbar__contact svg {
+  color: var(--blue);
 }
 
 .topbar__label {
-  font-weight: 600;
+  font-weight: 400;
+  color: var(--muted);
 }
 
 @media (max-width: 1180px) {
@@ -136,45 +86,13 @@
 }
 
 @media (max-width: 900px) {
-  .topbar__note {
+  .topbar__note,
+  .topbar__contact .topbar__mail {
     display: none;
   }
 
-  .topbar__mobile {
-    display: block;
-    font-size: 13.5px;
-    white-space: nowrap;
-    color: rgba(255, 255, 255, 0.92);
-  }
-
-  .topbar__mobile strong {
-    color: #fff;
-    font-weight: 600;
-  }
-}
-
-@media (max-width: 560px) {
   .topbar__inner {
-    min-height: 44px;
-    gap: 10px;
-  }
-
-  .topbar__num,
-  .topbar__label {
-    display: none;
-  }
-
-  .topbar__btn {
-    width: 34px;
-    height: 34px;
-    padding: 0;
     justify-content: center;
-  }
-}
-
-@media (max-width: 340px) {
-  .topbar__mobile {
-    font-size: 12.5px;
   }
 }
 

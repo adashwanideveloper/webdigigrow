@@ -1,19 +1,16 @@
 import BlogGrid from "@/components/blocks/BlogGrid";
 import ContactBlock from "@/components/blocks/ContactBlock";
 import Faq from "@/components/blocks/Faq";
-import Image from "next/image";
-import LpHero from "@/components/landing/LpHero";
-import LpIndustries from "@/components/landing/LpIndustries";
-import LpJourney from "@/components/landing/LpJourney";
-import LpLaunch from "@/components/landing/LpLaunch";
-import LpLocal from "@/components/landing/LpLocal";
-import LpNumbers from "@/components/landing/LpNumbers";
-import LpPlan from "@/components/landing/LpPlan";
-import LpProcess from "@/components/landing/LpProcess";
-import LpServices from "@/components/landing/LpServices";
-import LpShowcase from "@/components/landing/LpShowcase";
-import LpStack from "@/components/landing/LpStack";
-import LpWhy from "@/components/landing/LpWhy";
+import {
+  HmFacts,
+  HmHero,
+  HmProcess,
+  HmPromises,
+  HmReach,
+  HmServices,
+  HmSolutions,
+  HmStack
+} from "@/components/home/HomeSections";
 import PageShell from "@/components/site/PageShell";
 import JsonLd from "@/components/ui/JsonLd";
 import { blogPosts } from "@/data/blogPosts";
@@ -24,15 +21,17 @@ import { structuredData, websiteData } from "@/data/structuredData";
 export const metadata = pageMetadata({
   title: "WebDigiGrow Website & App Development Company in Delhi NCR",
   description:
-    "Website and mobile app development company in Delhi NCR. Fast business websites, online stores and Android & iOS apps. Free quote: +91 73037 63053.",
+    "Website and mobile app development company in Delhi. Business websites, e-commerce, Android & iOS apps and CRM, with a fixed quote and code you own.",
   path: "/",
   keywords: [
+    "website and app development company in Delhi",
     "website development company in Delhi",
     "mobile app development company in Delhi",
-    "website designer in Delhi",
+    "website and application development company",
+    "web application development company in India",
     "app developer in Delhi",
     "e-commerce website development Delhi",
-    "web development company Delhi NCR",
+    "CRM development company Delhi",
     "WebDigiGrow",
     "WebDigiGrow Website & App Development"
   ]
@@ -43,25 +42,23 @@ export default function Home() {
     <PageShell>
       <JsonLd data={websiteData} />
       <JsonLd data={structuredData} />
-      <div className="lp-page">
-        <LpHero />
-        <LpServices />
-        <LpShowcase />
-        <LpJourney />
-        <LpNumbers />
-        <LpProcess />
-        <LpPlan />
-        <LpStack />
-        <LpLaunch />
-        <LpWhy />
-        <LpIndustries />
-        <LpLocal />
+      <div className="hm-page">
+        <HmHero />
+        <HmFacts />
+        <HmServices />
+        <HmSolutions />
+        <HmProcess />
+        <HmPromises />
+        <HmStack />
+        <HmReach />
         <ContactBlock heading="Tell us about your website or app" />
-        <Faq
-          faqs={generalFaqs}
-          art={<Image src="/assets/img/home/ai-chat.webp" alt="" width={980} height={900} sizes="(max-width: 900px) 70vw, 320px" />}
+        <Faq faqs={generalFaqs} soft />
+        <BlogGrid
+          posts={blogPosts.slice(0, 3)}
+          soft={false}
+          title="Latest from our blog"
+          intro="Practical guides on websites, apps, CRM and SEO, written by our team."
         />
-        <BlogGrid posts={blogPosts.slice(0, 3)} />
       </div>
     </PageShell>
   );

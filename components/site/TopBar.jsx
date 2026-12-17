@@ -1,45 +1,30 @@
 import Icon from "@/components/ui/Icon";
-import { business, whatsappLink } from "@/data/business";
+import { business } from "@/data/business";
 
-// Gradient contact strip above the header on every page: what WebDigiGrow
-// does, when it is open, and the call / WhatsApp number (the same number).
+// Quiet contact strip above the header on every page: what WebDigiGrow does,
+// when it is open, and the phone number and email as plain links. The
+// header below carries the call, WhatsApp and quote buttons.
 export default function TopBar() {
   return (
     <div className="topbar">
       <div className="container topbar__inner">
         <p className="topbar__note">
-          <span className="topbar__dot" aria-hidden="true" />
-          <strong>Website &amp; App Development Company</strong>
+          <strong>Website &amp; App Development Company in Delhi</strong>
           <span className="topbar__sep" aria-hidden="true">·</span>
           <span>{business.serviceAreaLabel}</span>
           <span className="topbar__sep topbar__hours" aria-hidden="true">·</span>
-          <span className="topbar__hours">
-            <Icon name="clock" size={14} /> {business.hoursLabel}
-          </span>
+          <span className="topbar__hours">{business.hoursLabel}</span>
         </p>
 
-        <p className="topbar__mobile">
-          Call / WhatsApp <strong>{business.phoneDisplay}</strong>
+        <p className="topbar__contact">
+          <a href={`tel:${business.phone}`}>
+            <Icon name="phone" size={14} />
+            <span className="topbar__label">Call / WhatsApp</span> {business.phoneDisplay}
+          </a>
+          <a className="topbar__mail" href={`mailto:${business.email}`}>
+            <Icon name="mail" size={14} /> {business.email}
+          </a>
         </p>
-
-        <div className="topbar__contact">
-          <a className="topbar__btn" href={`tel:${business.phone}`} aria-label={`Call ${business.phoneDisplay}`}>
-            <Icon name="phone" size={15} />
-            <span className="topbar__label">Call</span>
-            <span className="topbar__num">{business.phoneDisplay}</span>
-          </a>
-          <a
-            className="topbar__btn topbar__btn--wa"
-            href={whatsappLink()}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`WhatsApp ${business.phoneDisplay}`}
-          >
-            <Icon name="whatsapp" size={15} />
-            <span className="topbar__label">WhatsApp</span>
-            <span className="topbar__num">{business.phoneDisplay}</span>
-          </a>
-        </div>
       </div>
     </div>
   );
