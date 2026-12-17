@@ -1,220 +1,242 @@
-// Website development: the main service, so the most detailed page.
+// Website development: the main service. Main search phrase: "website
+// development company in Delhi"; supporting: website design and development,
+// web development company in India, e-commerce and web application development.
 const websiteDevelopment = {
   route: "/website-development",
   title: "Website Development",
-  shortTitle: "Website",
-  heading: "Website Development Company in Delhi NCR",
-  intro:
-    "We design and build fast, mobile-first websites for businesses in Delhi NCR and across India: business websites, online stores, landing pages and web apps that load quickly, rank on Google and turn visitors into calls, WhatsApp chats and enquiries.",
-  highlights: ["Fixed quote before work starts", "Ready for Google from day one", "You own the code and domain"],
-
-  overview: {
-    title: "A website that works as hard as you do",
-    paragraphs: [
-      "For most customers, your website is the first real conversation they have with your business. They find you on Google or Google Maps, tap through on their phone and decide in a few seconds whether to call you or go back to the search results. A slow, confusing or outdated site quietly sends those people to a competitor, even if your actual service is better.",
-      "WebDigiGrow builds websites around that moment. Every page is planned around what your customers search for, what they need to know before they get in touch and the easiest way for them to reach you: a call button, a WhatsApp chat or a short enquiry form. We write clear page structures, design a look that matches your brand, and build the site so it loads quickly on the mid-range Android phones most Indian customers use.",
-      "The result is a website you can be proud to share, that shows up when people search for what you do, and that keeps bringing in enquiries long after launch. You get a fixed quote before any work starts, a live preview link to follow progress every week, and full ownership of your code, domain and accounts."
+  serviceType: "Website design and development",
+  tone: "blue",
+  meta: {
+    title: "Website Development Company in Delhi, India | WebDigiGrow",
+    description:
+      "Website development company in Delhi: business websites, e-commerce stores and web apps that load fast, rank on Google and bring enquiries. Fixed quote.",
+    keywords: [
+      "website development company in Delhi",
+      "website design and development company",
+      "web development company in Delhi",
+      "web development company in India",
+      "website developer in Delhi",
+      "ecommerce website development company",
+      "custom website development",
+      "web application development company"
     ]
   },
 
-  guide: {
-    title: "Before you start: four things to decide",
-    points: [
+  hero: {
+    kicker: "Website design & development · Delhi, India",
+    h1: "Website Development Company in Delhi",
+    lead:
+      "We design and build business websites, online stores and web applications that load fast on any phone, show up on Google and turn visitors into calls, WhatsApp chats and enquiries. For businesses in Delhi NCR, across India and abroad.",
+    whatsapp: "Hello WebDigiGrow, I want to discuss a new website.",
+    note: ["Pages load in under 2 s", "Tested on real phones"]
+  },
+
+  facts: [
+    ["4–6 wks", "typical time to launch a business website"],
+    ["Fixed", "quote and written page list before work starts"],
+    ["Weekly", "preview link to review the site as it is built"],
+    ["100%", "of the code, domain and hosting in your name"]
+  ],
+
+  overview: {
+    title: "Website design and development for businesses that want enquiries, not just a nice look",
+    paragraphs: [
+      "Most customers meet your business on a phone. They search on Google, open two or three websites and decide within seconds which one to call. If your site is slow, hard to read on a small screen or vague about what you offer, they go back and choose someone else, even when your service is better.",
+      "As a website development company in Delhi, we build sites around that moment. We start with what your customers search for and what they need to know before they get in touch. Then we plan the pages, write or refine the content with you, design a look that fits your brand and build the site to load quickly on mid-range Android phones and slow connections.",
+      "Every website we deliver includes the technical groundwork Google expects: clean page structure, titles and descriptions, structured data, an XML sitemap and Search Console set up on launch day. Call, WhatsApp and enquiry buttons are where people look for them, and every enquiry is tracked so you can see which pages bring business.",
+      "You get a fixed quote and a written list of pages and features before any work begins, a preview link every week while we build, and full ownership of the code, domain and hosting accounts when we hand over."
+    ],
+    summary: [
+      "Business websites, e-commerce stores, landing pages and web apps",
+      "Custom design, built mobile-first and tested on real phones",
+      "SEO groundwork, Analytics and Search Console set up at launch",
+      "Written scope and fixed quote before any work starts",
+      "Code, domain and accounts registered in your name"
+    ]
+  },
+
+  services: {
+    title: "Our website development services",
+    intro: "From a five-page company site to a full online store or customer portal, every project is built on the same fast, search-friendly foundation.",
+    items: [
       {
-        title: "What should visitors do?",
-        text: "Decide the main action you want: a call, a WhatsApp chat, a booking or an online order. Every page is then designed to lead people towards it."
+        icon: "briefcase",
+        title: "Business & corporate websites",
+        text: "Company websites for service businesses, clinics, consultants, manufacturers and schools, with a page for every service and location so you can be found for each one.",
+        link: ["Pages every business site needs", "/blog/pages-for-business-website"]
       },
       {
-        title: "Which services and areas matter most?",
-        text: "List the services that bring the most profit and the areas you serve. These become your most important pages for Google."
+        icon: "cart",
+        title: "E-commerce website development",
+        text: "Online stores on Shopify, WooCommerce or a custom build, with product filters, UPI, card and cash-on-delivery payments, shipping rules and order emails.",
+        link: ["E-commerce development guide", "/blog/ecommerce-website-development-india"]
       },
       {
-        title: "Who will update the site?",
-        text: "If your team will add offers, products or blog posts, we choose a setup with an easy admin panel. If not, we keep it simple and handle updates for you."
+        icon: "layout",
+        title: "Web application development",
+        text: "Customer portals, booking systems, dashboards and members' areas with secure logins, user roles and connections to the tools you already use.",
+        link: ["Customer portal guide", "/blog/customer-portal-development"]
       },
       {
-        title: "What content do you already have?",
-        text: "Logos, photos, product lists and existing text speed things up. If something is missing, we help you write and source it."
+        icon: "target",
+        title: "Landing pages for ads",
+        text: "Fast, focused pages for Google Ads and Meta campaigns, built around one offer and one action, with conversion tracking set up properly.",
+        link: ["Landing page tips", "/blog/landing-page-conversion-tips"]
+      },
+      {
+        icon: "penTool",
+        title: "WordPress website development",
+        text: "Easy-to-edit WordPress sites for teams that want to update pages, offers and blog posts themselves, built lean so they stay fast and secure.",
+        link: ["WordPress or custom?", "/blog/wordpress-vs-custom-website"]
+      },
+      {
+        icon: "zap",
+        title: "Website redesign & speed fixes",
+        text: "A faster, clearer version of your current site that keeps your Google rankings, with every old URL redirected and Core Web Vitals brought into the green.",
+        link: ["Redesign checklist", "/blog/website-redesign-checklist"]
       }
     ]
   },
 
   included: {
-    title: "What's included in every website we build",
-    intro: "No hidden extras. These are part of every website project, whatever its size.",
+    title: "What every website project includes",
+    intro: "No hidden extras. Whatever the size of the site, these come as standard.",
     items: [
-      {
-        icon: "layout",
-        title: "Custom design for your brand",
-        text: "A layout designed for your business and your customers, not a reused template. You review and approve the design before we build it."
-      },
-      {
-        icon: "smartphone",
-        title: "Mobile-first and fast",
-        text: "Built and tested on real phones first, with optimised images and clean code so pages load quickly even on a 4G connection."
-      },
-      {
-        icon: "search",
-        title: "SEO built in",
-        text: "Clean URLs, page titles, meta descriptions, headings, structured data, an XML sitemap and Google Search Console set up at launch."
-      },
-      {
-        icon: "phone",
-        title: "Enquiry-ready on every page",
-        text: "Click-to-call, WhatsApp and quote buttons where customers expect them, with enquiries sent to your email and phone."
-      },
-      {
-        icon: "barChart",
-        title: "Analytics and tracking",
-        text: "Google Analytics 4 with call, WhatsApp and form tracking, so you can see which pages and searches bring customers."
-      },
-      {
-        icon: "shield",
-        title: "Security, hosting and support",
-        text: "SSL, backups and updates, help with hosting and domain setup, and support after launch for fixes and new pages."
-      }
-    ]
-  },
-
-  types: {
-    title: "Websites we build",
-    intro: "From a five-page business site to a full online store, each is built on the same fast, search-friendly foundation.",
-    items: [
-      {
-        title: "Business websites",
-        text: "Professional sites for service businesses, clinics, consultants, schools and local shops, with service pages that rank and clear ways to get in touch.",
-        tags: ["Service pages", "Google Maps", "Enquiry forms"]
-      },
-      {
-        title: "E-commerce stores",
-        text: "Online stores with product catalogues, cart and checkout, UPI, card and cash-on-delivery payments, order emails and an easy admin panel.",
-        tags: ["Shopify", "WooCommerce", "Custom store"]
-      },
-      {
-        title: "Landing pages",
-        text: "Focused pages for Google Ads, Meta campaigns and launches, built to load instantly and convert visitors into leads you can track.",
-        tags: ["Google Ads", "Lead capture", "A/B ready"]
-      },
-      {
-        title: "Web apps and portals",
-        text: "Customer portals, booking systems, dashboards and members' areas with logins, roles and data that sync with your other tools.",
-        tags: ["Next.js", "Logins & roles", "Integrations"]
-      },
-      {
-        title: "Website redesigns",
-        text: "A fresh, faster version of your existing site that keeps your Google rankings, with redirects planned for every old page.",
-        tags: ["SEO-safe migration", "Faster pages", "New design"]
-      },
-      {
-        title: "WordPress websites",
-        text: "Easy-to-edit WordPress sites for businesses that want to update pages, posts and offers themselves without calling a developer.",
-        tags: ["Easy editing", "Blog", "Plugins"]
-      }
+      ["Custom design", "Designed for your business and approved by you before we build"],
+      ["Mobile-first build", "Tested on real Android phones, iPhones and desktop browsers"],
+      ["Fast loading", "Optimised images, clean code and caching for slow networks"],
+      ["On-page SEO", "Titles, descriptions, headings, schema and a sitemap"],
+      ["Search Console & Analytics", "Set up on launch day, with call and form tracking"],
+      ["Enquiry tools", "Call, WhatsApp and quote buttons with instant email alerts"],
+      ["SSL and security", "HTTPS, secure forms, spam protection and backups"],
+      ["Handover", "Logins, source code and a short guide to editing your site"]
     ]
   },
 
   process: {
-    title: "How your website gets built",
-    intro: "A clear process with your approval at every stage, so there are no surprises at launch.",
+    title: "Our website development process",
+    intro: "Five clear stages with your approval at each one, so nothing at launch comes as a surprise.",
     steps: [
-      {
-        title: "Free consultation",
-        text: "We talk about your business, your customers and what the website needs to do, by phone, WhatsApp or video call."
-      },
-      {
-        title: "Plan and fixed quote",
-        text: "You get a written scope listing every page and feature, a timeline and a fixed quote. Nothing starts until you approve it."
-      },
-      {
-        title: "Design and approval",
-        text: "We design the key pages for desktop and mobile. You review them, ask for changes and approve before we write any code."
-      },
-      {
-        title: "Build with weekly previews",
-        text: "We build the site on a private preview link, so you can check progress every week and share feedback as we go."
-      },
-      {
-        title: "Launch, Google setup and support",
-        text: "We go live on your domain, connect Search Console, Analytics and your Google Business Profile, and stay on for support."
-      }
+      { when: "Day 1", title: "Discovery call", text: "We learn how your business wins customers and what the website has to do for you." },
+      { when: "Within a few days", title: "Scope & fixed quote", text: "A written list of pages, features and integrations, a timeline and a fixed price." },
+      { when: "Week 1–2", title: "Design", text: "Key pages designed for mobile and desktop. You comment and approve before any code." },
+      { when: "Week 2–5", title: "Development", text: "We build on a private preview link that you can check and share every week." },
+      { when: "Launch week", title: "Launch & handover", text: "Testing, go-live, Google setup, and every login and file handed over to you." }
     ]
   },
 
-  quality: {
-    title: "Built for speed, search and enquiries",
-    intro: "What makes our websites different is the work you do not see: performance, structure and tracking.",
-    points: [
-      {
-        icon: "zap",
-        title: "Fast loading",
-        text: "Optimised images, modern code and server rendering keep pages quick, which helps both visitors and Google rankings."
-      },
-      {
-        icon: "search",
-        title: "Search-ready structure",
-        text: "Each service and location gets its own page with the right headings, schema and internal links, so Google understands what you offer."
-      },
-      {
-        icon: "activity",
-        title: "Measured results",
-        text: "Calls, WhatsApp taps and form enquiries are tracked from day one, so decisions are based on real numbers."
-      }
+  compare: {
+    title: "WordPress, Shopify or a custom website: which is right for you?",
+    intro: "The right platform depends on who will update the site, what it needs to do and how much it has to grow. We recommend one only after we understand your plans.",
+    cols: ["WordPress", "Shopify", "Custom (Next.js)"],
+    rows: [
+      ["Best for", "Content-led business sites and blogs", "Online stores of any size", "Fast lead-generation sites and web apps"],
+      ["Editing", "Easy page and post editor", "Easy product and order admin", "Custom admin panel built for your content"],
+      ["Speed", "Good when built lean", "Good, hosted by Shopify", "Excellent, server-rendered pages"],
+      ["Running costs", "Hosting and some plugins", "Monthly Shopify plan and apps", "Hosting only"],
+      ["Flexibility", "Large plugin library", "App store, some limits on checkout", "Anything you need, built to order"]
     ],
-    tech: ["Next.js", "React", "WordPress", "Shopify", "WooCommerce", "Node.js", "Razorpay", "Google Analytics 4", "Search Console"]
+    note: "Not sure? Tell us what you want the website to do and who will look after it, and we will recommend one option with the reasons in writing."
+  },
+
+  cost: {
+    title: "What affects website development cost",
+    intro: "Two websites that look similar can be very different projects. These are the things that decide the effort, and so the price.",
+    note: "After a free call we send a written scope that lists every page, feature and integration with one fixed price. If you later want something extra, we quote it separately before doing it, so the bill never grows quietly.",
+    factors: [
+      { title: "Number of pages and templates", text: "A five-page site and a fifty-page site with service and location pages need very different amounts of design and content work." },
+      { title: "Custom design or a refined theme", text: "A fully custom design takes longer than adapting a well-built theme to your brand, but makes you stand out more." },
+      { title: "Online store and payments", text: "Product catalogues, variants, payment gateways, shipping rules and order emails add development and testing time." },
+      { title: "Integrations", text: "Connecting a CRM, booking system, WhatsApp API, ERP or accounting tool depends on the systems involved." },
+      { title: "Content and copywriting", text: "If we write the text and prepare the images, that work is part of the project; if you provide them, it is not." },
+      { title: "Languages and locations", text: "Each extra language or city page adds pages to design, write and set up for search." }
+    ]
+  },
+
+  why: {
+    title: "Why choose WebDigiGrow as your website development company",
+    intro: "Clients stay with us because the process is clear and the websites keep working long after launch.",
+    items: [
+      { icon: "fileText", title: "A fixed quote you can hold us to", text: "Every page and feature is listed in writing before we start, with one agreed price." },
+      { icon: "layout", title: "You see progress every week", text: "A private preview link means problems are spotted in days, not at the end." },
+      { icon: "search", title: "Built to be found", text: "SEO groundwork and Core Web Vitals are part of the build, not an expensive add-on." },
+      { icon: "smartphone", title: "Designed for phones first", text: "Most of your visitors use a phone, so that is where we design and test first." },
+      { icon: "key", title: "No lock-in", text: "Domain, hosting, code and logins are in your name. You are free to leave at any time." },
+      { icon: "headphones", title: "Support after launch", text: "Updates, fixes and new pages from the team that built your site." }
+    ]
+  },
+
+  tech: {
+    title: "Technologies we use for website development",
+    intro: "Modern, well-supported tools that keep your website fast, secure and easy to maintain.",
+    groups: [
+      { title: "Frameworks & CMS", items: ["Next.js", "React", "WordPress", "Shopify", "WooCommerce"] },
+      { title: "Backend & data", items: ["Node.js", "REST APIs", "PostgreSQL", "MySQL"] },
+      { title: "Payments & tools", items: ["Razorpay", "UPI", "Stripe", "WhatsApp API", "Google Maps"] },
+      { title: "Search & tracking", items: ["Search Console", "Google Analytics 4", "Schema markup", "Core Web Vitals"] }
+    ]
   },
 
   industries: {
-    title: "Websites for every kind of business",
-    items: [
-      { icon: "heartPulse", name: "Clinics & doctors", text: "Appointment booking, doctor profiles and Google Maps visibility." },
-      { icon: "bookOpen", name: "Schools & coaching", text: "Admission enquiries, course pages and results." },
-      { icon: "home", name: "Real estate", text: "Property listings with lead capture and site-visit booking." },
-      { icon: "shoppingBag", name: "Retail & brands", text: "Online stores with UPI and cash-on-delivery payments." },
-      { icon: "coffee", name: "Restaurants & cafés", text: "Menus, table booking and direct online ordering." },
-      { icon: "briefcase", name: "Professional services", text: "CA firms, lawyers and consultants who win trust online." }
-    ]
+    title: "Industries we build websites for",
+    items: ["Clinics & hospitals", "Schools & coaching", "Real estate", "Restaurants & cafés", "Retail & D2C brands", "Manufacturers & exporters", "CA firms & consultants", "Travel & hotels", "Salons & gyms", "Startups & SaaS"]
   },
 
   local: {
-    title: "Website development across Delhi NCR",
-    paragraphs: [
-      "We work with businesses in Delhi, New Delhi, Noida, Greater Noida, Gurugram, Ghaziabad and Faridabad, and with clients across India over phone, WhatsApp and video calls. Being local to Delhi NCR means we understand how customers here search, compare and decide, and we can build pages that target the areas you actually serve.",
-      "If your customers search for services 'near me' or in a specific area, we can create location pages and connect your website with your Google Business Profile, so you appear in both Google search results and Google Maps."
-    ]
+    title: "Website development in Delhi NCR, across India and worldwide",
+    india:
+      "We build websites for businesses across Delhi, including Wazirpur, Ashok Vihar, Pitampura, Rohini, Karol Bagh and South Delhi, and across Noida, Gurugram, Ghaziabad and Faridabad. Clients anywhere in India work with us over calls, video and WhatsApp in exactly the same way.",
+    abroad:
+      "Businesses and agencies in the USA, the UK, Germany, Canada, Australia and the UAE hire us for fixed-price websites, dedicated developers and white-label work, with a call window agreed in their time zone."
   },
+
+  guides: ["website-development-cost-india", "wordpress-vs-custom-website", "website-redesign-checklist"],
+  guidesTitle: "Guides on website development",
+  guidesIntro: "Straight answers to the questions clients ask us before they start a website.",
+
+  faqTitle: "Website development FAQs",
+  contactHeading: "Tell us about your website",
 
   faqs: [
     [
-      "How much does a website cost?",
-      "It depends on what the website needs to do. A simple business website, an online store and a custom web app are very different projects. After a free call we send a written, fixed quote that lists every page and feature, so you know the exact cost before any work starts and there are no surprise bills."
+      "How much does website development cost in Delhi?",
+      "It depends on the number of pages, whether the design is custom, and features such as an online store, bookings or integrations. After a free call we send a written scope with one fixed price, so you know the full cost before any work starts."
     ],
     [
       "How long does it take to build a website?",
-      "A typical business website takes about two to four weeks from approved design to launch. Online stores and web apps take longer, depending on the number of products, features and integrations. Your quote includes a timeline with clear milestones, and you can follow progress on a live preview link."
+      "A typical business website takes four to six weeks from the first call to launch. Online stores and web applications take longer, depending on products, features and integrations. Your quote includes a timeline with clear milestones."
     ],
     [
-      "Will my website show up on Google?",
-      "Every website we build is set up for search from day one: fast pages, proper titles and descriptions, headings, structured data, an XML sitemap and Google Search Console. Ranking for competitive searches also takes good content and time, which our SEO service can help with after launch."
+      "Do you build e-commerce websites?",
+      "Yes. We build online stores on Shopify, WooCommerce or a custom platform, with product filters, UPI, card and cash-on-delivery payments, shipping rules, order emails and an easy admin panel."
     ],
     [
-      "Will my website work well on mobile phones?",
-      "Yes. We design for mobile first and test on real Android phones and iPhones, because most of your visitors will be on a phone. Buttons are easy to tap, text is easy to read, and call and WhatsApp buttons are always within reach."
+      "Will my website rank on Google?",
+      "Every site we build has the technical groundwork Google expects: fast pages, proper titles and headings, structured data, a sitemap and Search Console. Ranking for competitive searches also needs good content and time, which our SEO service can help with after launch."
     ],
     [
       "Can I update the website myself?",
-      "Yes. Depending on your needs we can add an easy admin panel or build on WordPress, so you can change text, photos, offers and blog posts yourself. We also offer support if you would rather send changes to us."
+      "Yes. We can build on WordPress or add a simple admin panel so you can edit text, photos, offers and blog posts yourself. If you prefer, you can send changes to us instead."
     ],
     [
-      "Can you redesign my existing website without losing rankings?",
-      "Yes. We keep the pages and URLs that already rank, set up 301 redirects for anything that moves, and carry over titles, descriptions and content, so your existing Google visibility is protected while the site gets faster and better looking."
+      "Can you redesign my website without losing rankings?",
+      "Yes. We keep the pages that already rank, redirect every URL that changes, and carry over titles, descriptions and content, so your search visibility is protected while the site gets faster and clearer."
     ],
     [
-      "Do I own the website, domain and code?",
-      "Yes. The domain, hosting accounts, code, design files and content all belong to you. We set accounts up in your name and hand over every login at launch."
+      "Do you build websites for clients outside Delhi and outside India?",
+      "Yes. We work with businesses across India and with clients in the USA, UK, Europe, Canada, Australia and the UAE, with a written scope, weekly previews and an agreed call window."
     ],
     [
-      "Do you provide support after the website goes live?",
-      "Yes. We fix issues, keep the site updated and secure, and add new pages, features or landing pages as your business grows. You can reach us by phone or WhatsApp."
+      "Who owns the website, domain and code?",
+      "You do. The domain, hosting, source code, design files and content are registered in your name, and we hand over every login at launch."
+    ],
+    [
+      "What do you need from me to start?",
+      "Your logo, any photos you have, a list of your services and the areas you serve. If something is missing, we help you write the content and source suitable images."
+    ],
+    [
+      "Do you offer website maintenance after launch?",
+      "Yes. We handle updates, security patches, backups, fixes and new pages, either as needed or on a monthly support plan."
     ]
   ]
 };

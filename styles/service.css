@@ -1,0 +1,455 @@
+/* ==========================================================================
+   Service pages (components/service/ServicePage.jsx). Builds on the hm-
+   pieces in styles/home.css; everything here is prefixed "sx-". Flat
+   colours, full outlines or soft shadows, never one-sided borders.
+   ========================================================================== */
+
+.sx-hero {
+  padding-top: 20px;
+}
+
+.sx-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 clamp(20px, 3vw, 36px);
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.sx-crumbs li + li::before {
+  content: "/";
+  margin-right: 6px;
+  color: var(--muted-2);
+}
+
+.sx-crumbs a {
+  color: var(--muted);
+}
+
+.sx-crumbs a:hover {
+  color: var(--blue);
+}
+
+.sx-crumbs [aria-current] {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.sx-hero .hm-hero h1,
+.sx-hero h1 {
+  max-width: 15ch;
+}
+
+/* Hero panel tint follows the service's colour. */
+.sx-tone--blue { background: var(--blue-tint); }
+.sx-tone--green { background: var(--green-tint); }
+.sx-tone--violet { background: var(--violet-tint); }
+.sx-tone--teal { background: var(--teal-tint); }
+.sx-tone--pink { background: var(--pink-tint); }
+.sx-tone--orange { background: var(--orange-tint); }
+.sx-tone--amber { background: #fef5d9; }
+
+.sx-lead {
+  font-size: 18px;
+  color: var(--muted);
+}
+
+/* ---------- Overview ---------- */
+
+.sx-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+
+.sx-overview__text h2 {
+  margin-bottom: 20px;
+}
+
+.sx-overview__text p {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.sx-summary {
+  position: sticky;
+  top: 110px;
+  padding: 28px;
+  border: 1px solid var(--line-2);
+  border-radius: 22px;
+  background: var(--surface);
+}
+
+.sx-summary h3 {
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.sx-summary ul {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.sx-summary li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.sx-summary li svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--green);
+}
+
+/* ---------- Services ---------- */
+
+.sx-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.sx-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 26px;
+  border: 1px solid var(--line-2);
+  border-radius: 22px;
+  background: #fff;
+  transition: box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.sx-card:hover {
+  border-color: var(--blue-soft);
+  box-shadow: 0 20px 40px -28px rgba(20, 34, 72, 0.4);
+}
+
+.sx-card h3 {
+  margin: 18px 0 10px;
+  font-size: 19px;
+}
+
+.sx-card p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.sx-card .text-link {
+  margin-top: auto;
+  font-size: 15px;
+}
+
+.sx-cards > :nth-child(3n + 2) .hm-icon {
+  background: var(--green-tint);
+  color: var(--green);
+}
+
+.sx-cards > :nth-child(3n) .hm-icon {
+  background: var(--violet-tint);
+  color: #5a3ae6;
+}
+
+/* ---------- Included ---------- */
+
+.sx-included {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+
+.sx-checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 12px;
+  list-style: none;
+  border: 1px solid var(--line-2);
+  border-radius: 24px;
+  background: var(--surface);
+}
+
+.sx-checks li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.sx-checks__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--green-tint);
+  color: var(--green);
+}
+
+.sx-checks strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sx-checks small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Process ---------- */
+
+.sx-steps--5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.sx-steps li {
+  padding: 26px 22px;
+}
+
+/* ---------- Comparison table ---------- */
+
+.sx-table {
+  overflow-x: auto;
+  border: 1px solid var(--line-2);
+  border-radius: 22px;
+  background: #fff;
+}
+
+.sx-table table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 15px;
+}
+
+.sx-table th,
+.sx-table td {
+  padding: 16px 20px;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.sx-table thead th {
+  background: var(--surface-2);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sx-table thead th:first-child {
+  border-top-left-radius: 21px;
+}
+
+.sx-table thead th:last-child {
+  border-top-right-radius: 21px;
+}
+
+.sx-table tbody th {
+  width: 22%;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sx-table td {
+  color: var(--ink-2);
+}
+
+.sx-table tbody tr:nth-child(even) {
+  background: var(--surface);
+}
+
+.sx-table tbody tr:last-child th {
+  border-bottom-left-radius: 21px;
+}
+
+.sx-table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 21px;
+}
+
+.sx-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 20px 0 0;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--amber-soft);
+  color: #5c3c00;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.sx-note svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* ---------- Cost ---------- */
+
+.sx-cost {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+
+.sx-quote {
+  margin-top: 24px;
+  padding: 24px;
+  border: 1px solid var(--line-2);
+  border-radius: 20px;
+  background: #fff;
+}
+
+.sx-quote strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sx-quote p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.sx-factors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sx-factors li {
+  padding: 24px;
+  border: 1px solid var(--line-2);
+  border-radius: 20px;
+  background: #fff;
+}
+
+.sx-factors__num {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: var(--blue-tint);
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sx-factors h3 {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.sx-factors p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ---------- Technology ---------- */
+
+.sx-stack--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sx-stack--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.sx-stack__group {
+  background: #fff;
+}
+
+/* Section backgrounds alternate; the enquiry block sits on grey here. */
+.sx .contact {
+  background: var(--surface);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .sx-steps--5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sx-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sx-stack--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .sx-overview,
+  .sx-included,
+  .sx-cost {
+    grid-template-columns: 1fr;
+  }
+
+  .sx-summary {
+    position: static;
+  }
+
+  .sx-steps--5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sx-stack--3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .sx-cards,
+  .sx-checks,
+  .sx-factors,
+  .sx-steps--5,
+  .sx-stack--4 {
+    grid-template-columns: 1fr;
+  }
+
+  .sx-card,
+  .sx-factors li {
+    padding: 22px 20px;
+  }
+}
+
+.sx .hm-promises__intro h2 {
+  font-size: clamp(26px, 2.6vw, 36px);
+}

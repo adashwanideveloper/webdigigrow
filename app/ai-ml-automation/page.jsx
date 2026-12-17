@@ -1,22 +1,16 @@
-import ServiceDetail from "@/components/blocks/ServiceDetail";
+import ServicePage from "@/components/service/ServicePage";
 import PageShell from "@/components/site/PageShell";
 import { pageMetadata } from "@/data/seo";
 import { servicePages } from "@/data/servicePages";
 
-const service = servicePages["ai-ml-automation"];
+const page = servicePages["ai-ml-automation"];
 
-export const metadata = pageMetadata({
-  title: "AI & Automation Development Company in India | WebDigiGrow",
-  description:
-    "AI chatbots, workflow automation and smart dashboards for businesses in Delhi NCR and India. Practical AI from WebDigiGrow that saves time and wins more leads.",
-  path: "/ai-ml-automation",
-  keywords: ["AI development company India", "AI chatbot development", "business automation India", "AI automation agency Delhi", "OpenAI integration India"]
-});
+export const metadata = pageMetadata({ ...page.meta, path: page.route });
 
 export default function AiAutomationPage() {
   return (
     <PageShell>
-      <ServiceDetail service={service} />
+      <ServicePage page={page} />
     </PageShell>
   );
 }

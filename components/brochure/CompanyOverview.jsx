@@ -48,9 +48,9 @@ function MainService({ slug, page, kicker }) {
         <div>
           <p className={styles.eyebrow}>{s.title}</p>
           <h2 className={styles.h2}>{s.overview.title}</h2>
-          <p className={styles.lead}>{s.intro}</p>
+          <p className={styles.lead}>{s.hero.lead}</p>
           <ul className={styles.checks}>
-            {s.highlights.map((h) => (
+            {s.overview.summary.slice(0, 3).map((h) => (
               <li key={h}>
                 <Icon name="check" size={14} /> {h}
               </li>
@@ -62,9 +62,9 @@ function MainService({ slug, page, kicker }) {
         </div>
       </div>
 
-      <h3 className={styles.h3}>{s.included.title}</h3>
+      <h3 className={styles.h3}>{s.services.title}</h3>
       <div className={styles.grid3}>
-        {s.included.items.map((item, i) => (
+        {s.services.items.map((item, i) => (
           <div key={item.title} className={styles.card}>
             <Badge icon={item.icon} tone={tones[i % 4]} />
             <b>{item.title}</b>
@@ -73,18 +73,13 @@ function MainService({ slug, page, kicker }) {
         ))}
       </div>
 
-      <h3 className={styles.h3}>{s.types.title}</h3>
+      <h3 className={styles.h3}>{s.included.title}</h3>
       <div className={styles.types}>
-        {s.types.items.map((t, i) => (
-          <div key={t.title} className={styles.type}>
+        {s.included.items.slice(0, 6).map(([title], i) => (
+          <div key={title} className={styles.type}>
             <span className={styles.num}>{String(i + 1).padStart(2, "0")}</span>
             <div>
-              <b>{t.title}</b>
-              <div className={styles.tags}>
-                {t.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
+              <b>{title}</b>
             </div>
           </div>
         ))}
@@ -92,7 +87,7 @@ function MainService({ slug, page, kicker }) {
 
       <div className={styles.tech}>
         <span>Built with</span>
-        {s.quality.tech.slice(0, 7).map((t) => (
+        {s.tech.groups.flatMap((g) => g.items).slice(0, 7).map((t) => (
           <i key={t}>{t}</i>
         ))}
       </div>
@@ -114,13 +109,13 @@ function SmallService({ slug, tone }) {
         <h3>{s.overview.title}</h3>
         <p>{info.short}</p>
         <ul className={styles.dots}>
-          {s.included.items.slice(0, 4).map((item) => (
+          {s.services.items.slice(0, 4).map((item) => (
             <li key={item.title}>{item.title}</li>
           ))}
         </ul>
         <div className={styles.tags}>
-          {s.types.items.slice(0, 4).map((t) => (
-            <span key={t.title}>{t.title}</span>
+          {s.included.items.slice(0, 4).map(([title]) => (
+            <span key={title}>{title}</span>
           ))}
         </div>
       </div>
