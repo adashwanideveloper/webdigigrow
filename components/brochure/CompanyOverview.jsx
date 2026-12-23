@@ -137,11 +137,6 @@ export default function CompanyOverview() {
 
       {/* 1. Cover */}
       <section className={`${styles.sheet} ${styles.cover}`}>
-        <div className={styles.aurora} aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </div>
         <div className={styles.coverInner}>
           <img src="/brand/webdigigrow-logo-dark.svg" alt="WebDigiGrow - Website & App Development" className={styles.coverLogo} />
           <span className={styles.edition}>Company Overview · 2026</span>
@@ -359,11 +354,6 @@ export default function CompanyOverview() {
 
       {/* 9. Contact */}
       <section className={`${styles.sheet} ${styles.closing}`}>
-        <div className={styles.aurora} aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </div>
         <div className={styles.closeInner}>
           <img src="/brand/webdigigrow-logo-dark.svg" alt="WebDigiGrow" className={styles.coverLogo} />
           <span className={styles.edition}>Let&apos;s talk</span>

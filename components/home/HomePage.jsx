@@ -1,24 +1,30 @@
+import Image from "next/image";
 import Link from "next/link";
 import BlogGrid from "@/components/blocks/BlogGrid";
-import ContactBlock from "@/components/blocks/ContactBlock";
 import Faq from "@/components/blocks/Faq";
-import BuildPicker from "@/components/home/BuildPicker";
-import Showcase from "@/components/home/Showcase";
-import { HeroDecor, ProcessFlow, WorldReach } from "@/components/home/HomeGraphics";
+import EnquiryForm from "@/components/common/EnquiryForm";
+import LiveBuild from "@/components/home/LiveBuild";
+import { IMG, StoryArt } from "@/components/home/Screens";
+import EnquiryFields from "@/components/site/EnquiryFields";
 import Icon from "@/components/ui/Icon";
 import { blogPosts } from "@/data/blogPosts";
 import { business, googleMapsLink, whatsappLink } from "@/data/business";
 import { cities, cityPath } from "@/data/cities";
-import { chooseItems, homeFaqs } from "@/data/home";
+import { chooseItems, costRows, delhiAreas, homeFaqs, stories, trades } from "@/data/home";
 import { INDIA_PATH, indiaCities, indiaCityPath } from "@/data/indiaCities";
-import { regionPath, regions } from "@/data/regions";
+import { HUB_PATH, regionPath, regions } from "@/data/regions";
 
-// The home page. Styles: styles/homepage.css (hp- classes). Every picture on
-// it is drawn in code, so text stays sharp on any screen.
+// The home page: oil-pastel colour fields, AI-generated photographs and large
+// type. Styles: styles/homepage.css (op- for the page, sc- for the drawn
+// screens). Scroll motion: components/site/ScrollScenes.jsx.
 
-function Stars({ size = 14 }) {
+const guides = ["website-development-cost-india", "how-to-choose-software-development-company", "local-seo-google-business-profile-delhi"]
+  .map((slug) => blogPosts.find((p) => p.slug === slug))
+  .filter(Boolean);
+
+function Stars({ size = 16 }) {
   return (
-    <span className="hp-stars" aria-hidden="true">
+    <span className="op-stars" aria-hidden="true">
       {[0, 1, 2, 3, 4].map((i) => (
         <Icon key={i} name="star" size={size} />
       ))}
@@ -26,544 +32,357 @@ function Stars({ size = 14 }) {
   );
 }
 
-/* ---------- Hero scene: a client website, its app and live signals ---------- */
-
-function HeroScene() {
-  return (
-    <div className="hp-scene" aria-hidden="true">
-      <div className="hp-browser">
-        <div className="hp-browser__bar">
-          <span className="hp-dots">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span className="hp-browser__url">
-            <Icon name="lock" size={11} /> kapoorsteel.in
-          </span>
-        </div>
-        <div className="hp-site">
-          <div className="hp-site__nav">
-            <span className="hp-site__logo">
-              <b>K</b> Kapoor Steel
-            </span>
-            <span className="hp-site__links">
-              <i>Products</i>
-              <i>Industries</i>
-              <i>Contact</i>
-            </span>
-          </div>
-          <div className="hp-site__hero">
-            <small>Wazirpur Industrial Area, Delhi</small>
-            <strong>Stainless steel sheets, coils & pipes</strong>
-            <span>Wholesale supply to fabricators across India.</span>
-            <span className="hp-site__btns">
-              <i className="is-blue">Get a quote</i>
-              <i className="is-green">WhatsApp</i>
-            </span>
-          </div>
-          <div className="hp-site__cards">
-            {["Sheets", "Coils", "Pipes"].map((t, i) => (
-              <span key={t} className={`hp-site__card hp-site__card--${i}`}>
-                <i />
-                {t}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="hp-phone">
-        <div className="hp-phone__notch" />
-        <div className="hp-phone__head">
-          <small>Today</small>
-          <strong>Orders</strong>
-        </div>
-        {[
-          ["#1042", "Dispatched", "green"],
-          ["#1043", "Packed", "blue"],
-          ["#1044", "New", "amber"]
-        ].map(([id, state, tone]) => (
-          <div key={id} className="hp-phone__row">
-            <span>
-              <b>Order {id}</b>
-              <small>Sharma Fabricators</small>
-            </span>
-            <em className={`is-${tone}`}>{state}</em>
-          </div>
-        ))}
-        <span className="hp-phone__btn">+ New order</span>
-      </div>
-
-      <span className="hp-tile hp-tile--code">
-        <Icon name="code" size={20} />
+function Go({ children, href, ...rest }) {
+  const inner = (
+    <>
+      {children}
+      <span className="op-btn__go">
+        <Icon name="arrowUpRight" size={18} />
       </span>
-      <span className="hp-tile hp-tile--chart">
-        <Icon name="barChart" size={20} />
-      </span>
-      <span className="hp-tile hp-tile--app">
-        <Icon name="smartphone" size={20} />
-      </span>
-
-      <svg className="hp-cursor" viewBox="0 0 24 24">
-        <path d="M5 3l0 16 4.5-4.2 3 6.6 3.2-1.4-3-6.4 6.3-.2z" />
-      </svg>
-      <span className="hp-click" />
-
-      <div className="hp-chip hp-chip--lead">
-        <span className="hp-chip__icon is-green">
-          <Icon name="whatsapp" size={16} />
-        </span>
-        <span>
-          <strong>New enquiry</strong>
-          <small>From Google · 2 min ago</small>
-        </span>
-      </div>
-
-      <div className="hp-chip hp-chip--score">
-        <svg viewBox="0 0 36 36" className="hp-ring">
-          <circle cx="18" cy="18" r="15.5" className="hp-ring__track" />
-          <circle cx="18" cy="18" r="15.5" className="hp-ring__value" />
-        </svg>
-        <span>
-          <strong>98</strong>
-          <small>Mobile speed score</small>
-        </span>
-      </div>
-    </div>
+    </>
+  );
+  return href ? (
+    <Link className="op-btn" href={href} {...rest}>
+      {inner}
+    </Link>
+  ) : (
+    <button type="button" className="op-btn" data-quote {...rest}>
+      {inner}
+    </button>
   );
 }
 
-/* ---------- Website section visual: what makes a site bring enquiries ---------- */
-
-function SiteAnatomy() {
-  const notes = [
-    ["1", "A clear offer in the first screen"],
-    ["2", "Call and WhatsApp one tap away"],
-    ["3", "A page for every service and area"],
-    ["4", "Enquiries straight to your inbox"]
-  ];
-  return (
-    <div className="hp-anatomy" aria-hidden="true">
-      <div className="hp-anatomy__page">
-        <div className="hp-anatomy__nav">
-          <i className="w1" />
-          <span>
-            <i />
-            <i />
-            <i />
-          </span>
-        </div>
-        <div className="hp-anatomy__hero">
-          <span className="hp-anatomy__pin">1</span>
-          <i className="h1" />
-          <i className="h2" />
-          <i className="p" />
-          <span className="hp-anatomy__ctas">
-            <b className="is-blue" />
-            <b className="is-green" />
-            <span className="hp-anatomy__pin">2</span>
-          </span>
-        </div>
-        <div className="hp-anatomy__grid">
-          <span className="hp-anatomy__pin">3</span>
-          {[0, 1, 2].map((i) => (
-            <span key={i}>
-              <i className="ic" />
-              <i className="t" />
-              <i className="l" />
-            </span>
-          ))}
-        </div>
-        <div className="hp-anatomy__form">
-          <span className="hp-anatomy__pin">4</span>
-          <i />
-          <i />
-          <b />
-        </div>
-      </div>
-      <ol className="hp-anatomy__notes">
-        {notes.map(([n, t]) => (
-          <li key={n}>
-            <span>{n}</span>
-            {t}
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
-
-/* ---------- Application section visual: dashboard and field app ---------- */
-
-function AppScene() {
-  const bars = [42, 64, 50, 78, 58, 88, 72];
-  return (
-    <div className="hp-appscene" aria-hidden="true">
-      <div className="hp-dash">
-        <div className="hp-dash__head">
-          <strong>Sales overview</strong>
-          <small>This week</small>
-        </div>
-        <div className="hp-dash__kpis">
-          {[
-            ["Orders", "128", "+12%"],
-            ["Dispatched", "96", "+8%"],
-            ["New leads", "41", "+15%"]
-          ].map(([k, v, d]) => (
-            <span key={k}>
-              <small>{k}</small>
-              <b>{v}</b>
-              <em>{d}</em>
-            </span>
-          ))}
-        </div>
-        <div className="hp-dash__chart">
-          {bars.map((h, i) => (
-            <i key={i} style={{ "--h": `${h}%`, "--i": i }} />
-          ))}
-        </div>
-        <div className="hp-dash__days">
-          {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
-            <span key={i}>{d}</span>
-          ))}
-        </div>
-      </div>
-
-      <div className="hp-phone hp-phone--app">
-        <div className="hp-phone__notch" />
-        <div className="hp-phone__head">
-          <small>Field team</small>
-          <strong>Today&apos;s visits</strong>
-        </div>
-        {[
-          ["Gupta Stores", "Checked in", "green"],
-          ["Mehta Agencies", "Order booked", "blue"],
-          ["Arora Traders", "Next · 3:30", "amber"]
-        ].map(([n, s, tone]) => (
-          <div key={n} className="hp-phone__row">
-            <span>
-              <b>{n}</b>
-              <small>Rohini, Delhi</small>
-            </span>
-            <em className={`is-${tone}`}>{s}</em>
-          </div>
-        ))}
-        <span className="hp-phone__btn is-green">Check in here</span>
-      </div>
-    </div>
-  );
-}
-
-/* ---------- The page ---------- */
-
-const buildWords = ["business websites", "Android & iOS apps", "CRM software", "online stores", "dashboards & portals"];
+const ticker = ["Websites", "Android apps", "iOS apps", "CRM software", "Online stores", "Dashboards", "WhatsApp automation", "Local SEO"];
 
 export default function HomePage() {
-  const places = [
-    ...cities.map((c) => ({ href: cityPath(c.slug), label: c.name, tone: "blue" })),
-    ...indiaCities.map((c) => ({ href: indiaCityPath(c.slug), label: c.name, tone: "green" })),
-    ...regions.map((r) => ({ href: regionPath(r.slug), label: r.short, tone: "violet" })),
-    { href: INDIA_PATH, label: "All of India", tone: "green" }
-  ];
-
   return (
-    <div className="hp">
+    <div className="op">
       {/* ---------- 1. Hero ---------- */}
-      <section className="hp-hero">
-        <HeroDecor />
-        <div className="container hp-hero__inner">
-          <div className="hp-hero__copy">
-            <a className="hp-hero__badge" href={googleMapsLink()} target="_blank" rel="noopener noreferrer">
-              <Icon name="google" size={16} />
-              <strong>{business.googleRating.toFixed(1)}</strong>
-              <Stars size={13} />
-              <span>rated on Google · Delhi, India</span>
-            </a>
-            <h1>
-              Website &amp; Application Development Company in{" "}
-              <span className="hp-hero__place">
-                Delhi
-                <svg viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M2 8.5c18-5 38-6.5 58-5.5s40 3 58 1" />
-                </svg>
-              </span>
-            </h1>
-            <p className="hp-hero__build">
-              <span className="hp-hero__build-label">We build</span>
-              <span className="hp-rotator" aria-hidden="true">
-                <span className="hp-rotator__track">
-                  {buildWords.map((w) => (
-                    <span key={w}>{w}</span>
-                  ))}
-                  <span>{buildWords[0]}</span>
-                </span>
-              </span>
-              <span className="sr-only">{buildWords.join(", ")}</span>
-            </p>
-            <p className="hp-hero__lead">
-              We design and build websites that bring enquiries, and the apps, portals and business software that save your team
-              hours every week. A fixed quote before we start, a working preview every week, and everything in your name.
-            </p>
-            <div className="hp-hero__actions">
-              <button type="button" className="btn btn--grad hp-btn" data-quote>
-                Get a free quote <Icon name="arrowRight" size={18} />
-              </button>
-              <Link className="btn hp-btn hp-btn--line" href="/get-a-quote">
-                Plan your project
-              </Link>
-            </div>
-            <p className="hp-hero__talk">
-              Or talk to us now:{" "}
-              <a href={`tel:${business.phone}`}>{business.phoneDisplay}</a> ·{" "}
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-                WhatsApp
-              </a>
-            </p>
-            <ul className="hp-hero__proof">
-              <li>
-                <strong>{business.yearsInBusiness}+ years</strong>
-                <span>building for businesses</span>
-              </li>
-              <li>
-                <strong>Fixed quote</strong>
-                <span>in writing, before we start</span>
-              </li>
-              <li>
-                <strong>100% yours</strong>
-                <span>code, domain and accounts</span>
-              </li>
-            </ul>
-          </div>
-          <HeroScene />
-        </div>
-      </section>
-
-      {/* ---------- 2. Places we work, scrolling ---------- */}
-      <section className="hp-strip" aria-label="Where our clients are">
-        <div className="hp-strip__inner">
-          <p className="hp-strip__label">
-            <Icon name="globe" size={18} /> Clients across
-          </p>
-          <div className="hp-marquee">
-            {[0, 1].map((copy) => (
-              <ul key={copy} className="hp-marquee__list" aria-hidden={copy === 1 ? "true" : undefined}>
-                {places.map((p) => (
-                  <li key={p.href}>
-                    <Link href={p.href} tabIndex={copy === 1 ? -1 : undefined}>
-                      <span className={`hp-marquee__dot is-${p.tone}`} />
-                      {p.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <Showcase />
-
-      {/* ---------- 3. Website development ---------- */}
-      <section className="hp-section" id="website-development">
-        <div className="container hp-pillar">
-          <div className="hp-pillar__copy" data-reveal>
-            <span className="hp-label">Websites</span>
-            <h2>Website development company in Delhi</h2>
-            <p className="hp-lead">
-              Most customers judge a business by its website, on their phone, in a few seconds. We build websites that load fast,
-              explain clearly what you offer and where, and turn visitors into calls, WhatsApp chats and enquiries.
-            </p>
-            <ul className="hp-checks">
-              {[
-                "Business & corporate websites",
-                "E-commerce & Shopify stores",
-                "Landing pages for Google & Meta ads",
-                "Redesigns & speed fixes",
-                "Local SEO & Google Business Profile",
-                "Hosting, security & support"
-              ].map((t) => (
-                <li key={t}>
-                  <Icon name="check" size={16} /> {t}
-                </li>
-              ))}
-            </ul>
-            <div className="hp-pillar__links">
-              <Link className="btn btn--grad" href="/website-development">
-                Website development services <Icon name="arrowRight" size={16} />
-              </Link>
-              <Link className="hp-link" href="/ecommerce-website-development">
-                E-commerce websites <Icon name="arrowRight" size={16} />
-              </Link>
-            </div>
-          </div>
-          <div data-reveal style={{ "--delay": "90ms" }}>
-            <SiteAnatomy />
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- 4. Application development ---------- */}
-      <section className="hp-section hp-section--tint" id="application-development">
-        <div className="container hp-pillar hp-pillar--flip">
-          <div className="hp-pillar__copy" data-reveal>
-            <span className="hp-label">Applications</span>
-            <h2>Application development company in Delhi</h2>
-            <p className="hp-lead">
-              When spreadsheets, phone calls and WhatsApp groups stop keeping up, we build the application that does: a mobile
-              app for your customers or field team, a portal for your dealers, or the CRM and dashboards your managers open every
-              morning.
-            </p>
-            <ul className="hp-checks">
-              {[
-                "Android & iOS apps",
-                "Web applications & portals",
-                "CRM & lead management",
-                "ERP, inventory & billing",
-                "Dashboards & reports",
-                "WhatsApp & AI automation"
-              ].map((t) => (
-                <li key={t}>
-                  <Icon name="check" size={16} /> {t}
-                </li>
-              ))}
-            </ul>
-            <div className="hp-pillar__links">
-              <Link className="btn btn--grad" href="/app-development">
-                Mobile app development <Icon name="arrowRight" size={16} />
-              </Link>
-              <Link className="hp-link" href="/web-application-development">
-                Web applications <Icon name="arrowRight" size={16} />
-              </Link>
-              <Link className="hp-link" href="/custom-software-development">
-                Custom software <Icon name="arrowRight" size={16} />
-              </Link>
-            </div>
-          </div>
-          <div data-reveal style={{ "--delay": "90ms" }}>
-            <AppScene />
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- 5. What do you want to build? ---------- */}
-      <section className="hp-section" id="what-we-build">
+      <section className="op-hero">
         <div className="container">
-          <div className="hp-head" data-reveal>
-            <span className="hp-label">What we build</span>
-            <h2>What do you want to build?</h2>
-            <p>Pick a project to see what it usually includes and how long it takes, then plan it with us in two minutes.</p>
+          <a className="op-hero__rating" href={googleMapsLink()} target="_blank" rel="noopener noreferrer">
+            <Icon name="google" size={17} /> <b>{business.googleRating.toFixed(1)}</b> <Stars /> rated by our clients on Google
+          </a>
+          <h1>
+            Website &amp; Application Development Company in <span className="op-swipe">Delhi</span>
+          </h1>
+          <p className="op-hero__lead">
+            Someone is searching for what you sell right now. We build the website they find, the app they order from and the
+            software that keeps up.
+          </p>
+          <div className="op-hero__actions">
+            <Go>Get a free quote</Go>
+            <a className="op-btn op-btn--line" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+              <Icon name="whatsapp" size={20} /> WhatsApp us
+            </a>
           </div>
-          <div data-reveal>
-            <BuildPicker />
+        </div>
+
+        <div className="op-wall" data-scene="read" aria-hidden="true">
+          <div className="op-tile is-cobalt" style={{ "--d": 1 }}>
+            <p>They search</p>
+            <div className="op-mini">
+              <span className="op-mini__q">
+                <Icon name="search" size={16} /> ss pipe supplier wazirpur
+              </span>
+              <span className="op-mini__hit">
+                <b>Kapoor Steel</b>
+                <small>Steel pipes, sheets and coils</small>
+              </span>
+            </div>
+          </div>
+          <div className="op-tile is-photo" style={{ "--d": 0.45 }}>
+            <Image src={`${IMG}/delivery-truck.webp`} alt="" width={1024} height={768} priority sizes="(max-width: 900px) 45vw, 260px" />
+            <span className="op-chip">
+              <i /> Out for delivery
+            </span>
+          </div>
+          <div className="op-tile is-photo is-main" style={{ "--d": 0 }}>
+            <Image src={`${IMG}/owner-steel.webp`} alt="" width={816} height={1024} priority sizes="(max-width: 900px) 92vw, 380px" />
+            <span className="op-note">
+              <span className="op-note__icon">
+                <Icon name="whatsapp" size={20} />
+              </span>
+              <span>
+                <b>New enquiry</b>
+                <small>Need 2 tonnes of SS 304 pipe. Rate?</small>
+              </span>
+            </span>
+          </div>
+          <div className="op-tile is-photo is-low" style={{ "--d": 0.45 }}>
+            <Image src={`${IMG}/dentist.webp`} alt="" width={832} height={1040} sizes="(max-width: 900px) 45vw, 260px" />
+            <div className="op-mini">
+              <span className="op-mini__slots">
+                {["10:00", "11:30", "1:00", "4:15", "5:30", "6:45"].map((t, i) => (
+                  <i key={t} className={i === 1 ? "is-on" : undefined}>
+                    {t}
+                  </i>
+                ))}
+              </span>
+              <b>Saturday, 11:30 am confirmed</b>
+            </div>
+          </div>
+          <div className="op-tile is-photo is-low" style={{ "--d": 1 }}>
+            <Image src={`${IMG}/boutique.webp`} alt="" width={832} height={1040} sizes="(max-width: 900px) 45vw, 260px" />
+            <span className="op-chip">
+              <Icon name="check" size={17} /> Paid by UPI
+            </span>
           </div>
         </div>
       </section>
 
-      {/* ---------- 6. Why us ---------- */}
-      <section className="hp-section hp-section--blue" id="why-webdigigrow">
-        <div className="container hp-why">
-          <div className="hp-why__rating" data-reveal>
-            <span className="hp-label">Why WebDigiGrow</span>
-            <h2>Why businesses in Delhi choose us</h2>
-            <a className="hp-score" href={googleMapsLink()} target="_blank" rel="noopener noreferrer">
-              <span className="hp-score__top">
-                <Icon name="google" size={20} /> Google reviews
-              </span>
-              <strong>{business.googleRating.toFixed(1)}</strong>
-              <Stars size={18} />
-              <span>Rated by our clients on Google</span>
-              <span className="hp-link">
-                Read the reviews <Icon name="arrowUpRight" size={16} />
-              </span>
-            </a>
+      {/* ---------- 2. Ticker ---------- */}
+      <div className="op-ticker" aria-hidden="true">
+        <div>
+          {[...ticker, ...ticker].map((t, i) => (
+            <span key={i}>{t}</span>
+          ))}
+        </div>
+      </div>
+
+      {/* ---------- 3. Services: full-colour sheets that slide over each other ---------- */}
+      <section className="op-intro">
+        <div className="container">
+          <h2>Website and application development services in Delhi</h2>
+          <p>Six things we build and run, from the page a customer finds first to the system that handles their order.</p>
+        </div>
+      </section>
+      <section className="op-story" id="services" data-scene="pin">
+        <div className="op-story__pin">
+          {stories.map((s, i) => (
+            <article key={s.key} className={`op-sheet is-${s.tone}`} style={{ "--i": i }} id={s.key === "web" ? "website-development" : s.key === "app" ? "application-development" : undefined}>
+              <div className="container">
+                <div className="op-sheet__copy">
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                  <ul>
+                    {s.points.map((t) => (
+                      <li key={t}>
+                        <Icon name="check" size={18} /> {t}
+                      </li>
+                    ))}
+                    <li>
+                      <Icon name="calendar" size={18} /> {s.time}
+                    </li>
+                  </ul>
+                  <div className="op-sheet__links">
+                    <Go href={s.href}>{s.title}</Go>
+                    {s.more.map(([label, href]) => (
+                      <Link key={href} href={href}>
+                        {label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+                <div className={`op-sheet__art is-${s.key}`} aria-hidden="true">
+                  <StoryArt kind={s.key} />
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ---------- 4. About, in blocks ---------- */}
+      <section className="op-about" id="why-webdigigrow">
+        <div className="container">
+          <div className="op-head" data-reveal>
+            <h2>A Delhi team that puts everything in writing</h2>
+            <p>
+              For more than {business.yearsInBusiness} years we have built websites, apps and business software for manufacturers,
+              clinics, coaching institutes, retailers and startups.
+            </p>
           </div>
-          <ul className="hp-why__list">
-            {[
-              ["fileText", "A fixed quote, in writing", "Scope, timeline and one price agreed before any work starts. No surprises on the bill."],
-              ["calendar", "A preview link every week", "You click through real progress every week and change direction early, not after launch."],
-              ["key", "Everything in your name", "Domain, hosting, source code and app store accounts belong to you from day one."],
-              ["gauge", "Fast and ready for Google", "Mobile-first, quick to load and built with SEO basics, so customers can find you."],
-              ["headphones", "Support from the same team", "Fixes, updates and new features from the people who built it, usually the same day."],
-              ["shield", "Secure by default", "HTTPS, safe logins, role-based access and backups, with an NDA whenever you need one."]
-            ].map(([icon, title, text], i) => (
-              <li key={title} data-reveal style={{ "--delay": `${(i % 2) * 80}ms` }}>
-                <span className="hp-why__icon">
-                  <Icon name={icon} size={20} />
-                </span>
-                <span>
-                  <strong>{title}</strong>
-                  <small>{text}</small>
-                </span>
+          <div className="op-bento">
+            <a className="op-cell is-marigold is-rating" href={googleMapsLink()} target="_blank" rel="noopener noreferrer" data-reveal>
+              <strong>{business.googleRating.toFixed(1)}</strong>
+              <Stars size={26} />
+              <p>Rated by our clients on Google. Read the reviews before you call.</p>
+            </a>
+            <div className="op-cell is-photo is-wide" data-reveal>
+              <Image src={`${IMG}/owner-phone.webp`} alt="A shop owner in a blue kurta smiling at a new enquiry on his phone" width={900} height={900} sizes="(max-width: 900px) 92vw, 620px" />
+              <p>Enquiries on your phone, not lost in a spam folder.</p>
+            </div>
+            <div className="op-cell is-cobalt" data-reveal>
+              <strong>100%</strong>
+              <p>of the code, domain, hosting and store accounts in your name from day one.</p>
+            </div>
+            <div className="op-cell is-pink" data-reveal>
+              <strong>One price</strong>
+              <p>agreed in writing before work starts. Extra ideas are quoted separately.</p>
+            </div>
+            <div className="op-cell is-leaf" data-reveal>
+              <strong>Weekly</strong>
+              <p>preview links, so you catch problems in days and not on launch day.</p>
+            </div>
+            <div className="op-cell is-vermilion" data-reveal>
+              <strong>Same team</strong>
+              <p>stays on for updates, security and new features after launch.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- 5. Live build ---------- */}
+      <LiveBuild />
+
+      {/* ---------- 6. Trades ---------- */}
+      <section className="op-trades" id="industries">
+        <div className="container">
+          <div className="op-head" data-reveal>
+            <h2>Websites and apps built around your trade</h2>
+            <p>A steel trader, a dentist and a coaching centre get asked different things. We start from those questions.</p>
+          </div>
+          <ul>
+            {trades.map(([name, text, href, id, alt], i) => (
+              <li key={name} data-reveal style={{ "--delay": `${(i % 4) * 70}ms` }}>
+                <Link href={href}>
+                  <Image src={`${IMG}/${id}.webp`} alt={alt} width={1024} height={768} sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 330px" />
+                  <b>{name}</b>
+                  <span>{text}</span>
+                </Link>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* ---------- 7. Process ---------- */}
-      <section className="hp-section hp-process" id="process">
+      {/* ---------- 7. How to choose ---------- */}
+      <section className="op-choose" id="how-to-choose">
         <div className="container">
-          <div className="hp-head hp-head--center" data-reveal>
-            <span className="hp-label">How we work</span>
-            <h2>From first call to launch in four steps</h2>
-            <p>You always know what is happening this week, what comes next and what it costs.</p>
-          </div>
-          <ProcessFlow />
-        </div>
-      </section>
-
-      {/* ---------- 8. How to choose ---------- */}
-      <section className="hp-section" id="how-to-choose">
-        <div className="container hp-choose">
-          <div className="hp-choose__intro" data-reveal>
-            <span className="hp-label">Choosing a partner</span>
+          <div className="op-head" data-reveal>
             <h2>How to choose the best website and application development company in Delhi</h2>
-            <p className="hp-lead">
-              Every agency says it is the best. These six questions separate a good partner from an expensive mistake. Ask them
-              of anyone you are considering, us included. Here are our answers.
-            </p>
-            <button type="button" className="btn btn--grad" data-quote>
-              Ask us anything <Icon name="arrowRight" size={16} />
-            </button>
+            <p>Every agency says it is the best. Ask any of them these six questions, us included. Here are our answers.</p>
           </div>
-          <ol className="hp-choose__list">
+          <ul>
             {chooseItems.map(([q, a], i) => (
-              <li key={q} data-reveal style={{ "--delay": `${(i % 2) * 70}ms` }}>
-                <span className="hp-choose__num">{i + 1}</span>
+              <li key={q} data-reveal style={{ "--delay": `${(i % 3) * 70}ms` }}>
                 <h3>{q}</h3>
                 <p>{a}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 
-      {/* ---------- 9. Where we work: Delhi, India and the world ---------- */}
-      <section className="hp-section hp-world" id="where-we-work">
+      {/* ---------- 8. Cost ---------- */}
+      <section className="op-cost" id="cost">
         <div className="container">
-          <div className="hp-head hp-head--center" data-reveal>
-            <span className="hp-label">Where we work</span>
-            <h2>Working with clients across India and around the world</h2>
-            <p>
-              From the industrial units of Wazirpur and offices in Netaji Subhash Place to companies in the USA, UK, Canada,
-              Germany, the UAE and Australia, our clients work with us over calls, WhatsApp and video, wherever they are.
-            </p>
+          <div className="op-head" data-reveal>
+            <h2>What website and app development costs in Delhi, and why quotes differ</h2>
+            <p>Two companies can quote very different prices for the same line, because the line hides the work. This is what moves it.</p>
           </div>
-          <WorldReach />
+          <table data-reveal>
+            <thead>
+              <tr>
+                <th scope="col">Project</th>
+                <th scope="col">Usual time</th>
+                <th scope="col">What moves the price</th>
+                <th scope="col">Read first</th>
+              </tr>
+            </thead>
+            <tbody>
+              {costRows.map(([type, time, drives, href, label]) => (
+                <tr key={type}>
+                  <th scope="row">{type}</th>
+                  <td>{time}</td>
+                  <td>{drives}</td>
+                  <td>
+                    <Link href={href}>{label}</Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 
-      <ContactBlock heading="Tell us what you want to build" />
+      {/* ---------- 9. Places ---------- */}
+      <section className="op-places" id="where-we-work">
+        <div className="container">
+          <div className="op-head" data-reveal>
+            <h2>Based in Delhi, working across India and abroad</h2>
+            <p>One contact, weekly previews and everything in writing, whether you are in Wazirpur or in London.</p>
+          </div>
+          <div className="op-places__grid">
+            <div className="is-vermilion" data-reveal>
+              <Image src={`${IMG}/auto-rickshaw.webp`} alt="A green and yellow Delhi auto-rickshaw" width={1024} height={768} sizes="(max-width: 960px) 92vw, 430px" />
+              <h3>Delhi NCR</h3>
+              {delhiAreas.map((g) => (
+                <p key={g.title}>
+                  <b>{g.title}:</b> {g.areas.join(", ")}
+                </p>
+              ))}
+              <ul>
+                {cities.map((c) => (
+                  <li key={c.slug}>
+                    <Link href={cityPath(c.slug)}>Website development in {c.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="is-leaf" data-reveal>
+              <Image src={`${IMG}/thali.webp`} alt="A steel thali with paneer curry, palak, rice and roti" width={1024} height={768} sizes="(max-width: 960px) 92vw, 430px" />
+              <h3>Across India</h3>
+              <p>Same time zone, same process. A call or video meeting whenever it helps.</p>
+              <ul>
+                {indiaCities.map((c) => (
+                  <li key={c.slug}>
+                    <Link href={indiaCityPath(c.slug)}>Website and app development in {c.name}</Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href={INDIA_PATH}>All of India</Link>
+                </li>
+              </ul>
+            </div>
+            <div className="is-cobalt" data-reveal>
+              <Image src={`${IMG}/globe.webp`} alt="A vintage desk globe on a brass stand" width={1024} height={768} sizes="(max-width: 960px) 92vw, 430px" />
+              <h3>Worldwide</h3>
+              <p>Calls that overlap with your working day, and an NDA on request.</p>
+              <ul>
+                {regions.map((r) => (
+                  <li key={r.slug}>
+                    <Link href={regionPath(r.slug)}>Web and app development for {r.name}</Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href={HUB_PATH}>How we work with clients abroad</Link>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <Faq faqs={homeFaqs} title="Questions about website and app development" soft />
+      <Faq faqs={homeFaqs} title="Questions about website and app development" />
 
-      <BlogGrid
-        posts={blogPosts.slice(0, 3)}
-        soft={false}
-        title="Guides from our team"
-        intro="Practical advice on websites, apps, CRM and SEO for growing businesses."
-      />
+      <BlogGrid posts={guides} soft={false} title="Guides from our team" intro="Practical advice on websites, apps, CRM and SEO for growing businesses." />
+
+      {/* ---------- 10. Enquiry ---------- */}
+      <section className="op-cta" id="contact">
+        <div className="container">
+          <div className="op-cta__copy">
+            <h2>Have a website or app in mind? Let&apos;s build it properly.</h2>
+            <p>Tell us what you want to build. You get a clear plan, a timeline and one fixed quote, usually the same working day.</p>
+            <a href={`tel:${business.phone}`}>
+              <Icon name="phone" size={22} /> {business.phoneDisplay}
+            </a>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+              <Icon name="whatsapp" size={22} /> Chat on WhatsApp
+            </a>
+            <a href={`mailto:${business.email}`}>
+              <Icon name="mail" size={22} /> {business.email}
+            </a>
+          </div>
+          <div className="op-cta__form">
+            <EnquiryForm source="contact-section">
+              <EnquiryFields idPrefix="contact" />
+            </EnquiryForm>
+          </div>
+        </div>
+      </section>
+      <p className="container op-credit">Photographs are AI-generated. Businesses shown in the sample screens are made up.</p>
     </div>
   );
 }

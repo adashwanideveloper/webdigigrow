@@ -3,6 +3,7 @@ import Footer from "@/components/site/Footer";
 import Header from "@/components/site/Header";
 import QuoteDialog from "@/components/site/QuoteDialog";
 import RevealObserver from "@/components/site/RevealObserver";
+import ScrollScenes from "@/components/site/ScrollScenes";
 import TopBar from "@/components/site/TopBar";
 
 export default function PageShell({ children }) {
@@ -18,6 +19,7 @@ export default function PageShell({ children }) {
       <ContactDock />
       <QuoteDialog />
       <RevealObserver />
+      <ScrollScenes />
     </>
   );
 }

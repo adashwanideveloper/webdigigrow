@@ -2,19 +2,19 @@
    the on-screen page and the printed PDF. Colours follow the website. */
 
 .wrap {
-  --b-ink: #1f1f1f;
-  --b-ink-2: #3c4043;
-  --b-muted: #5f6368;
-  --b-line: #e8eaed;
-  --b-surface: #f8fafd;
-  --b-blue: #0b57d0;
-  --b-blue-tint: #e8f0fe;
-  --b-green: #188038;
-  --b-green-tint: #e6f4ea;
-  --b-amber: #b06000;
-  --b-amber-tint: #feefc3;
-  --b-red: #d93025;
-  --b-red-tint: #fce8e6;
+  --b-ink: #15110d;
+  --b-ink-2: #3a342d;
+  --b-muted: #5d564d;
+  --b-line: #e4ddd1;
+  --b-surface: #f6f3ee;
+  --b-blue: #1f42d0;
+  --b-blue-tint: #e3e8fb;
+  --b-green: #0b6d38;
+  --b-green-tint: #dff0e6;
+  --b-amber: #15110d;
+  --b-amber-tint: #ffc02b;
+  --b-red: #cf3014;
+  --b-red-tint: #fbe0da;
 
   background: #e9edf3;
   padding: 24px 12px 48px;
@@ -71,7 +71,7 @@
   align-items: center;
   gap: 8px;
   padding: 10px 22px;
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--b-blue);
   color: #fff;
   font-weight: 500;
@@ -111,7 +111,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 1.4mm;
-  background: linear-gradient(90deg, var(--b-blue), var(--b-green));
+  background: var(--b-blue);
 }
 
 .headLogo {
@@ -227,8 +227,8 @@
 
 .tags span {
   padding: 0.6mm 2.4mm;
-  border-radius: 999px;
-  background: #f0f4f9;
+  border-radius: 8px;
+  background: #f6f3ee;
   font-size: 7.5pt;
   color: var(--b-ink-2);
 }
@@ -321,45 +321,9 @@
 
 .cover,
 .closing {
-  background: linear-gradient(180deg, #f8fafd 0%, #fff 55%);
+  background: #fff;
 }
 
-.aurora {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.aurora i {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(40px);
-}
-
-.aurora i:nth-child(1) {
-  width: 120mm;
-  height: 120mm;
-  right: -40mm;
-  top: -50mm;
-  background: rgba(11, 87, 208, 0.16);
-}
-
-.aurora i:nth-child(2) {
-  width: 90mm;
-  height: 90mm;
-  left: -30mm;
-  top: 110mm;
-  background: rgba(24, 128, 56, 0.12);
-}
-
-.aurora i:nth-child(3) {
-  width: 70mm;
-  height: 70mm;
-  right: 10mm;
-  bottom: 30mm;
-  background: rgba(249, 171, 0, 0.12);
-}
 
 .coverInner,
 .closeInner {
@@ -377,7 +341,7 @@
   display: inline-block;
   margin-bottom: 5mm;
   padding: 1.4mm 4mm;
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--b-blue-tint);
   font-size: 9pt;
   font-weight: 500;
@@ -392,10 +356,7 @@
 }
 
 .coverTitle span {
-  background: linear-gradient(90deg, var(--b-blue), var(--b-green));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--b-red);
 }
 
 .coverSub {
@@ -416,7 +377,7 @@
   align-items: center;
   gap: 1.6mm;
   padding: 1.4mm 3.4mm;
-  border-radius: 999px;
+  border-radius: 8px;
   background: #fff;
   border: 1px solid var(--b-line);
   font-size: 8.5pt;
@@ -446,7 +407,7 @@
   bottom: 34mm;
   width: 88mm;
   padding: 4mm;
-  background: #eef4ff;
+  background: #f6f3ee;
   border-radius: 5mm;
   overflow: hidden;
   border: 1px solid var(--b-line);
@@ -578,7 +539,7 @@
   place-items: center;
   height: 22mm;
   border-radius: 2.4mm;
-  background: #f7f8fb;
+  background: #f6f3ee;
   overflow: hidden;
 }
 
@@ -632,7 +593,7 @@
 .svcImg {
   border-radius: 4mm;
   border: 1px solid var(--b-line);
-  background: #f7f8fb;
+  background: #f6f3ee;
   overflow: hidden;
 }
 
@@ -674,23 +635,23 @@
   margin-top: 4mm;
   padding: 3.4mm 4mm;
   border-radius: 3.5mm;
-  background: #0d1117;
+  background: #15110d;
 }
 
 .tech span {
   margin-right: 2mm;
   font-size: 8.5pt;
   font-weight: 500;
-  color: #79c0ff;
+  color: #ffc02b;
 }
 
 .tech i {
   padding: 0.8mm 2.6mm;
   border-radius: 1.6mm;
-  border: 1px solid #30363d;
+  border: 1px solid #4a433a;
   font-style: normal;
   font-size: 8pt;
-  color: #e6edf3;
+  color: #ffffff;
 }
 
 /* ---------- Smaller services ---------- */
@@ -714,7 +675,7 @@
 .smallImg {
   height: 52mm;
   border-radius: 3mm;
-  background: #f7f8fb;
+  background: #f6f3ee;
   overflow: hidden;
 }
 
@@ -779,7 +740,7 @@
   gap: 2mm;
   flex: none;
   padding: 2.6mm 5mm;
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--b-blue);
   color: #fff;
   font-size: 10pt;
@@ -805,7 +766,7 @@
   left: 12.5%;
   right: 12.5%;
   height: 0.5mm;
-  background: linear-gradient(90deg, var(--b-blue), var(--b-green));
+  background: var(--b-blue);
 }
 
 .steps li {
@@ -968,7 +929,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 7mm 16mm;
-  background: linear-gradient(90deg, var(--b-blue), #0b7a3a);
+  background: var(--b-blue);
   color: #fff;
   font-size: 10pt;
 }
@@ -1027,12 +988,6 @@
     display: none;
   }
 
-  /* Chrome's PDF output draws a box around gradient-clipped text. */
-  .coverTitle span {
-    background: none;
-    color: var(--b-blue);
-  }
-
   .sheet {
     zoom: 1;
     margin: 0;
@@ -1045,4 +1000,24 @@
     break-after: auto;
     page-break-after: auto;
   }
+}
+
+/* The site typeface runs wide, so the A4 pages set it a little tighter. */
+.sheet {
+  letter-spacing: -0.012em;
+}
+
+.sheet :is(h1, h2, h3) {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.svcTop .h2 {
+  font-size: 16.5pt;
+  line-height: 1.1;
+}
+
+.svcTop .lead {
+  font-size: 9.4pt;
+  line-height: 1.4;
 }

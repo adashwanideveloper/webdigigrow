@@ -1,0 +1,158 @@
+/* ==========================================================================
+   Oil-pastel colour fields used across the site. Each has a texture tile cut
+   from the painted wall of an AI-generated photograph.
+   Usage: class="tx tx--cobalt". --on is the text colour of the field.
+   ========================================================================== */
+
+.tx {
+  background-position: 14% 18%;
+  background-size: max(1900px, 100vw);
+  color: var(--on);
+}
+
+.tx--cobalt {
+  --on: #fff;
+  background-color: var(--cobalt);
+  background-image: url("/assets/img/pastel/pastel-cobalt.webp");
+}
+
+.tx--vermilion {
+  --on: #fff;
+  background-color: var(--vermilion);
+  background-image: url("/assets/img/pastel/pastel-vermilion.webp");
+}
+
+.tx--leaf {
+  --on: #fff;
+  background-color: var(--leaf);
+  background-image: url("/assets/img/pastel/pastel-leaf.webp");
+}
+
+.tx--marigold {
+  --on: var(--ink);
+  background-color: var(--marigold);
+  background-image: url("/assets/img/pastel/pastel-marigold.webp");
+}
+
+.tx--pink {
+  --on: var(--ink);
+  background-color: var(--pink);
+  background-image: url("/assets/img/pastel/pastel-pink.webp");
+}
+
+.tx :is(h1, h2, h3) {
+  color: inherit;
+}
+
+.tx :focus-visible {
+  outline: 3px solid var(--on);
+  outline-offset: 3px;
+}
+
+/* Buttons on colour: solid ink first, outline second. */
+.tx .btn--grad {
+  background: var(--ink);
+  color: #fff;
+}
+
+.tx .btn--grad:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+.tx .btn:is(.btn--wa, .btn--light, .hm-btn--line, .btn--ghost) {
+  border: 2.5px solid var(--on);
+  background: transparent;
+  color: var(--on);
+}
+
+.tx .btn:is(.btn--wa, .btn--light, .hm-btn--line, .btn--ghost):hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ink);
+}
+
+/* Photographs in heroes: a thick white edge, like a print on coloured card. */
+.ph-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 620px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 50% 25%;
+  border-radius: 28px;
+  box-shadow: 0 0 0 8px #fff;
+}
+
+/* Process steps: coloured cards that climb into a staircase as you scroll. */
+.px-steps {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+  gap: 14px;
+  align-items: end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.px-steps li {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(320px + var(--i) * 34px);
+  padding: 26px 24px;
+  border-radius: 24px;
+  transform: translateY(calc((1 - clamp(0, var(--p, 1) * 2.4 - var(--i) * 0.22, 1)) * 130px));
+}
+
+.px-steps b {
+  margin-bottom: auto;
+  padding-bottom: 26px;
+  font-size: clamp(54px, 5vw, 84px);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+}
+
+.px-steps small {
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.px-steps h3 {
+  margin: 4px 0 10px;
+  font-size: clamp(22px, 1.8vw, 27px);
+}
+
+.px-steps p {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.45;
+}
+
+@media (max-width: 1000px) {
+  .px-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .px-steps li {
+    min-height: 260px;
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .px-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .px-steps li {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .px-steps li {
+    transform: none;
+  }
+}

@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import Icon from "@/components/ui/Icon";
+import { lookFor } from "@/data/looks";
 import { services } from "@/data/services";
 
 // Colour for each service card, in the same order as data/services.js.
-const tones = ["blue", "green", "violet", "teal", "pink", "orange", "amber"];
+const colours = ["cobalt", "marigold", "vermilion", "leaf", "pink", "cobalt", "marigold"];
 
-// Colourful bento grid of every service: website and app development as the
-// two large gradient cards, the supporting services as tinted cards.
+// Every service as a pastel tile with its photograph: website and app
+// development as the two large tiles.
 // On the Services page itself (`standalone`), the link to /services is hidden.
 export default function LpServices({ standalone = false }) {
   return (
@@ -15,7 +16,6 @@ export default function LpServices({ standalone = false }) {
       <div className="container">
         <div className="lp-head lp-head--row" data-reveal>
           <div>
-            <span className="lp-eyebrow">What we do</span>
             <h2>
               Everything your business needs to <span className="grad-text">win customers online</span>
             </h2>
@@ -36,7 +36,7 @@ export default function LpServices({ standalone = false }) {
             <Link
               key={s.path}
               href={s.path}
-              className={`lp-svc lp-svc--${tones[i]}${s.featured ? " lp-svc--big" : ""}`}
+              className={`lp-svc tx tx--${colours[i]}${s.featured ? " lp-svc--big" : ""}`}
               data-reveal
               style={{ "--delay": `${(i % 3) * 90}ms` }}
             >
@@ -58,13 +58,7 @@ export default function LpServices({ standalone = false }) {
                 </span>
               ) : null}
               <span className="lp-svc__media">
-                <Image
-                  src={s.image}
-                  alt={s.imageAlt}
-                  width={s.featured ? 520 : 360}
-                  height={s.featured ? 390 : 240}
-                  sizes={s.featured ? "(max-width: 900px) 90vw, 520px" : "(max-width: 900px) 90vw, 360px"}
-                />
+                <Image src={lookFor(s.path).photo?.src || s.image} alt="" width={1152} height={864} sizes={s.featured ? "(max-width: 900px) 92vw, 640px" : "(max-width: 900px) 92vw, 420px"} />
               </span>
             </Link>
           ))}

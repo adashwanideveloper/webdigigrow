@@ -77,7 +77,7 @@ export default function ContactPage() {
         title="Get a free quote for your website or app"
         intro="Call, WhatsApp or send the form below. Tell us what you want to build and we will come back with ideas, a timeline and a fixed quote."
         current="Contact"
-        tone="green"
+        tone="marigold"
         media={<ContactCard />}
       >
         <div className="sp-hero__actions">
@@ -94,8 +94,7 @@ export default function ContactPage() {
 
       <section className="section sp-process sp--blue">
         <div className="container">
-          <div className="lp-head lp-head--center" data-reveal>
-            <span className="lp-eyebrow">What happens next</span>
+          <div className="lp-head" data-reveal>
             <h2>
               From your message to <span className="grad-text">a clear plan</span>
             </h2>

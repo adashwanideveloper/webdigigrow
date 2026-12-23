@@ -10,6 +10,7 @@ import Icon from "@/components/ui/Icon";
 import JsonLd from "@/components/ui/JsonLd";
 import { blogPosts } from "@/data/blogPosts";
 import { business, SITE_URL, whatsappLink } from "@/data/business";
+import { lookFor } from "@/data/looks";
 import { HUB_PATH, hubFaqs, models, regionPath, regions } from "@/data/regions";
 import { services } from "@/data/services";
 
@@ -77,8 +78,7 @@ function Models() {
   return (
     <section className="section rg-models">
       <div className="container">
-        <div className="lp-head lp-head--center" data-reveal>
-          <span className="lp-eyebrow">Ways to work together</span>
+        <div className="lp-head" data-reveal>
           <h2>
             Pick the model that <span className="grad-text">fits your project</span>
           </h2>
@@ -114,7 +114,6 @@ function Countries({ current }) {
       <div className="container">
         <div className="city-near__box rg-near__box" data-reveal>
           <div>
-            <span className="lp-eyebrow">Clients worldwide</span>
             <h2>{current ? "We also work with businesses in" : "Choose your country"}</h2>
           </div>
           <ul>
@@ -142,6 +141,7 @@ function Countries({ current }) {
 // Page for clients in one country (region given) or the international hub.
 export default function RegionPage({ region }) {
   const isHub = !region;
+  const look = lookFor(isHub ? "worldwide" : region.slug);
   const path = isHub ? HUB_PATH : regionPath(region.slug);
   const label = isHub ? "outside India" : region.short;
 
@@ -180,6 +180,8 @@ export default function RegionPage({ region }) {
         }
         crumbs={isHub ? [] : [{ href: HUB_PATH, label: "Worldwide" }]}
         current={isHub ? "Worldwide" : region.short}
+        photo={look.photo}
+        tone={look.colour}
         media={<TimeZones zones={isHub ? hubZones : region.zones} title={isHub ? "Your day and ours" : `${region.short} and India, side by side`} />}
       >
         <Actions label={label} />
@@ -188,7 +190,6 @@ export default function RegionPage({ region }) {
       <section className="section city-local">
         <div className="container city-local__grid">
           <div className="lp-head" data-reveal="left">
-            <span className="lp-eyebrow">{isHub ? "Why teams abroad choose us" : `Why ${region.short} businesses work with us`}</span>
             <h2>
               Senior-quality work, <span className="grad-text">a clear process</span>
             </h2>
@@ -236,8 +237,7 @@ export default function RegionPage({ region }) {
       {isHub ? null : (
         <section className="section city-ind">
           <div className="container">
-            <div className="lp-head lp-head--center" data-reveal>
-              <span className="lp-eyebrow">Built for requirements in {region.name}</span>
+            <div className="lp-head" data-reveal>
               <h2>
                 Ready for the rules and habits of <span className="grad-text">{region.name}</span>
               </h2>
@@ -254,7 +254,7 @@ export default function RegionPage({ region }) {
               ))}
             </ul>
 
-            <div className="lp-head lp-head--center rg-sub" data-reveal>
+            <div className="lp-head rg-sub" data-reveal>
               <h2>
                 What we build for <span className="grad-text">clients in {region.name}</span>
               </h2>

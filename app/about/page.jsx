@@ -7,6 +7,7 @@ import PageShell from "@/components/site/PageShell";
 import Icon from "@/components/ui/Icon";
 import Logo from "@/components/ui/Logo";
 import { business, googleMapsLink, whatsappLink } from "@/data/business";
+import { field } from "@/data/looks";
 import { pageMetadata } from "@/data/seo";
 
 export const metadata = pageMetadata({
@@ -102,6 +103,7 @@ export default function AboutPage() {
         title="A website and app development company built around your growth"
         intro="WebDigiGrow Website &amp; App Development designs and builds websites, Android and iOS apps and business software for companies across Delhi NCR and India, along with the SEO and marketing that bring customers to them."
         current="About us"
+        tone="leaf"
         media={<CompanyCard />}
       >
         <div className="sp-hero__actions">
@@ -117,7 +119,6 @@ export default function AboutPage() {
       <section className="section">
         <div className="container about-story">
           <div data-reveal="left">
-            <span className="lp-eyebrow">Who we are</span>
             <h2>
               We build for <span className="grad-text">results</span>, not just for launch day
             </h2>
@@ -139,7 +140,7 @@ export default function AboutPage() {
           <div className="teams" data-reveal="right">
             <p className="teams__label">Three teams, one partner</p>
             {teams.map((t, i) => (
-              <Link key={t.title} href={t.href} className={`team lp-ind__card lp-ind__card--${t.tone}`} style={{ "--i": i }}>
+              <Link key={t.title} href={t.href} className={`team tx tx--${field(t.tone)}`} style={{ "--i": i }}>
                 <span className="lp-ind__icon">
                   <Icon name={t.icon} size={24} />
                 </span>
@@ -158,8 +159,7 @@ export default function AboutPage() {
 
       <section className="section sp-included sp--blue">
         <div className="container">
-          <div className="lp-head lp-head--center" data-reveal>
-            <span className="lp-eyebrow">How we work with you</span>
+          <div className="lp-head" data-reveal>
             <h2>
               What you can <span className="grad-text">expect from us</span>
             </h2>

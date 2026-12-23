@@ -18,7 +18,7 @@ export function BlogCard({ post, delay = 0 }) {
           <Link href={`/blog/${post.slug}`}>{post.title}</Link>
         </h3>
         <p>{post.excerpt}</p>
-        <Link href={`/blog/${post.slug}`} className="text-link" aria-label={`Read: ${post.title}`}>
+        <Link href={`/blog/${post.slug}`} className="text-link" aria-label={`Read article: ${post.title}`}>
           Read article <Icon name="arrowRight" size={16} />
         </Link>
       </div>
@@ -39,7 +39,6 @@ export default function BlogGrid({
         {heading ? (
           <SectionHead
             align="row"
-            eyebrow="From the blog"
             title={title}
             intro={intro}
           >

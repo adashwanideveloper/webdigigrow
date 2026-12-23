@@ -26,7 +26,6 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="container footer-reach">
         <div className="footer-reach__text">
-          <span className="eyebrow">Let&apos;s build it together</span>
           <h2>Have a website or app in mind?</h2>
           <p>Tell us about it on a call or WhatsApp. You get a clear plan and a fixed quote, free of charge.</p>
         </div>
@@ -187,7 +186,7 @@ export default function Footer() {
       </div>
 
       <div className="container footer-bottom">
-        <p>© {year} WebDigiGrow Website &amp; App Development. Serving India &amp; clients worldwide.</p>
+        <p>© {year} WebDigiGrow Website &amp; App Development. Serving India &amp; clients worldwide. Photographs are AI-generated.</p>
         <nav className="footer-legal" aria-label="Legal">
           <Link href="/privacy-policy">Privacy Policy</Link>
           <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>

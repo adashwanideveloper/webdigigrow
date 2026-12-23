@@ -1,8 +1,9 @@
-import { Google_Sans } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import Analytics from "@/components/common/Analytics";
 import { business, SITE_URL } from "@/data/business";
 import "./globals.css";
 import "@/styles/site.css";
+import "@/styles/pastel.css";
 import "@/styles/blocks.css";
 import "@/styles/pages.css";
 import "@/styles/landing.css";
@@ -12,12 +13,10 @@ import "@/styles/homepage.css";
 import "@/styles/service.css";
 
 // Self-hosted by Next.js: no request goes to Google when a page loads.
-const googleSans = Google_Sans({
+const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
-  // Next.js has no size-matched fallback for this font yet.
-  adjustFontFallback: false,
   fallback: ["system-ui", "Segoe UI", "Roboto", "Arial", "sans-serif"]
 });
 
@@ -57,8 +56,10 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={googleSans.variable}>
-      <body>
+    <html lang="en" className={schibsted.variable}>
+      {/* Browser extensions such as ColorZilla add attributes to <body> before
+          React starts; this stops the harmless warning. It covers <body> only. */}
+      <body suppressHydrationWarning>
         {children}
         <Analytics />
       </body>

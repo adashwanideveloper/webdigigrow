@@ -6,24 +6,24 @@
    ========================================================================== */
 
 :root {
-  --ink: #1f1f1f;
-  --ink-2: #3c4043;
+  --ink: #15110d;
+  --ink-2: #3a342d;
   --ink-3: #444746;
-  --muted: #5f6368;
+  --muted: #5d564d;
   --muted-2: #80868b;
-  --line: #dadce0;
-  --line-2: #e8eaed;
+  --line: #cfc7ba;
+  --line-2: #e4ddd1;
   --bg: #ffffff;
-  --surface: #f8fafd;
-  --surface-2: #f0f4f9;
+  --surface: #f6f3ee;
+  --surface-2: #ece7de;
   --bg-soft: var(--surface);
 
   /* Brand colours come from the logo: blue, green and the grey arrow. */
-  --blue: #0b57d0;
-  --blue-dark: #0842a0;
+  --blue: #1f44d8;
+  --blue-dark: #1632ab;
   --blue-soft: #d3e3fd;
   --blue-tint: #e8f0fe;
-  --green: #188038;
+  --green: #0b6d38;
   --green-dark: #146c2e;
   --green-soft: #ceead6;
   --green-tint: #e6f4ea;
@@ -31,7 +31,7 @@
   --amber-soft: #feefc3;
   --red: #d93025;
   --red-soft: #fce8e6;
-  --wa: #13803b;
+  --wa: #0b6d38;
 
   /* Extra accents for colourful cards and sections. */
   --violet: #6d4aff;
@@ -45,10 +45,10 @@
 
   /* Brand gradients (blue to green, from the logo). */
   /* Flat brand fills (no gradients anywhere on the site). */
-  --grad-brand: #0b57d0;
+  --grad-brand: #1f44d8;
   --grad-brand-soft: #eef4ff;
   --grad-deep: #0b4bb3;
-  --grad-text: #1a73e8;
+  --grad-text: #1f44d8;
   --glow-blue: 0 14px 34px -10px rgba(11, 87, 208, 0.55);
   --glow-green: 0 14px 34px -10px rgba(24, 128, 56, 0.5);
 
@@ -58,6 +58,16 @@
   --dk-line: #2a5aa8;
   --dk-text: #f2f6ff;
   --dk-muted: #dbe6f8;
+
+  /* Oil-pastel colours: the photographs' painted walls. Each has a matching
+     texture tile in public/assets/img/pastel/. */
+  --cobalt: #1f42d0;
+  --vermilion: #cf3014;
+  --marigold: #ffc02b;
+  --leaf: #0b6d38;
+  --pink: #ff9dc2;
+  /* Plain cards between the colour fields. */
+  --card: #f6f3ee;
 
   --r-sm: 12px;
   --r-md: 16px;
@@ -119,25 +129,29 @@ h3,
 h4,
 h5 {
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
+  text-wrap: balance;
   margin: 0 0 0.5em;
 }
 
 h1 {
-  font-size: clamp(36px, 5vw, 62px);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-size: clamp(42px, 5.6vw, 84px);
+  line-height: 0.96;
+  letter-spacing: -0.052em;
 }
 
 h2 {
-  font-size: clamp(28px, 3.4vw, 44px);
+  font-size: clamp(34px, 4.4vw, 62px);
+  line-height: 1;
+  letter-spacing: -0.045em;
 }
 
 h3 {
-  font-size: clamp(19px, 1.5vw, 22px);
-  letter-spacing: -0.01em;
+  font-size: clamp(20px, 1.6vw, 24px);
+  line-height: 1.12;
+  letter-spacing: -0.032em;
 }
 
 p {
@@ -199,7 +213,7 @@ textarea {
 /* ---------- Layout ---------- */
 
 .container {
-  width: min(1240px, 100% - 40px);
+  width: min(1320px, 100% - 40px);
   margin-inline: auto;
 }
 
@@ -293,7 +307,7 @@ textarea {
 
 /* Highlighted key words in headings: solid brand blue. */
 .grad-text {
-  color: #1a73e8;
+  color: inherit;
 }
 
 .lead {
@@ -311,8 +325,8 @@ textarea {
   min-height: 48px;
   padding: 10px 24px;
   border: 1px solid transparent;
-  border-radius: 999px;
-  font-weight: 500;
+  border-radius: 13px;
+  font-weight: 700;
   font-size: 16px;
   line-height: 1.2;
   white-space: nowrap;
@@ -325,13 +339,12 @@ textarea {
 }
 
 .btn--primary {
-  background: var(--blue);
+  background: var(--ink);
   color: #fff;
 }
 
 .btn--primary:hover {
-  background: var(--blue-dark);
-  box-shadow: var(--shadow-sm);
+  background: var(--vermilion);
 }
 
 .btn--tonal {
@@ -344,37 +357,33 @@ textarea {
 }
 
 .btn--ghost {
+  border: 2.5px solid var(--ink);
   background: #fff;
-  color: var(--blue);
-  border-color: var(--line);
+  color: var(--ink);
 }
 
 .btn--ghost:hover {
-  background: var(--blue-tint);
-  border-color: var(--blue-soft);
+  background: var(--marigold);
 }
 
 .btn--dark {
-  background: #0a2f73;
+  background: var(--ink);
   color: #fff;
 }
 
 .btn--dark:hover {
-  background: #0b4bb3;
+  background: var(--cobalt);
 }
 
 /* Main call to action: solid brand blue that turns green on hover. */
 .btn--grad {
-  background: #1a73e8;
+  background: var(--ink);
   color: #fff;
-  box-shadow: var(--glow-blue);
   transition: background-color 0.3s var(--ease), box-shadow 0.2s, transform 0.2s var(--ease);
 }
 
 .btn--grad:hover {
-  background: #188038;
-  box-shadow: var(--glow-green);
-  transform: translateY(-1px);
+  background: var(--vermilion);
 }
 
 .btn--light {
@@ -392,7 +401,7 @@ textarea {
 }
 
 .btn--wa:hover {
-  background: #0f6d32;
+  background: #07502a;
 }
 
 .btn--sm {
@@ -414,14 +423,16 @@ textarea {
 .text-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-weight: 500;
-  color: var(--blue);
+  gap: 8px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
 }
 
 .text-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  color: var(--vermilion);
 }
 
 .text-link svg {
@@ -470,23 +481,23 @@ a.card:hover {
 }
 
 .icon-badge--blue {
-  background: var(--blue-tint);
-  color: var(--blue);
+  background: var(--cobalt);
+  color: #fff;
 }
 
 .icon-badge--green {
-  background: var(--green-tint);
-  color: var(--green);
+  background: var(--leaf);
+  color: #fff;
 }
 
 .icon-badge--amber {
-  background: var(--amber-soft);
-  color: #b06000;
+  background: var(--marigold);
+  color: var(--ink);
 }
 
 .icon-badge--red {
-  background: var(--red-soft);
-  color: var(--red);
+  background: var(--vermilion);
+  color: #fff;
 }
 
 .icon-badge--dark {

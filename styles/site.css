@@ -16,9 +16,7 @@
   position: relative;
   z-index: 51;
   overflow: hidden;
-  background-color: var(--blue);
-  /* Faint dots drawn as a tiny SVG tile: texture without a gradient. */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23ffffff' fill-opacity='0.12'/%3E%3C/svg%3E");
+  background: url("/assets/img/pastel/pastel-cobalt.webp") 14% 18% / max(1900px, 100vw) var(--cobalt);
   color: #fff;
   font-size: 14px;
 }
@@ -41,37 +39,6 @@
   gap: 12px;
   min-width: 0;
   font-weight: 500;
-}
-
-/* Pulsing green "we are open" dot. */
-.topbar__live {
-  position: relative;
-  flex: none;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #5bd27a;
-}
-
-.topbar__live::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: #5bd27a;
-  animation: topbar-ping 2.2s ease-out infinite;
-}
-
-@keyframes topbar-ping {
-  0% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  80%,
-  100% {
-    transform: scale(2.8);
-    opacity: 0;
-  }
 }
 
 /* One message at a time, sliding up every few seconds. */
@@ -144,37 +111,13 @@
   background: rgba(255, 255, 255, 0.18);
 }
 
-.topbar__contact a:first-child .topbar__icon {
-  animation: topbar-ring 6s ease-in-out infinite;
-}
-
-@keyframes topbar-ring {
-  0%,
-  86%,
-  100% {
-    transform: rotate(0);
-  }
-  88%,
-  92%,
-  96% {
-    transform: rotate(-14deg);
-  }
-  90%,
-  94%,
-  98% {
-    transform: rotate(14deg);
-  }
-}
-
 .topbar__label {
   font-weight: 400;
   opacity: 0.85;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .topbar__live::after,
-  .topbar__track,
-  .topbar__contact a:first-child .topbar__icon {
+  .topbar__track {
     animation: none;
   }
 }
@@ -190,15 +133,20 @@
   }
 }
 
+/* Chrome lines up with the wider home page grid. */
+.topbar .container,
+.site-header .container,
+.site-footer .container {
+  width: min(1320px, 100% - 40px);
+}
+
 /* ---------- Header ---------- */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: saturate(180%) blur(12px);
-  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  background: #fff;
   transition: box-shadow 0.2s;
 }
 
@@ -248,8 +196,8 @@
   z-index: 0;
   width: var(--w, 0);
   height: 40px;
-  border-radius: 999px;
-  background: var(--blue-tint);
+  border-radius: 11px;
+  background: var(--marigold);
   opacity: 0;
   transform: translate(var(--x, 0), -50%) scale(0.9);
   transition: transform 0.35s var(--ease), width 0.35s var(--ease), opacity 0.2s;
@@ -279,15 +227,15 @@
   align-items: center;
   gap: 4px;
   padding: 8px 12px;
-  border-radius: 999px;
-  font-size: 15.5px;
-  font-weight: 500;
+  border-radius: 11px;
+  font-size: 16.5px;
+  font-weight: 600;
   color: var(--ink-2);
   transition: background-color 0.2s, color 0.2s;
 }
 
 .nav__link:hover {
-  color: var(--blue);
+  color: var(--ink);
 }
 
 .nav__link svg {
@@ -301,8 +249,8 @@
 
 .nav__link[aria-current="page"],
 .nav__link.is-active {
-  color: var(--blue);
-  background: var(--blue-tint);
+  background: var(--card);
+  color: var(--ink);
 }
 
 /* Services menu. */
@@ -358,11 +306,9 @@
 .mega__label {
   margin: 0 0 6px;
   padding: 0 8px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
 }
 
 .mega__mini {
@@ -378,7 +324,6 @@
 
 .mega__mini svg {
   flex: none;
-  color: var(--green);
 }
 
 .mega__mini:hover {
@@ -409,35 +354,16 @@
   color: var(--blue);
 }
 
-.mega__link--featured .mega__icon {
-  background: var(--green-tint);
-  color: var(--green);
-}
+/* Each service keeps its pastel colour in the menu. */
+.mega__link:nth-child(5n + 1) { --m: var(--cobalt); }
+.mega__link:nth-child(5n + 2) { --m: var(--marigold); --mi: var(--ink); }
+.mega__link:nth-child(5n + 3) { --m: var(--vermilion); }
+.mega__link:nth-child(5n + 4) { --m: var(--leaf); }
+.mega__link:nth-child(5n) { --m: var(--pink); --mi: var(--ink); }
 
-/* Each service gets its own colour in the menu. */
-.mega__link:nth-child(7n + 2) .mega__icon {
-  background: #fef3d0;
-  color: #b06000;
-}
-
-.mega__link:nth-child(7n + 3) .mega__icon {
-  background: #f3e8fd;
-  color: #8430ce;
-}
-
-.mega__link:nth-child(7n + 4) .mega__icon {
-  background: #e4f7fb;
-  color: #007b83;
-}
-
-.mega__link:nth-child(7n + 5) .mega__icon {
-  background: #fde7f3;
-  color: #b80672;
-}
-
-.mega__link:nth-child(7n + 6) .mega__icon {
-  background: #feefe3;
-  color: #c5221f;
+.mega__link .mega__icon {
+  background: var(--m);
+  color: var(--mi, #fff);
 }
 
 .mega__icon {
@@ -454,39 +380,9 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  padding: 10px 22px 10px 12px;
-  border-radius: var(--r-md);
-  background: var(--green-tint);
-  transition: background-color 0.2s;
-}
-
-.mega__promo:hover {
-  background: #d7efdf;
-}
-
-.mega__art {
-  flex: none;
-  width: 96px;
-  height: auto;
-}
-
-.mega__art-badge {
-  transform-origin: 92px 58px;
-  transition: transform 0.3s var(--ease);
-}
-
-.mega__promo:hover .mega__art-badge {
-  transform: scale(1.12);
-}
-
-.mega__promo:hover .mega__art-arrow {
-  animation: mega-nudge 0.6s var(--ease);
-}
-
-@keyframes mega-nudge {
-  50% {
-    transform: translateX(3px);
-  }
+  padding: 18px 18px 18px 24px;
+  border-radius: 16px;
+  background: url("/assets/img/pastel/pastel-marigold.webp") 14% 18% / max(1900px, 100vw) var(--marigold);
 }
 
 .mega__promo strong {
@@ -505,15 +401,14 @@
 .mega__promo-go {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex: none;
   margin-left: auto;
-  padding: 9px 16px;
-  border-radius: 999px;
-  background: var(--green);
+  padding: 13px 20px;
+  border-radius: 12px;
+  background: var(--ink);
   color: #fff;
-  font-size: 14.5px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .mega__link strong {
@@ -534,103 +429,6 @@
   gap: 6px;
 }
 
-.header-call {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 4px 8px 4px 4px;
-  border-radius: 999px;
-  font-weight: 600;
-  color: var(--ink);
-  white-space: nowrap;
-  transition: background-color 0.2s;
-}
-
-.header-call__icon {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--blue-tint);
-  color: var(--blue);
-}
-
-.header-call__icon svg {
-  animation: topbar-ring 6s 3s ease-in-out infinite;
-}
-
-.header-call__text {
-  display: grid;
-  line-height: 1.15;
-  font-size: 15px;
-}
-
-.header-call__text small {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--muted);
-}
-
-/* A soft ring keeps breathing out of the WhatsApp buttons. */
-.header-wa,
-.header-icon--wa {
-  position: relative;
-  box-shadow: var(--glow-green);
-}
-
-.header-wa::after,
-.header-icon--wa::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: 0 0 0 0 rgba(24, 128, 56, 0.45);
-  animation: header-breathe 2.8s ease-out infinite;
-  pointer-events: none;
-}
-
-@keyframes header-breathe {
-  0% {
-    box-shadow: 0 0 0 0 rgba(24, 128, 56, 0.45);
-  }
-  70%,
-  100% {
-    box-shadow: 0 0 0 10px rgba(24, 128, 56, 0);
-  }
-}
-
-/* A light glint passes across the quote button now and then. */
-.header-quote {
-  position: relative;
-  overflow: hidden;
-}
-
-.header-quote::after {
-  content: "";
-  position: absolute;
-  top: -20%;
-  left: -40%;
-  width: 26%;
-  height: 140%;
-  background: rgba(255, 255, 255, 0.35);
-  transform: skewX(-20deg);
-  animation: header-glint 5s 1.5s ease-in-out infinite;
-  pointer-events: none;
-}
-
-@keyframes header-glint {
-  0%,
-  70% {
-    left: -40%;
-  }
-  90%,
-  100% {
-    left: 130%;
-  }
-}
-
 .header-quote svg {
   transition: transform 0.25s var(--ease);
 }
@@ -639,22 +437,13 @@
   transform: translateX(3px);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .header-wa::after,
-  .header-icon--wa::after,
-  .header-quote::after,
-  .header-call__icon svg {
-    animation: none;
-  }
-}
-
 /* Call and WhatsApp icons beside the menu button on tablets and phones. */
 .header-icon {
   display: none;
   place-items: center;
   width: 42px;
   height: 42px;
-  border-radius: 50%;
+  border-radius: 12px;
   transition: transform 0.2s var(--ease);
 }
 
@@ -663,17 +452,13 @@
 }
 
 .header-icon--call {
-  background: var(--blue-tint);
-  color: var(--blue);
+  background: var(--card);
+  color: var(--ink);
 }
 
 .header-icon--wa {
   background: var(--wa);
   color: #fff;
-}
-
-.header-call:hover {
-  background: var(--surface);
 }
 
 .menu-toggle {
@@ -692,11 +477,7 @@
   background: var(--surface-2);
 }
 
-@media (max-width: 1400px) {
-  .header-call {
-    display: none;
-  }
-}
+/* The number is in the strip above, so the header keeps two clear actions. */
 
 /* Between tablet and small laptop widths the header has room for the menu
    and the quote button only; WhatsApp stays one tap away in the floating
@@ -914,53 +695,53 @@
 
 .site-footer {
   position: relative;
-  background:
-    var(--surface);
-  font-size: 15px;
+  padding-top: 24px;
+  background: var(--card);
+  font-size: 16px;
 }
 
 /* Headline and big Call / WhatsApp / Email tiles at the top of the footer. */
 .footer-reach {
   display: grid;
-  grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr);
-  gap: 40px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 28px 56px;
   align-items: center;
-  padding: 56px 0 48px;
+  padding: clamp(30px, 4.4vw, 64px);
+  border-radius: 32px;
+  background: url("/assets/img/pastel/pastel-cobalt.webp") 20% 16% / max(1900px, 100vw) var(--cobalt);
+  color: #fff;
 }
 
 .footer-reach h2 {
-  font-size: clamp(26px, 2.8vw, 36px);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  font-size: clamp(30px, 3.2vw, 48px);
+  color: #fff;
 }
 
 .footer-reach p {
-  margin: 0;
-  color: var(--muted);
   max-width: 460px;
+  margin: 0;
 }
 
 .footer-reach__tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .reach-tile {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  display: grid;
+  gap: 18px;
   min-width: 0;
-  padding: 16px;
-  border-radius: var(--r-lg);
+  padding: 20px;
+  border-radius: 20px;
   background: #fff;
-  border: 1px solid var(--line-2);
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.25s var(--ease), box-shadow 0.25s, border-color 0.25s;
+  color: var(--ink);
+  transition: background-color 0.2s;
 }
 
 .reach-tile:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
+  background: var(--marigold);
 }
 
 .reach-tile > span:last-child {
@@ -991,39 +772,24 @@
   color: #fff;
 }
 
-.reach-tile--call .reach-tile__icon {
-  background: #0b57d0;
-  box-shadow: var(--glow-blue);
+.reach-tile__icon {
+  background: var(--ink);
 }
 
-.reach-tile--wa .reach-tile__icon {
-  background: #188038;
-  box-shadow: var(--glow-green);
-}
-
-.reach-tile--mail .reach-tile__icon {
-  background: #6d4aff;
-  box-shadow: 0 14px 34px -10px rgba(109, 74, 255, 0.5);
-}
-
-.reach-tile--call:hover {
-  border-color: var(--blue-soft);
-}
-
-.reach-tile--wa:hover {
-  border-color: var(--green-soft);
-}
-
-@media (max-width: 1240px) {
+@media (max-width: 1100px) {
   .footer-reach {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 680px) {
-  .footer-reach {
-    padding: 44px 0 36px;
+@media (max-width: 640px) {
+  .footer-reach__tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reach-tile {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
   }
 }
 
@@ -1078,10 +844,7 @@
 
 .footer-col h3 {
   margin-bottom: 16px;
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0;
-  color: var(--ink);
+  font-size: 20px;
 }
 
 .footer-links {
@@ -1115,7 +878,6 @@
 .footer-contact li > svg {
   flex: none;
   margin-top: 3px;
-  color: var(--blue);
 }
 
 .footer-contact strong {
@@ -1262,15 +1024,15 @@
     gap: 6px;
     min-height: 46px;
     border: 0;
-    border-radius: 999px;
-    font-size: 15px;
-    font-weight: 500;
+    border-radius: 12px;
+    font-size: 15.5px;
+    font-weight: 700;
     cursor: pointer;
   }
 
   .dock__call {
-    background: var(--blue-tint);
-    color: var(--blue-dark);
+    background: var(--card);
+    color: var(--ink);
   }
 
   .dock__wa {
@@ -1279,7 +1041,7 @@
   }
 
   .dock__quote {
-    background: var(--grad-brand);
+    background: var(--ink);
     color: #fff;
   }
 
@@ -1415,12 +1177,6 @@
   }
 }
 
-@keyframes svc-card-in {
-  from {
-    transform: translateY(32px) rotate(-1.5deg);
-  }
-}
-
 /* City page links under "Service area". */
 .footer-areas {
   display: flex;
@@ -1514,4 +1270,26 @@
 .quote-dialog__planner a:hover,
 .contact__planner a:hover {
   text-decoration: underline;
+}
+
+.header-wa {
+  border: 2px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+}
+
+.header-wa svg {
+  color: var(--leaf);
+}
+
+.header-wa:hover {
+  background: var(--marigold);
+}
+
+.wa-float {
+  border-radius: 18px;
+}
+
+.wa-float::after {
+  border-radius: 18px;
 }

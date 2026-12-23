@@ -3,14 +3,8 @@
 import { useState } from "react";
 import Icon from "@/components/ui/Icon";
 
-// Phase types: each gets its own flat colour on the chart.
-const kinds = {
-  plan: { label: "Plan", tone: "amber" },
-  design: { label: "Design", tone: "violet" },
-  build: { label: "Build", tone: "blue" },
-  test: { label: "Test", tone: "teal" },
-  launch: { label: "Launch", tone: "green" }
-};
+// Phase types: each has its own pastel colour on the chart.
+const kinds = { plan: { label: "Plan" }, design: { label: "Design" }, build: { label: "Build" }, test: { label: "Test" }, launch: { label: "Launch" } };
 
 // Sample plans that match what each service page says about timelines.
 const plans = [
@@ -117,14 +111,8 @@ export default function LpPlan() {
 
   return (
     <section className="section lp-plan" aria-labelledby="lp-plan-title">
-      <div className="lp-plan__bg" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-      </div>
       <div className="container">
         <div className="lp-head lp-head--center" data-reveal>
-          <span className="lp-eyebrow">Project planning</span>
           <h2 id="lp-plan-title">
             Your project, planned <span className="grad-text">week by week</span>
           </h2>
@@ -173,8 +161,8 @@ export default function LpPlan() {
             </div>
 
             <ul className="lp-plan__legend" aria-label="Phase colours">
-              {Object.values(kinds).map((k) => (
-                <li key={k.label} className={`lp-icon--${k.tone}`}>
+              {Object.entries(kinds).map(([id, k]) => (
+                <li key={id} className={`lp-kind--${id}`}>
                   <i aria-hidden="true" />
                   {k.label}
                 </li>
@@ -193,7 +181,7 @@ export default function LpPlan() {
 
               <ol className="lp-plan__rows">
                 {plan.rows.map((r, i) => (
-                  <li key={r.name} className={`lp-plan__row lp-icon--${kinds[r.kind].tone}`} style={{ "--i": i }}>
+                  <li key={r.name} className={`lp-plan__row lp-kind--${r.kind}`} style={{ "--i": i }}>
                     <div className="lp-plan__label">
                       <strong>{r.name}</strong>
                       {r.you ? (
@@ -215,9 +203,6 @@ export default function LpPlan() {
                 ))}
               </ol>
 
-              <span className="lp-plan__now" aria-hidden="true">
-                <i />
-              </span>
             </div>
           </div>
 

@@ -5,7 +5,7 @@ import { business, whatsappLink } from "@/data/business";
 
 // Accordion of [question, answer] pairs with FAQPage structured data.
 // art: optional picture shown under the intro (used on the homepage).
-export default function Faq({ faqs, title = "Questions we get asked a lot", eyebrow = "FAQs", soft = false, id, schema: withSchema = true, art = null }) {
+export default function Faq({ faqs, title = "Questions we get asked a lot", eyebrow = null, soft = false, id, schema: withSchema = true, art = null }) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
