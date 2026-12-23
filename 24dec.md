@@ -12,7 +12,7 @@ This file is the memory of one long Claude chat (23 and 24 December 2026) about 
 | Share image and PDF brochure | Old look. Redo them with the inner pages. |
 | Logo | Never changed, and must not be. |
 
-`main` goes live by itself (section 11). On 24 December at 02:15 IST the live site still showed Step 38, the design from before this chat, because the deploy after pull request #1 had not completed. To see which version is live now:
+`main` goes live by itself (section 11). The new home page has been on https://webdigigrow.com since 24 December, 02:24 IST. It was checked there: all 155 pages answer, and the home page has no errors at laptop or phone size. To see which version is live now:
 
 ```bash
 curl -s https://webdigigrow.com/ | grep -c 'class="wd'   # 0 = an older design, 1 or more = the new home page
@@ -271,7 +271,10 @@ Lessons:
 ## 11. Git, publishing and history
 
 - Pushing to `main` starts `.github/workflows/deploy.yml`: it connects to the server, installs, builds, restarts the site and checks that it answers. **A push to `main` is a release, so only do it when the owner asks.**
-- If the live site looks old after a push, open the Actions tab on GitHub and read the last "Deploy to VPS" run. The GitHub command line tool is not installed on this computer.
+- Step 41 was live about 90 seconds after the push. For part of that time the live pages had no styles or scripts, because the server installs and builds in the same folder it serves the site from. Building in a second folder and switching over at the end would fix this. It is a suggestion; the owner has not decided.
+- For a change that is not part of the website, such as this file, put `[skip ci]` in the commit message so that nothing is deployed.
+- If the live site looks old after a push, open the Actions tab on GitHub and read the last "Deploy to VPS" run. This happened after pull request #1, and the reason is not known. The GitHub command line tool is not installed on this computer.
+- The repository moved to `https://github.com/adashwanideveloper/webdigigrow`. The local `origin` still has the old address, which GitHub forwards.
 - Commit messages follow "Step N: what changed".
 
 | Step | What |
@@ -279,7 +282,8 @@ Lessons:
 | 38 | The design before this chat |
 | 39 | Oil-pastel redesign of the whole site. Merged into `main` by the owner through pull request #1 on 24 December at 01:23 IST |
 | 40 | Technology-style home page, header and footer |
-| 41 | This file |
+| 41 | This file. Steps 40 and 41 went live together |
+| 42 | Notes in this file about the live site and the deploy |
 
 The branch `oil-pastel-redesign` is finished with.
 
