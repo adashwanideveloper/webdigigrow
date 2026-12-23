@@ -1,4 +1,4 @@
-import { Schibsted_Grotesk } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import Analytics from "@/components/common/Analytics";
 import { business, SITE_URL } from "@/data/business";
 import "./globals.css";
@@ -9,15 +9,22 @@ import "@/styles/pages.css";
 import "@/styles/landing.css";
 import "@/styles/servicepage.css";
 import "@/styles/home.css";
-import "@/styles/homepage.css";
 import "@/styles/service.css";
 
 // Self-hosted by Next.js: no request goes to Google when a page loads.
-const schibsted = Schibsted_Grotesk({
+const geist = Geist({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
   fallback: ["system-ui", "Segoe UI", "Roboto", "Arial", "sans-serif"]
+});
+
+// Only the small code samples on the home page use it, so it is not preloaded.
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+  preload: false
 });
 
 // Site-wide defaults only. Every page sets its own title, description,
@@ -56,7 +63,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={schibsted.variable}>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
       {/* Browser extensions such as ColorZilla add attributes to <body> before
           React starts; this stops the harmless warning. It covers <body> only. */}
       <body suppressHydrationWarning>

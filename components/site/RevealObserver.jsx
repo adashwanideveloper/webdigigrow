@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 // Fades [data-reveal] elements in as they scroll into view. Elements already
 // on screen when the page loads are left alone, so the first paint never
 // changes. Reduced-motion users and old browsers see everything at once.
+// Positions come from the observer, never from measuring, so sections the
+// browser has not laid out yet (content-visibility) stay that way.
 export default function RevealObserver() {
   const pathname = usePathname();
 
@@ -17,17 +19,15 @@ export default function RevealObserver() {
       return undefined;
     }
 
-    const show = (node) => {
-      node.classList.remove("is-pending");
-      node.classList.add("is-shown");
-    };
-
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            show(entry.target);
-            observer.unobserve(entry.target);
+        entries.forEach(({ target, isIntersecting, boundingClientRect: box }) => {
+          // Something already peeking over the bottom edge must not fade out.
+          const seen = isIntersecting || (box.height > 0 && box.top < window.innerHeight);
+          target.classList.toggle("is-pending", !seen);
+          if (seen) {
+            target.classList.add("is-shown");
+            observer.unobserve(target);
           }
         });
       },
@@ -36,23 +36,8 @@ export default function RevealObserver() {
       { rootMargin: "100000px 0px -6% 0px", threshold: 0.05 }
     );
 
-    const fold = window.innerHeight;
-    nodes.forEach((node) => {
-      if (node.getBoundingClientRect().top < fold) {
-        node.classList.add("is-shown");
-      } else {
-        node.classList.add("is-pending");
-        observer.observe(node);
-      }
-    });
-
-    // Safety net: never leave content hidden if an observer callback is missed.
-    const timer = window.setTimeout(() => document.querySelectorAll("[data-reveal].is-pending").forEach(show), 6000);
-
-    return () => {
-      observer.disconnect();
-      window.clearTimeout(timer);
-    };
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
   }, [pathname]);
 
   return null;

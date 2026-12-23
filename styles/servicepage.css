@@ -410,7 +410,7 @@
 
 /* One closing banner per page: pages that end with their own call to action
    do not repeat the footer's. */
-main:has(.sp-cta, .contact, .op-cta) ~ .site-footer .footer-reach {
+main:has(.sp-cta, .contact, .wd-contact) ~ .site-footer .footer-reach {
   display: none;
 }
 

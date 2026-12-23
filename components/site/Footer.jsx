@@ -180,7 +180,7 @@ export default function Footer() {
                 <Icon key={i} name="star" size={13} />
               ))}
             </span>
-            Our Google reviews
+            Google reviews
           </a>
         </div>
       </div>

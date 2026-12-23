@@ -29,7 +29,7 @@ export default function EnquiryFields({ idPrefix, budget = true, submitLabel = "
         </div>
         <div className="field">
           <label htmlFor={id("phone")}>Phone / WhatsApp</label>
-          <input id={id("phone")} type="tel" name="phone" autoComplete="tel" inputMode="tel" placeholder="With country code, e.g. +1 or +44" />
+          <input id={id("phone")} type="tel" name="phone" autoComplete="tel" inputMode="tel" placeholder="With country code, e.g. +44" />
         </div>
         <div className="field">
           <label htmlFor={id("service")}>What do you need?</label>

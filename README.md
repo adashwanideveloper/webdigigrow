@@ -19,23 +19,29 @@ Pushing to `main` deploys to the VPS through `.github/workflows/deploy.yml`, and
 | `data/business.js` | Phone, WhatsApp, emails, service area, hours, social links. Change contact details here only. |
 | `data/services.js` | The service list behind the menu, footer and home cards. |
 | `data/servicePages/` | Copy and FAQs for each service page, one file per page. |
-| `data/home.js` | Home page content: service sheets, live build steps, trades, cost table, FAQs. |
+| `data/home.js` | Home page content: services, AI flow, industries, build steps, products, problems, cost table, Delhi areas, FAQs. |
+| `data/tech.js` | Technologies shown on the home page: name, group, colour and logo. |
 | `data/looks.js` | The colour and photograph of each inner page. |
 | `data/content.js` | Process steps, reasons, showcase and general FAQs. |
 | `data/blogPosts.json` | Blog posts (loaded by `data/blogPosts.js`). |
 | `data/seo.js` | `pageMetadata()`: title, description, canonical, Open Graph and Twitter tags for a page. |
 | `data/structuredData.js` | Business JSON-LD. |
 | `components/site/` | Header, footer, contact dock, quote dialog, page shell. |
-| `components/home/`, `components/blocks/` | Home page sections and reusable page sections. |
+| `components/home/` | The home page. `Screens.jsx` draws the devices and software, `useAuto.js` is the clock behind the tabs, strips and carousel, `HomeMotion.jsx` starts and stops motion as sections enter and leave the screen, `FirstPaint.jsx` speeds up the first paint of a new visit. |
+| `components/blocks/` | Reusable page sections. |
 | `components/site/ScrollScenes.jsx` | Scroll motion: writes `--p` (0 to 1) and `data-step` to elements marked `data-scene`; the CSS draws. |
 | `components/ui/` | Logo, icons, JSON-LD and small helpers. |
 | `app/actions/enquiry.js` | Server action that saves and emails enquiries. |
-| `styles/`, `app/globals.css` | Design tokens and section styles. `styles/pastel.css` holds the colour fields (`tx tx--cobalt` and so on). |
-| `public/assets/img/pastel/` | AI-generated photographs and the oil-pastel texture tiles. |
+| `styles/`, `app/globals.css` | Design tokens and section styles. `styles/homepage.css` (`wd-`) and `styles/home-screens.css` (`dv-`, `ui-`) load on the home page only. `styles/pastel.css` holds the colour fields of the inner pages (`tx tx--cobalt` and so on). |
+| `public/assets/img/home/tech/` | AI-generated photographs of the home page. |
+| `public/assets/img/tech/logos.svg` | Technology logos (Simple Icons, CC0), one symbol per logo. |
+| `public/assets/img/pastel/` | AI-generated photographs and texture tiles of the inner pages. |
 
 ## Design rules
 
-Oil-pastel colour fields (cobalt, vermilion, marigold, leaf, pink) with real texture, black type and white space between them. One typeface, Schibsted Grotesk, set heavy and tight for headings. Flat colour only: no CSS gradients and no one-sided borders. The logo is never recoloured. Photographs were made with FLUX.2 klein 4B (Apache 2.0) and the footer says they are AI-generated; keep that line while they are used. Pinned sections switch off for visitors who prefer reduced motion or have scripts off.
+The home page, header and footer use deep ink, cobalt and amber with small amounts of pink and green, on white and pale blue. Sections share one width, one padding and one heading size. The inner pages still use the oil-pastel colour fields. One typeface, Geist, with Geist Mono for code. Flat colour only: no CSS gradients and no one-sided borders. Dark bands are deep blue, never black. The logo is never recoloured. Photographs were made with FLUX.2 klein 4B (Apache 2.0) and the footer says they are AI-generated; keep that line while they are used.
+
+All motion is off for visitors who prefer reduced motion. Anything that moves on its own has a pause button and stops while someone points at it or tabs into it. With scripts off every panel is shown.
 
 ## Enquiries
 

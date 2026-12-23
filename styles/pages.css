@@ -12,12 +12,7 @@
   font-size: 14px;
 }
 
-.footer-legal a {
-  color: var(--muted);
-}
-
 .footer-legal a:hover {
-  color: var(--blue);
   text-decoration: underline;
 }
 
