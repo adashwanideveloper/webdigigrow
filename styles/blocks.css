@@ -43,10 +43,9 @@
 }
 
 .faq__item {
-  padding: 0 18px;
-  border: 1px solid var(--line);
+  padding: 0 24px;
   border-radius: 18px;
-  background: #fff;
+  background: var(--card);
 }
 
 .faq__item summary {
@@ -55,8 +54,10 @@
   justify-content: space-between;
   gap: 20px;
   padding: 22px 4px;
-  font-size: 18px;
-  font-weight: 500;
+  font-size: 19.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
   color: var(--ink);
   cursor: pointer;
   list-style: none;
@@ -135,16 +136,15 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 16px 20px;
-  border-radius: var(--r-md);
-  border: 1px solid var(--line-2);
+  padding: 15px 18px;
+  border-radius: 18px;
   background: #fff;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  color: var(--ink);
+  transition: background-color 0.2s;
 }
 
 .contact__ways a:hover {
-  border-color: transparent;
-  box-shadow: var(--shadow-md);
+  background: var(--marigold);
 }
 
 .contact__ways .icon-badge {
@@ -158,7 +158,7 @@
 }
 
 .contact__ways strong {
-  font-weight: 500;
+  font-weight: 700;
   color: var(--ink);
   word-break: break-word;
 }
@@ -173,7 +173,6 @@
   display: grid;
   gap: 10px;
   list-style: none;
-  color: var(--muted);
 }
 
 .contact__meta li,
@@ -185,19 +184,18 @@
 
 .contact__meta svg {
   flex: none;
-  color: var(--blue);
 }
 
 .contact__meta a:hover {
-  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .contact__form {
-  padding: clamp(24px, 4vw, 40px);
-  border-radius: var(--r-xl);
+  padding: clamp(24px, 3vw, 44px);
+  border-radius: 26px;
   background: #fff;
-  border: 1px solid var(--line-2);
-  box-shadow: var(--shadow-lg);
+  color: var(--ink);
 }
 
 .contact__form h3 {
@@ -216,15 +214,14 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: var(--r-lg);
-  background: #fff;
-  border: 1px solid var(--line-2);
-  transition: box-shadow 0.25s, border-color 0.25s;
+  border-radius: 24px;
+  background: var(--card);
 }
 
-.post-card:hover {
-  box-shadow: var(--shadow-lg);
-  border-color: transparent;
+.post-card:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 .post-card__img {
@@ -261,8 +258,8 @@
 }
 
 .post-card h3 {
-  font-size: 19px;
-  line-height: 1.35;
+  font-size: 24px;
+  line-height: 1.12;
 }
 
 .post-card h3 a:hover {
@@ -270,7 +267,6 @@
 }
 
 .post-card p {
-  font-size: 15px;
   color: var(--muted);
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -432,7 +428,7 @@
 .recent-posts strong {
   display: block;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.4;
   color: var(--ink);
 }
@@ -487,4 +483,39 @@
 
 .contact__ways .icon-badge {
   transition: transform 0.25s var(--ease);
+}
+
+.contact .lead,
+.contact__form > p {
+  color: inherit;
+}
+
+.section--soft :is(.post-card, .faq__item),
+.faq-page .faq__item {
+  background: #fff;
+}
+
+.post-card .pill {
+  padding: 0;
+  background: none;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* On article pages the reading column stays calm; colour marks the actions. */
+.aside-card {
+  background: url("/assets/img/pastel/pastel-marigold.webp") 14% 18% / max(1900px, 100vw) var(--marigold);
+}
+
+.article__cover {
+  border: 0;
+  border-radius: 26px;
+}
+
+.prose li::before {
+  background: var(--vermilion);
+}
+
+.faq-page {
+  background: var(--card);
 }

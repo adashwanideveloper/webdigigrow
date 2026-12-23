@@ -17,7 +17,6 @@ export default function PrivacyPolicyPage() {
       <PageHero
         eyebrow="Legal"
         icon="shield"
-        art={false}
         title="Privacy Policy"
         intro="What information we collect when you contact us or use this website, why we collect it, and how we keep it safe."
       />

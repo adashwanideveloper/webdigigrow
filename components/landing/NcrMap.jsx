@@ -1,63 +1,56 @@
-import Image from "next/image";
 import Icon from "@/components/ui/Icon";
 import { business } from "@/data/business";
 
-// City pins floating over the Delhi NCR skyline illustration, placed
-// roughly as the cities sit around Delhi.
-const basePins = [
-  { name: "Delhi", x: 48, y: 17 },
-  { name: "Gurugram", x: 18, y: 36 },
-  { name: "Noida", x: 76, y: 30 },
-  { name: "Ghaziabad", x: 86, y: 11 },
-  { name: "Faridabad", x: 58, y: 44 }
+// Schematic map of Delhi NCR: real city coordinates drawn to scale (10 units
+// to a kilometre) with a ring every 10 km around the city the page is about.
+// No streets or rivers are drawn, so nothing on it is made up.
+const places = [
+  { name: "Delhi", lon: 77.209, lat: 28.614, side: "left" },
+  { name: "Gurugram", lon: 77.027, lat: 28.459, side: "below" },
+  { name: "Noida", lon: 77.391, lat: 28.535, side: "right" },
+  { name: "Ghaziabad", lon: 77.454, lat: 28.669, side: "right" },
+  { name: "Faridabad", lon: 77.313, lat: 28.409, side: "below" },
+  { name: "Greater Noida", lon: 77.504, lat: 28.474, side: "below" }
 ];
-const extraPins = { "Greater Noida": { name: "Greater Noida", x: 84, y: 46 } };
+const W = 640;
+const H = 480;
+const toMap = ({ lon, lat }) => ({ x: Math.round(W / 2 + (lon - 77.265) * 978), y: Math.round(H / 2 - (lat - 28.543) * 1109) });
 
-// Delhi NCR map with animated pins. `focus` names the city at the centre of
-// the rings (Delhi by default); routes run from it to the other cities.
-export default function NcrMap({ focus = "Delhi", eager = false }) {
-  const pins = extraPins[focus] ? [...basePins, extraPins[focus]] : basePins;
+export default function NcrMap({ focus = "Delhi" }) {
+  const pins = places.map((p) => ({ ...p, ...toMap(p) }));
   const main = pins.find((p) => p.name === focus) || pins[0];
-
   return (
-    <div className="lp-map" data-reveal="scale" aria-hidden="true" style={{ "--mx": `${main.x}%`, "--my": `${main.y}%` }}>
-      <Image
-        className="lp-map__art"
-        src="/assets/img/home/delhi-ncr.webp"
-        alt=""
-        fill
-        priority={eager}
-        sizes="(max-width: 900px) 92vw, 600px"
-      />
-      <span className="lp-map__ring lp-map__ring--1" />
-      <span className="lp-map__ring lp-map__ring--2" />
-      <span className="lp-map__ring lp-map__ring--3" />
-      <svg className="lp-map__routes" viewBox="0 0 100 100" preserveAspectRatio="none">
+    <div className="ncr" aria-hidden="true">
+      <svg viewBox={`0 0 ${W} ${H}`}>
+        {[10, 20, 30, 40].map((km) => (
+          <g key={km}>
+            <circle className="ncr__ring" cx={main.x} cy={main.y} r={km * 10} />
+            <text className="ncr__km" x={main.x} y={main.y - km * 10 - 6}>
+              {km} km
+            </text>
+          </g>
+        ))}
         {pins
           .filter((p) => p !== main)
-          .map((p) => (
-            <line key={p.name} x1={main.x} y1={main.y} x2={p.x} y2={p.y} />
+          .map((p, i) => (
+            <line key={p.name} pathLength="1" x1={main.x} y1={main.y} x2={p.x} y2={p.y} style={{ "--i": i }} />
           ))}
+        {pins.map((p) => (
+          <g key={p.name} className={p === main ? "ncr__pin is-main" : "ncr__pin"}>
+            <circle cx={p.x} cy={p.y} r={p === main ? 14 : 9} />
+            <text
+              x={p.side === "left" ? p.x - 24 : p.side === "right" ? p.x + 18 : p.x}
+              y={p.side === "below" ? p.y + 34 : p.y + 7}
+              textAnchor={p.side === "left" ? "end" : p.side === "right" ? "start" : "middle"}
+            >
+              {p.name}
+            </text>
+          </g>
+        ))}
       </svg>
-      {pins.map((p, i) => (
-        <span
-          key={p.name}
-          className={`lp-pin${p === main ? " lp-pin--main" : ""}`}
-          style={{ "--x": `${p.x}%`, "--y": `${p.y}%`, "--i": i }}
-        >
-          <span className="lp-pin__dot" />
-          <span className="lp-pin__label">{p.name}</span>
-        </span>
-      ))}
-      <span className="lp-map__card">
-        <span className="lp-icon lp-icon--green lp-icon--sm">
-          <Icon name="clock" size={15} />
-        </span>
-        <span>
-          <strong>Open {business.hoursLabel}</strong>
-          <small>Replies the same working day</small>
-        </span>
-      </span>
+      <p>
+        <Icon name="clock" size={18} /> Open {business.hoursLabel}. Replies the same working day.
+      </p>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import ContactBlock from "@/components/blocks/ContactBlock";
 import Faq from "@/components/blocks/Faq";
@@ -8,10 +9,12 @@ import Icon from "@/components/ui/Icon";
 import JsonLd from "@/components/ui/JsonLd";
 import { business, googleMapsLink, SITE_URL, whatsappLink } from "@/data/business";
 import { cities, cityPath } from "@/data/cities";
+import { photo } from "@/data/looks";
 import { INDIA_PATH, indiaCities, indiaCityPath } from "@/data/indiaCities";
 import { services } from "@/data/services";
 
-const serviceTones = ["blue", "green", "violet", "teal", "pink", "orange", "amber"];
+// Hero colour for each city, so neighbouring pages do not look the same.
+const cityFields = { delhi: "vermilion", noida: "cobalt", "greater-noida": "leaf", gurugram: "marigold", ghaziabad: "pink", faridabad: "cobalt" };
 
 // One Delhi NCR city page: local intro, services, the city's industries and
 // areas, our process, local questions and the enquiry form.
@@ -49,7 +52,8 @@ export default function CityPage({ city }) {
         intro={city.intro}
         current={`Website & App Development in ${city.name}`}
         crumbs={[{ href: "/services", label: "Services" }]}
-        media={<NcrMap focus={city.pin} eager />}
+        tone={cityFields[city.slug]}
+        media={<NcrMap focus={city.pin} />}
       >
         <div className="sp-hero__actions">
           <button type="button" className="btn btn--grad lp-btn-lg" data-quote>
@@ -77,7 +81,6 @@ export default function CityPage({ city }) {
       <section className="section city-local">
         <div className="container city-local__grid">
           <div className="lp-head" data-reveal="left">
-            <span className="lp-eyebrow">Why {city.name} businesses choose us</span>
             <h2>
               Built for how customers in <span className="grad-text">{city.name}</span> search and buy
             </h2>
@@ -86,6 +89,9 @@ export default function CityPage({ city }) {
             ))}
           </div>
           <div className="city-areas" data-reveal="right">
+            {city.slug === "delhi" ? (
+              <Image src={photo("auto-rickshaw")} alt="A green and yellow Delhi auto-rickshaw" width={1024} height={768} sizes="(max-width: 900px) 92vw, 520px" />
+            ) : null}
             <h3>
               <Icon name="mapPin" size={18} /> Areas we serve in {city.name}
             </h3>
@@ -110,8 +116,7 @@ export default function CityPage({ city }) {
       {city.localities ? (
         <section className="section city-hoods">
           <div className="container">
-            <div className="lp-head lp-head--center" data-reveal>
-              <span className="lp-eyebrow">Local areas</span>
+            <div className="lp-head" data-reveal>
               <h2>{city.localities.title}</h2>
               <p>{city.localities.intro}</p>
             </div>
@@ -132,8 +137,7 @@ export default function CityPage({ city }) {
 
       <section className="section city-svc">
         <div className="container">
-          <div className="lp-head lp-head--center" data-reveal>
-            <span className="lp-eyebrow">Our services in {city.name}</span>
+          <div className="lp-head" data-reveal>
             <h2>
               Everything your {city.name} business needs <span className="grad-text">to grow online</span>
             </h2>
@@ -143,7 +147,7 @@ export default function CityPage({ city }) {
             {services.map((s, i) => (
               <li
                 key={s.path}
-                className={`city-svc__card lp-icon--${serviceTones[i % serviceTones.length]}${s.featured ? " city-svc__card--big" : ""}`}
+                className="city-svc__card"
                 data-reveal
                 style={{ "--delay": `${(i % 4) * 80}ms` }}
               >
@@ -165,8 +169,7 @@ export default function CityPage({ city }) {
 
       <section className="section city-ind">
         <div className="container">
-          <div className="lp-head lp-head--center" data-reveal>
-            <span className="lp-eyebrow">Who we work with</span>
+          <div className="lp-head" data-reveal>
             <h2>
               Local businesses we build for in <span className="grad-text">{city.name}</span>
             </h2>
@@ -193,7 +196,6 @@ export default function CityPage({ city }) {
         <div className="container">
           <div className="city-near__box" data-reveal>
             <div>
-              <span className="lp-eyebrow">Across Delhi NCR and India</span>
               <h2>We also build websites and apps in</h2>
             </div>
             <ul>

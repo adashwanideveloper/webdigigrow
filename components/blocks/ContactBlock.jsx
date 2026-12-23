@@ -16,7 +16,6 @@ export default function ContactBlock({ id = "contact", heading = "Let's talk abo
     <section className="section contact" id={id}>
       <div className="container contact__grid">
         <div className="contact__info" data-reveal>
-          <span className="eyebrow">Free consultation</span>
           <Tag>{heading}</Tag>
           <p className="lead">
             Share a few details and we will call you back with ideas, a timeline and a fixed quote. Prefer to talk now? Call or

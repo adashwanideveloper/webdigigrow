@@ -9,6 +9,7 @@ import { blogPosts } from "@/data/blogPosts";
 import { areaServedSchema, business, googleMapsLink, SITE_URL, whatsappLink } from "@/data/business";
 import { cities, cityPath } from "@/data/cities";
 import { INDIA_PATH, indiaCities, indiaCityPath } from "@/data/indiaCities";
+import { lookFor } from "@/data/looks";
 import { HUB_PATH, regionPath, regions } from "@/data/regions";
 import { services } from "@/data/services";
 
@@ -36,15 +37,12 @@ const plannerType = {
   "/digital-marketing-seo": "seo"
 };
 
-function Label({ children }) {
-  return <span className="hm-label">{children}</span>;
-}
+const STEP_FIELDS = ["cobalt", "marigold", "vermilion", "pink", "leaf"];
 
-function Head({ label, title, intro, children }) {
+function Head({ title, intro, children }) {
   return (
     <div className={`hm-head${children ? " hm-head--row" : ""}`} data-reveal>
       <div>
-        {label ? <Label>{label}</Label> : null}
         <h2>{title}</h2>
         {intro ? <p>{intro}</p> : null}
       </div>
@@ -67,7 +65,8 @@ export default function ServicePage({ page }) {
   const info = services.find((s) => s.path === page.route) || {};
   const others = services.filter((s) => s.path !== page.route);
   const guides = (page.guides || []).map((slug) => blogPosts.find((p) => p.slug === slug)).filter(Boolean).slice(0, 3);
-  const image = page.hero.image || { src: info.image, width: 1240, height: 860, alt: info.imageAlt };
+  const look = lookFor(page.route, page.tone);
+  const image = look.photo || page.hero.image || { src: info.image, width: 1240, height: 860, alt: info.imageAlt };
 
   const schema = {
     "@context": "https://schema.org",
@@ -105,7 +104,7 @@ export default function ServicePage({ page }) {
       <JsonLd data={breadcrumb} />
 
       {/* ---------- Hero ---------- */}
-      <section className="hm-hero sx-hero">
+      <section className={`hm-hero sx-hero tx tx--${look.colour}`}>
         <div className="container">
           <ol className="sx-crumbs">
             <li>
@@ -153,7 +152,7 @@ export default function ServicePage({ page }) {
             </ul>
           </div>
 
-          <div className={`hm-hero__visual sx-hero__visual sx-tone--${page.tone || "blue"}`}>
+          <div className="hm-hero__visual sx-hero__visual">
             <div className="hm-hero__screen">
               <Image src={image.src} alt={image.alt} width={image.width} height={image.height} priority sizes="(max-width: 900px) 92vw, 560px" />
             </div>
@@ -173,7 +172,7 @@ export default function ServicePage({ page }) {
       </section>
 
       {/* ---------- Facts ---------- */}
-      <section className="hm-facts" aria-label="At a glance">
+      <section className={`hm-facts tx tx--${look.colour}`} aria-label="At a glance">
         <div className="container">
           <ul className="hm-facts__list">
             {page.facts.map(([value, text]) => (
@@ -190,7 +189,6 @@ export default function ServicePage({ page }) {
       <section className="hm-section" id="overview">
         <div className="container sx-overview">
           <div className="sx-overview__text" data-reveal>
-            <Label>Overview</Label>
             <h2>{page.overview.title}</h2>
             {page.overview.paragraphs.map((p) => (
               <p key={p.slice(0, 40)}>{p}</p>
@@ -218,7 +216,7 @@ export default function ServicePage({ page }) {
       {/* ---------- Services ---------- */}
       <section className="hm-section hm-section--soft" id="services">
         <div className="container">
-          <Head label="Services" title={page.services.title} intro={page.services.intro} />
+          <Head title={page.services.title} intro={page.services.intro} />
           <div className="sx-cards">
             {page.services.items.map((it, i) => (
               <article key={it.title} className="sx-card" data-reveal style={{ "--delay": `${(i % 3) * 70}ms` }}>
@@ -239,10 +237,9 @@ export default function ServicePage({ page }) {
       </section>
 
       {/* ---------- Included ---------- */}
-      <section className="hm-section" id="included">
+      <section className={`hm-section tx tx--${look.colour === "marigold" ? "pink" : "marigold"}`} id="included">
         <div className="container sx-included">
           <div data-reveal>
-            <Label>What&apos;s included</Label>
             <h2>{page.included.title}</h2>
             <p className="sx-lead">{page.included.intro}</p>
           </div>
@@ -265,11 +262,11 @@ export default function ServicePage({ page }) {
       {/* ---------- Process ---------- */}
       <section className="hm-section hm-section--soft" id="process">
         <div className="container">
-          <Head label="Process" title={page.process.title} intro={page.process.intro} />
-          <ol className={`hm-steps sx-steps sx-steps--${page.process.steps.length}`}>
+          <Head title={page.process.title} intro={page.process.intro} />
+          <ol className="px-steps" data-scene="read" style={{ "--n": page.process.steps.length }}>
             {page.process.steps.map((s, i) => (
-              <li key={s.title} data-reveal style={{ "--delay": `${i * 80}ms` }}>
-                <span className="hm-steps__num">{String(i + 1).padStart(2, "0")}</span>
+              <li key={s.title} className={`tx tx--${STEP_FIELDS[i % 5]}`} style={{ "--i": i }}>
+                <b>{i + 1}</b>
                 <small>{s.when}</small>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
@@ -283,7 +280,7 @@ export default function ServicePage({ page }) {
       {page.compare ? (
         <section className="hm-section" id="compare">
           <div className="container">
-            <Head label="Choosing the right option" title={page.compare.title} intro={page.compare.intro} />
+            <Head title={page.compare.title} intro={page.compare.intro} />
             <div className="sx-table" data-reveal>
               <table>
                 <thead>
@@ -323,7 +320,6 @@ export default function ServicePage({ page }) {
       <section className="hm-section hm-section--soft" id="cost">
         <div className="container sx-cost">
           <div className="sx-cost__intro" data-reveal>
-            <Label>Cost</Label>
             <h2>{page.cost.title}</h2>
             <p className="sx-lead">{page.cost.intro}</p>
             <div className="sx-quote">
@@ -350,7 +346,6 @@ export default function ServicePage({ page }) {
       <section className="hm-section" id="why">
         <div className="container hm-promises">
           <div className="hm-promises__intro" data-reveal>
-            <Label>Why WebDigiGrow</Label>
             <h2>{page.why.title}</h2>
             <p>{page.why.intro}</p>
             <a className="hm-rating" href={googleMapsLink()} target="_blank" rel="noopener noreferrer">
@@ -382,7 +377,7 @@ export default function ServicePage({ page }) {
       {/* ---------- Technology and industries ---------- */}
       <section className="hm-section hm-section--soft" id="technology">
         <div className="container">
-          <Head label="Technology" title={page.tech.title} intro={page.tech.intro} />
+          <Head title={page.tech.title} intro={page.tech.intro} />
           <div className={`hm-stack sx-stack--${page.tech.groups.length}`} data-reveal>
             {page.tech.groups.map((g) => (
               <div key={g.title} className="hm-stack__group sx-stack__group">
@@ -409,7 +404,7 @@ export default function ServicePage({ page }) {
       {/* ---------- Locations ---------- */}
       <section className="hm-section" id="locations">
         <div className="container">
-          <Head label="Where we work" title={page.local.title} />
+          <Head title={page.local.title} />
           <div className="hm-reach">
             <div className="hm-reach__card" data-reveal>
               <span className="hm-icon">
@@ -456,14 +451,14 @@ export default function ServicePage({ page }) {
 
       {guides.length ? <BlogGrid posts={guides} title={page.guidesTitle} intro={page.guidesIntro} /> : null}
 
-      <Faq faqs={page.faqs} title={page.faqTitle} eyebrow="FAQs" />
+      <Faq faqs={page.faqs} title={page.faqTitle} />
 
       <ContactBlock heading={page.contactHeading} />
 
       {/* ---------- Other services ---------- */}
       <section className="hm-section sx-others">
         <div className="container">
-          <Head label="More services" title="Everything your business needs online" />
+          <Head title="Everything your business needs online" />
           <ul className="hm-solutions">
             {others.map((s) => (
               <li key={s.path}>

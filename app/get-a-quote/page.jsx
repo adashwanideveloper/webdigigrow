@@ -34,7 +34,7 @@ export default function GetAQuotePage() {
     <PageShell>
       <div className="hm-page sx">
         <JsonLd data={breadcrumb} />
-        <section className="hm-hero sx-hero pp-hero">
+        <section className="hm-hero sx-hero pp-hero tx tx--pink">
           <div className="container">
             <ol className="sx-crumbs">
               <li>

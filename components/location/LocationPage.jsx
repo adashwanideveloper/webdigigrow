@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import BlogGrid from "@/components/blocks/BlogGrid";
 import ContactBlock from "@/components/blocks/ContactBlock";
@@ -8,6 +9,7 @@ import { blogPosts } from "@/data/blogPosts";
 import { business, googleMapsLink, SITE_URL, whatsappLink } from "@/data/business";
 import { cities, cityPath } from "@/data/cities";
 import { INDIA_PATH, indiaCities, indiaCityPath } from "@/data/indiaCities";
+import { lookFor } from "@/data/looks";
 import { HUB_PATH } from "@/data/regions";
 
 // India location pages (the India hub and cities we serve remotely from
@@ -15,15 +17,12 @@ import { HUB_PATH } from "@/data/regions";
 // data/indiaCities.js; the remote process and promises below are shared,
 // because they are the same wherever the client is.
 
-function Label({ children }) {
-  return <span className="hm-label">{children}</span>;
-}
+const STEP_FIELDS = ["cobalt", "marigold", "vermilion", "pink", "leaf"];
 
-function Head({ label, title, intro }) {
+function Head({ title, intro }) {
   return (
     <div className="hm-head" data-reveal>
       <div>
-        {label ? <Label>{label}</Label> : null}
         <h2>{title}</h2>
         {intro ? <p>{intro}</p> : null}
       </div>
@@ -88,6 +87,7 @@ export default function LocationPage({ page, hub = false }) {
   const route = hub ? INDIA_PATH : indiaCityPath(page.slug);
   const url = `${SITE_URL}${route}`;
   const place = page.name;
+  const look = lookFor(route, page.tone);
   const guides = (page.guides || []).map((slug) => blogPosts.find((p) => p.slug === slug)).filter(Boolean).slice(0, 3);
   const otherCities = indiaCities.filter((c) => c.slug !== page.slug);
 
@@ -127,7 +127,7 @@ export default function LocationPage({ page, hub = false }) {
   // Sections below the overview alternate between white and grey.
   const sections = [
     <div key="build" className="container" id="services">
-      <Head label="Services" title={page.build.title} intro={page.build.intro} />
+      <Head title={page.build.title} intro={page.build.intro} />
       <div className="sx-cards">
         {page.build.items.map((it, i) => (
           <article key={it.title} className="sx-card" data-reveal style={{ "--delay": `${(i % 3) * 70}ms` }}>
@@ -149,7 +149,6 @@ export default function LocationPage({ page, hub = false }) {
     hub ? (
       <div key="cities" className="container" id="cities">
         <Head
-          label="Cities"
           title="Website and app development in cities across India"
           intro="Pages for the cities we work with most. If your city is not listed, the process is exactly the same."
         />
@@ -189,7 +188,7 @@ export default function LocationPage({ page, hub = false }) {
     ) : null,
 
     <div key="sectors" className="container" id="industries">
-      <Head label="Industries" title={page.sectors.title} intro={page.sectors.intro} />
+      <Head title={page.sectors.title} intro={page.sectors.intro} />
       <ul className="loc-sectors">
         {page.sectors.items.map((s, i) => (
           <li key={s.title} data-reveal style={{ "--delay": `${(i % 4) * 70}ms` }}>
@@ -205,14 +204,13 @@ export default function LocationPage({ page, hub = false }) {
 
     <div key="process" className="container" id="process">
       <Head
-        label="How we work"
         title={hub ? "How we work with businesses across India" : `How we work with clients in ${place}`}
         intro="A simple remote process. No travel needed, and nothing is decided without you."
       />
-      <ol className="hm-steps sx-steps sx-steps--5">
+      <ol className="px-steps" data-scene="read" style={{ "--n": 5 }}>
         {steps.map((s, i) => (
-          <li key={s.title} data-reveal style={{ "--delay": `${i * 80}ms` }}>
-            <span className="hm-steps__num">{String(i + 1).padStart(2, "0")}</span>
+          <li key={s.title} className={`tx tx--${STEP_FIELDS[i % 5]}`} style={{ "--i": i }}>
+            <b>{i + 1}</b>
             <small>{s.when}</small>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
@@ -223,7 +221,6 @@ export default function LocationPage({ page, hub = false }) {
 
     <div key="why" className="container hm-promises" id="why">
       <div className="hm-promises__intro" data-reveal>
-        <Label>Why WebDigiGrow</Label>
         <h2>{hub ? "Why businesses across India choose us" : `Why ${place} businesses work with us`}</h2>
         <p>A Delhi-based team with a process built for working remotely, and clients who rate us on Google.</p>
         <a className="hm-rating" href={googleMapsLink()} target="_blank" rel="noopener noreferrer">
@@ -253,7 +250,7 @@ export default function LocationPage({ page, hub = false }) {
 
     hub ? null : (
       <div key="places" className="container" id="locations">
-        <Head label="Where we work" title={`Beyond ${place}: other cities we work with`} />
+        <Head title={`Beyond ${place}: other cities we work with`} />
         <div className="hm-reach">
           <div className="hm-reach__card" data-reveal>
             <span className="hm-icon">
@@ -300,7 +297,7 @@ export default function LocationPage({ page, hub = false }) {
       <JsonLd data={breadcrumb} />
 
       {/* ---------- Hero ---------- */}
-      <section className="hm-hero sx-hero">
+      <section className={`hm-hero sx-hero tx tx--${look.colour}`}>
         <div className="container">
           <ol className="sx-crumbs">
             <li>
@@ -350,25 +347,17 @@ export default function LocationPage({ page, hub = false }) {
             </ul>
           </div>
 
-          <div className={`hm-hero__visual sx-hero__visual loc-hero__visual sx-tone--${page.tone || "blue"}`}>
-            <Board board={page.hero.board} />
-            {page.hero.note ? (
-              <div className="hm-hero__note" aria-hidden="true">
-                <span className="hm-hero__note-icon">
-                  <Icon name="check" size={16} />
-                </span>
-                <span>
-                  <strong>{page.hero.note[0]}</strong>
-                  <small>{page.hero.note[1]}</small>
-                </span>
-              </div>
+          <div className="hm-hero__visual sx-hero__visual loc-hero__visual">
+            {look.photo ? (
+              <Image className="ph-photo" src={look.photo.src} alt={look.photo.alt} width={look.photo.width} height={look.photo.height} priority sizes="(max-width: 900px) 92vw, 620px" />
             ) : null}
+            <Board board={page.hero.board} />
           </div>
         </div>
       </section>
 
       {/* ---------- Facts ---------- */}
-      <section className="hm-facts" aria-label="At a glance">
+      <section className={`hm-facts tx tx--${look.colour}`} aria-label="At a glance">
         <div className="container">
           <ul className="hm-facts__list">
             {page.facts.map(([value, text]) => (
@@ -385,7 +374,6 @@ export default function LocationPage({ page, hub = false }) {
       <section className="hm-section" id="overview">
         <div className="container sx-overview">
           <div className="sx-overview__text" data-reveal>
-            <Label>Overview</Label>
             <h2>{page.overview.title}</h2>
             {page.overview.paragraphs.map((p) => (
               <p key={p.slice(0, 40)}>{p}</p>
@@ -432,7 +420,7 @@ export default function LocationPage({ page, hub = false }) {
         <BlogGrid posts={guides} title={hub ? "Guides for Indian businesses" : `Guides for ${place} businesses`} intro="Plan your project with confidence before you talk to anyone." />
       ) : null}
 
-      <Faq faqs={page.faqs} title={hub ? "Questions from businesses across India" : `Questions from ${place} businesses`} eyebrow="FAQs" />
+      <Faq faqs={page.faqs} title={hub ? "Questions from businesses across India" : `Questions from ${place} businesses`} />
 
       <ContactBlock heading={hub ? "Tell us about your business" : `Tell us about your ${place} business`} />
     </div>

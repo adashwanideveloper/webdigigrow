@@ -28,7 +28,7 @@ export const structuredData = {
   "alternateName": [business.shortName, "Web Digi Grow"],
   "url": `${SITE_URL}/`,
   "logo": `${SITE_URL}/logo.png`,
-  "image": `${SITE_URL}/brand/og-image.png`,
+  "image": `${SITE_URL}/brand/og-image.jpg`,
   "description": business.shortDescription,
   "telephone": business.phone,
   "email": business.email,

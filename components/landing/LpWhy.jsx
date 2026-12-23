@@ -38,16 +38,10 @@ const reasons = [
 // the Google rating.
 export default function LpWhy() {
   return (
-    <section className="section lp-why">
-      <div className="lp-why__bg" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-      </div>
+    <section className="section tx tx--leaf lp-why">
       <div className="container">
         <div className="lp-why__top">
           <div className="lp-head" data-reveal>
-            <span className="lp-eyebrow lp-eyebrow--light">Why WebDigiGrow</span>
             <h2>A development partner that cares about your results</h2>
             <p>
               Good design is only the start. We build every website and app to win customers, load fast, rank on Google and keep
@@ -75,9 +69,6 @@ export default function LpWhy() {
         <ul className="lp-why__grid">
           {reasons.map((r, i) => (
             <li key={r.title} className="lp-why__card" data-reveal style={{ "--delay": `${(i % 3) * 90}ms`, "--i": i }}>
-              <span className="lp-why__no" aria-hidden="true">
-                0{i + 1}
-              </span>
               <span className="lp-why__icon">
                 <Icon name={r.icon} size={22} />
               </span>

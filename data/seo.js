@@ -1,10 +1,10 @@
 import { SITE_URL } from "./business";
 
 const DEFAULT_IMAGE = {
-  url: `${SITE_URL}/brand/og-image.png`,
+  url: `${SITE_URL}/brand/og-image.jpg`,
   width: 1200,
   height: 630,
-  alt: "WebDigiGrow - Website & Mobile App Development Company"
+  alt: "WebDigiGrow: website and app development company in Delhi"
 };
 
 // Builds the metadata every public page needs: its own canonical URL and

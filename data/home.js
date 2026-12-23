@@ -94,6 +94,46 @@ export const buildOptions = [
   }
 ];
 
+// The pinned "what we build" story: one full-colour sheet per service.
+export const stories = [
+  { key: "web", tone: "cobalt", title: "Website development", text: "A customer on a phone is comparing you with two others. As a website development company in Delhi, we build the page that loads first, says what you do and where, and puts Call and WhatsApp under their thumb.", points: ["Business and corporate websites", "Landing pages for Google and Meta ads", "Redesigns that keep your rankings"], time: "4 to 6 weeks", href: "/website-development", more: [["Web applications", "/web-application-development"]] },
+  { key: "app", tone: "marigold", title: "Mobile app development", text: "Usually an app replaces a phone call, a paper register or a WhatsApp group. We build Android and iPhone apps from one codebase, test them on real phones and publish them under your own store accounts.", points: ["Ordering, booking and loyalty apps", "Delivery and field staff apps", "Admin panel for your team"], time: "8 to 12 weeks for a first version", href: "/app-development", more: [["Android", "/android-app-development"], ["iOS", "/ios-app-development"], ["Startup MVPs", "/mvp-development"]] },
+  { key: "crm", tone: "vermilion", title: "CRM and business software", text: "When leads live in five phones and stock lives in one person's head, growth gets stuck. We build CRM, billing and inventory software around how your team already works, connected to Tally and WhatsApp.", points: ["Leads, follow-ups and quotations", "Orders, stock and GST billing", "Live dashboards for owners"], time: "6 to 10 weeks", href: "/crm-development", more: [["Custom software", "/custom-software-development"], ["Dashboards", "/dashboard-development"]] },
+  { key: "store", tone: "pink", title: "E-commerce websites", text: "Online stores on Shopify, WooCommerce or a custom build, with what Indian shoppers expect: UPI first, cash on delivery, pin-code checks, GST invoices and order updates on WhatsApp.", points: ["UPI, cards, wallets and COD", "Courier and shipping links", "Product pages built for search"], time: "3 to 6 weeks", href: "/ecommerce-website-development", more: [] },
+  { key: "chat", tone: "leaf", title: "WhatsApp and AI automation", text: "The first business to reply usually wins the enquiry. We set up instant replies, reminders and order updates on the official WhatsApp Business API, and AI that answers common questions and hands the rest to your team.", points: ["Replies day and night", "Appointment and payment reminders", "Every chat saved to your CRM"], time: "2 to 5 weeks", href: "/whatsapp-business-api-automation", more: [["AI and automation", "/ai-ml-automation"]] },
+  { key: "seo", tone: "cobalt", title: "SEO and digital marketing", text: "A website nobody finds is a brochure in a drawer. We work on local SEO, your Google Business Profile, content and ads, then report in plain language: which searches, how many calls, what it cost.", points: ["Local SEO for Delhi NCR", "Google and Meta ads", "Call and WhatsApp tracking"], time: "Monthly", href: "/digital-marketing-seo", more: [["Branding and UI/UX", "/branding-design"]] }
+];
+
+// "Live build": one browser window that goes from a first message to enquiries.
+export const buildSteps = [
+  { name: "Brief", when: "Day 1", title: "You explain it in plain words", text: "A free call about your buyers and what the website has to do. We write it down and send it back." },
+  { name: "Wireframe", when: "Week 1", title: "We agree the structure", text: "Every page as simple boxes, so the order is right before anyone picks a colour." },
+  { name: "Design", when: "Week 2", title: "You approve the look", text: "Your colours, your photos, on phone and desktop. Changes are free at this stage." },
+  { name: "Build", when: "Weeks 2 to 5", title: "You click through it every week", text: "A private preview link, updated weekly. Share it with your team and tell us what to fix." },
+  { name: "Launch", when: "Launch week", title: "It goes live, ready for Google", text: "HTTPS, sitemap, Search Console and Analytics, all registered in your name." },
+  { name: "Grow", when: "After launch", title: "Enquiries reach your phone", text: "Calls, forms and WhatsApp chats tracked by page, with the same team on support." }
+];
+
+// Trade cards: name, what they usually need, link, photo (pastel/<id>.webp), alt.
+export const trades = [
+  ["Manufacturers and B2B", "Catalogues, dealer portals and quote requests with size and quantity filled in.", "/blog/manufacturer-exporter-website", "pipes", "Stacked steel pipes against an orange-red pastel wall"],
+  ["Clinics and doctors", "Appointments, patient records, billing and WhatsApp reminders before every visit.", "/clinic-management-software", "stethoscope", "A stethoscope and a blank notebook against a green pastel wall"],
+  ["Schools and coaching", "Admission enquiries, batch pages, student apps and fee reminders.", "/blog/crm-for-education-institutes", "teacher", "A smiling teacher holding notebooks"],
+  ["Real estate", "Project pages, site-visit booking and every lead routed to a salesperson.", "/blog/best-crm-for-real-estate-india", "house-keys", "A white model house with brass keys"],
+  ["Retail and online stores", "Fast product pages, UPI and COD checkout, courier booking and GST invoices.", "/ecommerce-website-development", "kurtas", "Folded block-print kurtas beside a parcel box"],
+  ["Restaurants and cafés", "Your own menu and ordering app, without a commission on every plate.", "/blog/food-delivery-app-development", "chef", "A restaurant owner in a red apron"],
+  ["Logistics and delivery", "Driver apps, live tracking links for customers and a dispatch board for the office.", "/custom-software-development", "delivery-truck", "A white delivery truck against a yellow pastel wall"],
+  ["Field sales teams", "GPS visits, orders taken at the counter, attendance and a live view for managers.", "/field-sales-tracking-app", "scooter", "A mint-green scooter with a leather satchel"]
+];
+
+// Honest drivers and timelines, no made-up prices.
+export const costRows = [
+  ["Business website", "4 to 6 weeks", "Number of pages, custom design or theme, copywriting, languages", "/blog/website-development-cost-india", "Website cost guide"],
+  ["Online store", "3 to 6 weeks", "Size of the catalogue, payment and shipping rules, Tally or ERP links", "/blog/ecommerce-website-cost-india", "Store cost guide"],
+  ["Mobile app", "8 to 12 weeks", "Number of screens, logins and payments, offline use, the admin panel", "/blog/app-development-cost-india", "App cost guide"],
+  ["CRM or software", "6 to 10 weeks", "User roles, moving old data, integrations, reports", "/blog/custom-crm-development-cost", "CRM cost guide"]
+];
+
 // "How to choose the best website and application development company".
 export const chooseItems = [
   ["Do they give a fixed, written quote?", "Yes. You get the scope, timeline and one price in writing before any work starts. New ideas are quoted separately, never added quietly to the bill."],

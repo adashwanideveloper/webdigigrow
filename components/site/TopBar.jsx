@@ -16,7 +16,6 @@ export default function TopBar() {
     <div className="topbar">
       <div className="container topbar__inner">
         <div className="topbar__note">
-          <span className="topbar__live" aria-hidden="true" />
           <span className="topbar__ticker">
             <span className="topbar__track">
               {messages.map((m) => (

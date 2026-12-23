@@ -117,22 +117,6 @@ export default function Header() {
                   ))}
                 </div>
                 <Link href="/get-a-quote" className="mega__promo">
-                  <svg viewBox="0 0 120 84" className="mega__art" aria-hidden="true">
-                    <rect x="14" y="8" width="62" height="72" rx="10" fill="#fff" />
-                    <rect x="32" y="3" width="26" height="12" rx="5" fill="#188038" />
-                    <rect x="24" y="26" width="10" height="10" rx="3" fill="#ceead6" />
-                    <path d="M26.5 31l2.4 2.4 4.2-4.6" fill="none" stroke="#188038" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    <rect x="40" y="28" width="28" height="6" rx="3" fill="#d3e3fd" />
-                    <rect x="24" y="44" width="10" height="10" rx="3" fill="#ceead6" />
-                    <path d="M26.5 49l2.4 2.4 4.2-4.6" fill="none" stroke="#188038" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    <rect x="40" y="46" width="22" height="6" rx="3" fill="#d3e3fd" />
-                    <rect x="24" y="62" width="10" height="10" rx="3" fill="#e8eaed" />
-                    <rect x="40" y="64" width="26" height="6" rx="3" fill="#e8eaed" />
-                    <circle className="mega__art-badge" cx="92" cy="58" r="17" fill="#0b57d0" />
-                    <path className="mega__art-arrow" d="M85 58h13m-5-5l5 5-5 5" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                    <circle cx="100" cy="18" r="4" fill="#fbbc04" />
-                    <path d="M104 30l3 3m0-3l-3 3" stroke="#0b57d0" strokeWidth="2" strokeLinecap="round" />
-                  </svg>
                   <span>
                     <strong>Not sure what you need?</strong>
                     <small>Answer a few questions and get a plan and a fixed quote. It takes two minutes.</small>
@@ -151,15 +135,6 @@ export default function Header() {
           </nav>
 
           <div className="header-actions">
-            <a className="header-call" href={`tel:${business.phone}`}>
-              <span className="header-call__icon">
-                <Icon name="phone" size={16} />
-              </span>
-              <span className="header-call__text">
-                <small>Call us</small>
-                {business.phoneDisplay}
-              </span>
-            </a>
             <a className="btn btn--wa btn--sm header-wa" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
               <Icon name="whatsapp" size={18} /> WhatsApp
             </a>

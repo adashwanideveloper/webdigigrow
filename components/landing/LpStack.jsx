@@ -65,10 +65,9 @@ function Packets() {
 // phone through the product to the database, hosting and integrations.
 export default function LpStack() {
   return (
-    <section className="section lp-stack" aria-labelledby="lp-stack-title">
+    <section className="section tx tx--cobalt lp-stack" aria-labelledby="lp-stack-title">
       <div className="container">
         <div className="lp-head lp-head--center" data-reveal>
-          <span className="lp-eyebrow">Under the hood</span>
           <h2 id="lp-stack-title">
             How we build it, <span className="grad-text">layer by layer</span>
           </h2>

@@ -87,6 +87,7 @@ export default function ServicesPage() {
         title="Website, mobile app and software development services"
         current="Services"
         intro="Everything you need to win customers online, from one team: a website that ranks, an app your customers use, and the systems and marketing behind them."
+        tone="cobalt"
         media={<ServiceIndex />}
       >
         <div className="sp-hero__actions">
@@ -113,7 +114,6 @@ export default function ServicesPage() {
       <section className="hm-section hm-section--soft">
         <div className="container">
           <div className="hm-head" data-reveal>
-            <span className="lp-eyebrow">Solutions</span>
             <h2>Specific systems we build</h2>
             <p>
               Focused pages for the projects businesses ask us about most, from dashboards and clinic software to Android, iOS and
@@ -141,8 +141,7 @@ export default function ServicesPage() {
 
       <section className="section sp-included sp--blue">
         <div className="container">
-          <div className="lp-head lp-head--center" data-reveal>
-            <span className="lp-eyebrow">What&apos;s included</span>
+          <div className="lp-head" data-reveal>
             <h2>
               Every project comes <span className="grad-text">ready to bring you business</span>
             </h2>

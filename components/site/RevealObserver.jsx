@@ -31,7 +31,9 @@ export default function RevealObserver() {
           }
         });
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+      // The huge top margin counts everything above the screen as seen, so a
+      // fast scroll can never leave a blank section behind.
+      { rootMargin: "100000px 0px -6% 0px", threshold: 0.05 }
     );
 
     const fold = window.innerHeight;
