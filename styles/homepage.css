@@ -1,26 +1,14 @@
 /* ==========================================================================
-   Home page (components/home/HomePage.jsx). Prefix wd-.
-   One width, one section padding, one heading size, flat colours: deep ink,
-   cobalt, amber, pink and green.
+   Home page (components/home/HomePage.jsx): the few rules all sections share.
+   Every section has its own file, for example styles/hero.css.
    ========================================================================== */
 
 .wd {
-  --ink: #0b1138;
-  --ink-2: #2c3563;
-  --ink-card: #161e56;
-  --ink-line: #34408c;
-  --blue: #1f4fff;
-  --cobalt: #1a3fe0;
-  --amber: #ffb91a;
-  --green: #0a7f56;
-  --soft: #f1f4fd;
-  --line: #d8dff3;
-  --text: #475180;
-  --pale: #c9d2f8;
+  --ink: #17181d;
   --go: cubic-bezier(0.2, 0.7, 0.2, 1);
   font-size: 16.5px;
   line-height: 1.55;
-  color: var(--text);
+  color: #45474f;
 }
 
 .wd :is(ul, ol) {
@@ -35,81 +23,13 @@
   font-style: normal;
 }
 
-.wd .container {
-  width: min(1280px, 100% - 40px);
-}
-
-/* ---------- Type ---------- */
-
-.wd h1 {
-  margin: 0;
-  font-size: clamp(36px, 4.05vw, 58px);
+.wd :is(h2, h3) {
   font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.04em;
 }
-
-.wd h2 {
-  font-size: clamp(29px, 3.2vw, 46px);
-  font-weight: 700;
-  line-height: 1.09;
-  letter-spacing: -0.036em;
-}
-
-.wd h3 {
-  font-size: 21px;
-  font-weight: 650;
-  line-height: 1.22;
-  letter-spacing: -0.02em;
-}
-
-.wd h2 em {
-  color: var(--blue);
-}
-
-.wd :is(.is-ink, .is-cobalt, .wd-contact) :is(h1, h2, h3) {
-  color: #fff;
-}
-
-.wd :is(.is-ink, .is-cobalt, .wd-contact) :is(h1, h2) em {
-  color: var(--amber);
-}
-
-/* ---------- Sections ---------- */
-
-/* The page already leaves room for the header, so cancel the service pages' extra. */
-
-/* On a new visit the sections are laid out when they come near the screen,
-   which makes the first paint on phones much faster. FirstPaint.jsx adds the
-   class and says when it must not. The sizes only stand in for the scrollbar
-   until then; they are the average heights at 1440, 820 and 390. */
-.wd.is-fresh .wd-contact {
-  content-visibility: auto;
-  contain-intrinsic-block-size: auto var(--stand-in, 770px);
-}
-
-@media (max-width: 900px) {
-  .wd {
-    --stand-in: 1070px;
-  }
-}
-
-@media (max-width: 700px) {
-  .wd {
-    --stand-in: 1380px;
-  }
-
-}
-
-/* A heading that needs the full width keeps to two lines. */
 
 .wd :focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
-}
-
-.wd :is(.is-ink, .is-cobalt, .wd-contact__copy) :focus-visible {
-  outline-color: var(--amber);
 }
 
 /* Pause and play. */
@@ -122,7 +42,7 @@
   border: 0;
   border-radius: 12px;
   background: #fff;
-  box-shadow: inset 0 0 0 1.5px var(--line);
+  box-shadow: inset 0 0 0 1.5px #dcdad6;
   color: var(--ink);
   cursor: pointer;
 }
@@ -132,15 +52,7 @@
   color: #fff;
 }
 
-.wd-contact__bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.26;
-}
-
+/* Letters for a tool without a logo (TechMark.jsx). */
 .wd-mono {
   display: inline-grid;
   place-items: center;
@@ -148,211 +60,13 @@
   letter-spacing: -0.04em;
 }
 
-/* ---------- 12. Cost and time ---------- */
-
-/* ---------- 13. Places ---------- */
-
-/* ---------- 14. Guides ---------- */
-
-/* The picture fills the card and never sets its height. */
-
-/* ---------- 15. Questions ---------- */
-
-/* Answers open smoothly where the browser can do it. */
-@supports (interpolate-size: allow-keywords) {
-}
-
-/* ---------- 16. Enquiry ---------- */
-
-.wd-contact {
-  position: relative;
-  padding: clamp(58px, 6.4vw, 92px) 0;
-  overflow: clip;
-  background: var(--cobalt);
-  color: #e4eaff;
-}
-
-.wd-contact__bg {
-  opacity: 0.22;
-}
-
-.wd-contact .container {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
-  gap: 40px 72px;
-  align-items: center;
-}
-
-.wd-contact h2 + p {
-  max-width: 540px;
-  padding: 18px 0 28px;
-  font-size: 18px;
-}
-
-.wd-contact ol {
-  display: grid;
-  gap: 14px;
-}
-
-.wd-contact ol li {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.wd-contact ol i {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: var(--amber);
-  color: var(--ink);
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.wd-contact ol b {
-  display: block;
-  font-size: 18px;
-  font-weight: 650;
-  line-height: 1.3;
-  color: #fff;
-}
-
-.wd-contact__copy ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 32px;
-}
-
-.wd-contact__copy ul a {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 50px;
-  padding: 8px 18px;
-  border-radius: 12px;
-  background: var(--ink);
-  color: #fff;
-  font-weight: 600;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-.wd-contact__copy ul a:hover {
-  background: #fff;
-  color: var(--ink);
-}
-
-.wd-contact__form {
-  padding: 32px 34px 28px;
-  border-radius: 20px;
-  background: #fff;
-  color: var(--text);
-}
-
-.wd .wd-contact__form h3 {
-  margin-bottom: 18px;
-  font-size: 27px;
-  letter-spacing: -0.035em;
-  color: var(--ink);
-}
-
-.wd-contact .field :is(input, select, textarea) {
-  border-color: #aeb8da;
-}
-
-.wd-contact .field textarea {
-  min-height: 92px;
-}
-
-.wd .form-note {
-  margin-top: 14px;
-}
-
-.wd-contact .btn--primary {
-  min-height: 54px;
-  border-radius: 12px;
-  background: var(--blue);
-  font-size: 17px;
-  font-weight: 650;
-}
-
-.wd-contact .btn--primary:hover {
-  background: var(--ink);
-}
-
-/* ---------- Motion ----------
-   Everything above is the finished state; this only plays on top of it. */
-
-@media (prefers-reduced-motion: no-preference) {
-  /* Photos drift a little slower than the page. */
-  @supports (animation-timeline: view()) {
-    .wd-contact__bg {
-      animation: wd-pan linear both;
-      animation-timeline: view();
-    }
-  }
-}
-
-@keyframes wd-pulse-map {
-  0% { stroke-dashoffset: 0.05; }
-  50%, 100% { stroke-dashoffset: -1.1; }
-}
-
-@keyframes wd-grow {
-  from { transform: scaleX(0); }
-}
-
-@keyframes wd-draw {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes wd-ping {
-  from { opacity: 1; transform: scale(0.6); }
-  to { opacity: 0; transform: scale(2.6); }
-}
-
-@keyframes wd-pan {
-  from { transform: translateY(-4%) scale(1.1); }
-  to { transform: translateY(4%) scale(1.1); }
-}
-
-/* ---------- Smaller screens ---------- */
-
-@media (max-width: 1080px) {
-  .wd-contact .container {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-}
-
 @media (max-width: 700px) {
   .wd {
     font-size: 16px;
   }
-
-  .wd .container {
-    width: calc(100% - 36px);
-  }
-
-  .wd-contact h2 + p {
-    font-size: 17px;
-  }
-
-  /* Each project becomes a card. */
-
-  .wd-contact__form {
-    padding: 24px 20px;
-  }
 }
 
-/* Laptops with a short screen. */
-/* Without JavaScript nothing can be switched, so every panel is shown. */
+/* Without JavaScript nothing can be switched. */
 @media (scripting: none) {
   .wd .wd-play {
     display: none;

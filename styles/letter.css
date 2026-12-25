@@ -1,0 +1,569 @@
+/* ==========================================================================
+   Contact on the home page (components/home/Contact.jsx, Letter.jsx). lt-.
+   The form is a letter with a stamp; envelopes fly into the post box. --sx
+   and --sy are the slot, in parts of the post box.
+   ========================================================================== */
+
+.lt {
+  --ink: #17181d;
+  --text: #45474f;
+  --go: cubic-bezier(0.2, 0.7, 0.2, 1);
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  background: #ffc800 url("/assets/img/home/contact/wall.webp") 50% 0 / cover;
+  color: var(--ink);
+  font-family: var(--font-brand), system-ui, "Segoe UI", sans-serif;
+}
+
+/* A glossy floor for the post box. */
+.lt::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 112px;
+  background:
+    radial-gradient(34% 130% at 41% 0, rgb(255 255 255 / 0.6), transparent 70%),
+    linear-gradient(#ffe371, #ffc50a 50%, #f0ab00);
+}
+
+.lt i {
+  font-style: normal;
+}
+
+.wd.is-fresh .lt {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--stand-in);
+}
+
+.wd .lt {
+  --stand-in: 720px;
+}
+
+.lt-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 216px minmax(0, 1.5fr);
+  gap: 24px 34px;
+  align-items: center;
+  width: min(1280px, 100% - 40px);
+  min-height: clamp(650px, 100svh - 62px, 780px);
+  margin: 0 auto;
+  padding: 26px 0 28px;
+}
+
+.wd .lt h2 {
+  font-size: clamp(30px, 2.8vw, 43px);
+  line-height: 1.04;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+  color: inherit;
+}
+
+.lt-words > p {
+  padding: 12px 0 18px;
+  font-size: 16.5px;
+  font-weight: 550;
+  line-height: 1.46;
+  text-wrap: pretty;
+}
+
+.lt-words ol {
+  display: grid;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lt-words li {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 15.5px;
+  font-weight: 550;
+  line-height: 1.32;
+}
+
+.lt-words li > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 24%, rgb(255 255 255 / 0.65), transparent 42%), var(--c);
+  box-shadow: 0 5px 8px rgb(130 84 0 / 0.36), inset 0 -4px 5px rgb(0 0 0 / 0.2);
+  color: var(--on);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.lt-words b {
+  display: block;
+  font-size: 17.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.lt-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.lt-ways .hx-btn {
+  min-height: 50px;
+  padding: 8px 17px;
+  font-size: 16px;
+}
+
+.lt .lt-call {
+  border-color: #1a73e8;
+  background: #1a73e8;
+  color: #fff;
+}
+
+.lt-mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  font-size: 16.5px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Post box ---------- */
+
+.lt-post {
+  --sx: 51.9%;
+  --sy: 26.9%;
+  --px: 35.3%;
+  --py: 43.0%;
+  --pw: 33.9%;
+  --ph: 22.6%;
+  position: relative;
+  align-self: end;
+  z-index: 2;
+}
+
+.lt-post::before {
+  content: "";
+  position: absolute;
+  inset: auto -12% -2%;
+  height: 7%;
+  background: radial-gradient(closest-side, rgb(110 66 0 / 0.6), transparent);
+}
+
+.lt .lt-pillar {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 100%;
+}
+
+.lt .lt-envelope {
+  position: absolute;
+  top: calc(var(--sy) - 14%);
+  left: calc(var(--sx) + 90%);
+  z-index: 1;
+  width: 78%;
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 9px rgb(110 66 0 / 0.42));
+}
+
+/* Live words on the plate of the post box. */
+.lt-plate {
+  position: absolute;
+  top: var(--py);
+  left: var(--px);
+  display: grid;
+  place-content: center;
+  width: var(--pw);
+  height: var(--ph);
+  color: var(--ink);
+  text-align: center;
+}
+
+.lt-plate b,
+.lt-plate span {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.lt-plate span {
+  padding-top: 4px;
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
+/* ---------- Letter ---------- */
+
+.lt-paper {
+  position: relative;
+  padding: 24px 28px 20px;
+  border: 11px solid transparent;
+  border-radius: 5px;
+  background:
+    linear-gradient(#fffdf8, #fff) padding-box,
+    repeating-linear-gradient(135deg, #e81818 0 17px, #fff 17px 30px, #1f4fd8 30px 47px, #fff 47px 60px) border-box;
+  box-shadow: 0 24px 40px rgb(130 84 0 / 0.42);
+}
+
+.lt-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 88px;
+}
+
+.wd .lt h3 {
+  padding-top: 20px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  color: inherit;
+}
+
+.lt-stamp {
+  position: relative;
+  flex: none;
+  width: 82px;
+  height: 98px;
+  margin: -6px -4px 0 0;
+  padding: 6px;
+  /* the perforated edge */
+  background:
+    radial-gradient(circle at 50% 50%, transparent 2.6px, #fff 3px) -4.6px -4.6px / 9.2px 9.2px;
+  background-color: transparent;
+  filter: drop-shadow(0 3px 4px rgb(80 60 20 / 0.4));
+  transform: rotate(4deg);
+}
+
+.lt-stamp::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background: #fff;
+}
+
+.lt-stamp img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lt-stamp svg {
+  position: absolute;
+  top: 38px;
+  right: 34px;
+  width: 104px;
+  color: rgb(23 24 29 / 0.62);
+  transform: rotate(-12deg);
+}
+
+/* ---------- Fields ---------- */
+
+.lt .form-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 13px 11px;
+}
+
+.lt .form-grid > .field {
+  grid-column: span 3;
+}
+
+.lt .form-grid > :nth-child(n + 3):nth-child(-n + 5) {
+  grid-column: span 2;
+}
+
+.lt .form-grid > :last-child {
+  grid-column: 1 / -1;
+}
+
+.lt .field label {
+  margin-bottom: 5px;
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.lt .field :is(input, select, textarea) {
+  min-height: 49px;
+  padding: 10px 11px;
+  border: 1.5px solid #85806f;
+  border-radius: 9px;
+  background-color: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 550;
+}
+
+.lt .field select {
+  padding-right: 27px;
+  background-position: right 10px center;
+  text-overflow: ellipsis;
+}
+
+.lt .field textarea {
+  min-height: 92px;
+}
+
+.lt .field :is(input, select, textarea):focus {
+  border-color: #1f4fd8;
+  box-shadow: 0 0 0 3px rgb(31 79 216 / 0.28);
+}
+
+.lt .field ::placeholder {
+  font-size: 14.5px;
+  letter-spacing: -0.02em;
+  color: #686a72;
+  opacity: 1;
+}
+
+.lt .btn--primary {
+  min-height: 55px;
+  border: 0;
+  border-radius: 11px;
+  background: #e81818;
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.35), inset 0 -4px 0 rgb(0 0 0 / 0.16);
+  color: #fff;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.lt .btn--primary:hover {
+  background: var(--ink);
+}
+
+.lt .form-note {
+  margin-top: 11px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.lt .enquiry-result {
+  padding: 16px 0 6px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.lt .enquiry-result h4 {
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.lt .enquiry-result p {
+  padding: 6px 0 16px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.wd .lt :is(a, button):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Now and then an envelope goes in by itself. */
+  .is-seen .lt-envelope {
+    animation: lt-post 5.6s 1s infinite;
+  }
+
+  .is-seen .lt-pillar {
+    animation: lt-gulp 5.6s 1s infinite;
+  }
+
+  /* Nothing moves beside somebody who is writing. */
+  .lt-box:has(.lt-paper :focus) :is(.lt-envelope, .lt-pillar) {
+    animation: none;
+  }
+
+  /* The visitor's own letter. */
+  .lt-box.is-sent .lt-post .lt-envelope {
+    animation: lt-post-own 1.7s both;
+  }
+
+  .lt-box.is-sent .lt-post .lt-pillar {
+    animation: lt-gulp-own 1.7s both;
+  }
+
+  .is-sent .lt-paper .enquiry-result > * {
+    animation: hx-in 0.5s 1.2s var(--go) backwards;
+  }
+
+  .is-seen .lt-stamp img {
+    animation: hx-pop 0.4s var(--go);
+  }
+}
+
+@keyframes lt-post {
+  0% { opacity: 0; transform: translate(-48%, -190%) rotate(16deg) scale(0.6); animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
+  7% { opacity: 1; }
+  20% { transform: translate(-104%, -138%) rotate(-8deg) scale(0.8); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.5); }
+  32% { opacity: 1; transform: translate(calc(-50% - 115%), 0) rotate(0) scale(0.5, 0.36); }
+  35%, 100% { opacity: 0; transform: translate(calc(-50% - 115%), 12%) scale(0.46, 0.05); }
+}
+
+@keyframes lt-post-own {
+  0% { opacity: 0; transform: translate(170%, 90%) rotate(16deg) scale(2.4); }
+  18% { opacity: 1; }
+  52% { transform: translate(0, -70%) rotate(-9deg) scale(1.15); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.5); }
+  80% { opacity: 1; transform: translate(calc(-50% - 115%), 0) rotate(0) scale(0.5, 0.36); }
+  88%, 100% { opacity: 0; transform: translate(calc(-50% - 115%), 12%) scale(0.46, 0.05); }
+}
+
+@keyframes lt-gulp {
+  0%, 33% { transform: none; }
+  37% { transform: scale(1.045, 0.965); }
+  41% { transform: scale(0.98, 1.018); }
+  45%, 100% { transform: none; }
+}
+
+@keyframes lt-gulp-own {
+  0%, 82% { transform: none; }
+  89% { transform: scale(1.08, 0.93); }
+  95% { transform: scale(0.97, 1.03); }
+  100% { transform: none; }
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (min-width: 1241px) and (max-width: 1360px) {
+  .lt-paper {
+    padding-inline: 20px;
+  }
+}
+
+@media (min-width: 1241px) {
+  .lt .field select {
+    font-size: 15px;
+    letter-spacing: -0.03em;
+  }
+}
+
+@media (max-width: 1240px) {
+  .lt-box {
+    grid-template-columns: minmax(0, 1fr) 180px;
+    padding: 46px 0 44px;
+  }
+
+  .lt-paper {
+    grid-column: 1 / -1;
+  }
+
+  .lt-post {
+    margin-bottom: -46px;
+  }
+
+  .lt-plate b {
+    font-size: 11px;
+  }
+
+  .lt-plate span {
+    font-size: 9.5px;
+  }
+
+  .lt::before {
+    display: none;
+  }
+
+  .wd .lt {
+    --stand-in: 1040px;
+  }
+}
+
+@media (max-width: 700px) {
+  .lt-box {
+    grid-template-columns: minmax(0, 1fr) 82px;
+    gap: 20px 12px;
+    width: calc(100% - 28px);
+  }
+
+  .lt-words {
+    display: contents;
+  }
+
+  .lt-words > h2 {
+    align-self: center;
+  }
+
+  .lt-words > :not(h2) {
+    grid-column: 1 / -1;
+  }
+
+  .lt-words > p {
+    order: 1;
+    padding: 0;
+  }
+
+  .lt-words > ol {
+    order: 3;
+    margin-top: 10px;
+  }
+
+  .lt-ways {
+    order: 4;
+    margin-top: 0;
+  }
+
+  .lt-ways .hx-btn {
+    flex: 1 1 100%;
+  }
+
+  .lt-post {
+    grid-area: 1 / 2;
+    align-self: center;
+    margin: 0;
+  }
+
+  .lt-plate {
+    display: none;
+  }
+
+  .lt-paper {
+    order: 2;
+    padding: 18px 14px 16px;
+    border-width: 9px;
+  }
+
+  .wd .lt h3 {
+    font-size: 27px;
+  }
+
+  .lt .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lt .form-grid > .field:is(:nth-child(n), :nth-child(n + 3):nth-child(-n + 5)) {
+    grid-column: auto;
+  }
+
+  .wd .lt {
+    --stand-in: 1380px;
+  }
+}
