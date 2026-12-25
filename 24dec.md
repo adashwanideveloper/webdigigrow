@@ -10,7 +10,8 @@ The owner disliked the technology style too (dark blue, light blue, yellow, blue
 | --- | --- | --- |
 | 1 | Top strip, header, menu, phone drawer, quote dialog, phone dock, logo colours, hero, figures, technology strip | Done, live since 25 December (Step 43) |
 | 2 | "Website and application development services in Delhi" | Done, live since 25 December (Step 44) |
-| 3 | "AI and WhatsApp automation that does the busywork" | Next, still in the old style |
+| 3 | "AI and WhatsApp automation that does the busywork" | Done, live since 25 December (Step 45) |
+| 4 | "Websites, apps and software for your industry" | Next, still in the old style |
 | after | The other home sections, footer, then inner pages, share image, PDF brochure | Old style |
 
 - **What the owner said:** the first version of step 1 (graphite, white, one vermilion accent, a calm studio photo) was "30 percent" good. They like the red and want everything bright and shining like oil pastel, high contrast, more realistic, with unique, logical, animated sections, and a logo with a less simple font.
@@ -23,6 +24,7 @@ The owner disliked the technology style too (dark blue, light blue, yellow, blue
 - **One H1:** "Website & Application Development Company in Delhi". It is the title of the first service banner, or the small line above the wishes while a festival is on.
 - **Five numbers:** glossy objects on bright backgrounds, one per figure; a card grows and its round arrow opens on hover.
 - **Services, the colour shelf:** nine services as bright book spines, one always open (`Services.jsx`, `ServiceShelf.jsx`, `ServiceScreens.jsx`, `styles/services.css`, photos in `public/assets/img/home/services/`). It moves on every 8 seconds on wide screens only; below 1100px the books lie on top of each other and open on a tap. Service colours: web red, app pink, store marigold, CRM turquoise, software orange, dashboards violet, AI lime, SEO green, branding mint. Photos: glossy objects on round podiums before arches, all in the service's colour.
+- **AI, the busywork machine:** one photograph of a machine on a conveyor belt (`Automation.jsx`, `BusyworkMachine.jsx`, `styles/automation.css`, pictures in `public/assets/img/home/machine/`). Things ride in on the left, the screen with eyes says what it does, results come out on the right. Four jobs of 8 seconds each (`aiJobs` in `data/home.js`); the cards below hold all the words. Everything is placed in per cent of the photo; the gears are a second cut-out in front of the belt.
 - **Photographs:** glossy, vivid advertising look, sharp from front to back. No people or hands, nothing empty or blurred, no invented lettering or brands. Give a changed photo a new file name, or Next.js keeps showing the old one.
 - **Names on screens:** placeholders only (XYZ, ABC, PQR, LMN), never real-sounding ones.
 - **Also asked for:** no border on one side of a box, and no line in the footer saying that photographs are AI-generated (remove it in the footer step).

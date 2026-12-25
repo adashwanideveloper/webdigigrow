@@ -154,19 +154,34 @@ export const homeServices = [
   }
 ];
 
-// AI section: what comes in, and what the system does with it.
-export const aiInputs = [
-  ["whatsapp", "WhatsApp messages", "From customers, day and night"],
-  ["layout", "Website forms and chat", "Quote requests and questions"],
-  ["mail", "Emails and calls", "Orders, complaints, follow-ups"],
-  ["fileText", "Invoices and documents", "PDFs, photos, purchase orders"]
-];
-
-export const aiOutputs = [
-  ["message", "Instant reply", "Answers from your own content"],
-  ["layers", "Lead saved in the CRM", "Qualified and assigned"],
-  ["calendar", "Reminder scheduled", "Appointments and payments"],
-  ["check", "Data sent to accounts", "No typing it in twice"]
+// AI section: the jobs of the busywork machine. What rides in on the belt, what
+// the screen of the machine says meanwhile, and what comes out. Pictures of the
+// things: public/assets/img/home/machine/.
+export const aiJobs = [
+  {
+    key: "chat", tone: "green",
+    from: ["whatsapp", "WhatsApp messages", "From customers, day and night"],
+    steps: ["Reading the question", "Finding your answer", "Reply sent"],
+    to: ["message", "Instant reply", "Answers from your own content"]
+  },
+  {
+    key: "form", tone: "turquoise",
+    from: ["layout", "Website forms and chat", "Quote requests and questions"],
+    steps: ["New request received", "Checking need and budget", "Lead assigned"],
+    to: ["layers", "Lead saved in the CRM", "Qualified and assigned"]
+  },
+  {
+    key: "mail", tone: "red",
+    from: ["mail", "Emails and calls", "Orders, complaints, follow-ups"],
+    steps: ["Sorting the request", "Picking a free time", "Reminder set"],
+    to: ["calendar", "Reminder scheduled", "Appointments and payments"]
+  },
+  {
+    key: "doc", tone: "violet",
+    from: ["fileText", "Invoices and documents", "PDFs, photos, purchase orders"],
+    steps: ["Reading the document", "Matching the order", "Entry saved"],
+    to: ["check", "Data sent to accounts", "No typing it in twice"]
+  }
 ];
 
 // Industries: photo strips that open one at a time.

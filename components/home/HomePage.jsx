@@ -3,6 +3,7 @@ import Link from "next/link";
 import "@/styles/home-screens.css";
 import "@/styles/homepage.css";
 import EnquiryForm from "@/components/common/EnquiryForm";
+import Automation from "@/components/home/Automation";
 import FirstPaint from "@/components/home/FirstPaint";
 import Hero from "@/components/home/Hero";
 import HomeMotion from "@/components/home/HomeMotion";
@@ -34,7 +35,7 @@ import JsonLd from "@/components/ui/JsonLd";
 import { blogPosts } from "@/data/blogPosts";
 import { business, googleMapsLink, whatsappLink } from "@/data/business";
 import { cities, cityPath } from "@/data/cities";
-import { aiInputs, aiOutputs, buildOptions, challenges, chooseItems, costRows, delhiAreas, homeFaqs, industriesHome, products } from "@/data/home";
+import { buildOptions, challenges, chooseItems, costRows, delhiAreas, homeFaqs, industriesHome, products } from "@/data/home";
 import { INDIA_PATH, indiaCities, indiaCityPath } from "@/data/indiaCities";
 import { HUB_PATH, regionPath, regions } from "@/data/regions";
 import { tech, techGroups } from "@/data/tech";
@@ -104,16 +105,6 @@ function Go({ href, children }) {
   );
 }
 
-// A row of flow lines between the AI chip and its cards. side: -1 left, 1 right.
-function flowLine(i, side) {
-  const y = 58.5 + i * 117;
-  const x0 = side < 0 ? 0 : 600;
-  const x1 = side < 0 ? 172 : 428;
-  const end = 234 + (i - 1.5) * 34;
-  const mid = (x0 + x1) / 2;
-  return side < 0 ? `M${x0} ${y}C${mid} ${y} ${mid} ${end} ${x1} ${end}` : `M${x1} ${end}C${mid} ${end} ${mid} ${y} ${x0} ${y}`;
-}
-
 /* ---------- Page ---------- */
 
 export default function HomePage() {
@@ -128,75 +119,7 @@ export default function HomePage() {
       <Services />
 
       {/* ---------- 4. AI and automation ---------- */}
-      <section className="wd-sec is-ink" id="ai-automation">
-        <div className="container">
-          <Head
-            title={
-              <>
-                AI and WhatsApp automation that <em>does the busywork</em>
-              </>
-            }
-          >
-            <p>
-              Messages, forms and documents go in. Replies, reminders and clean data come out, on the official WhatsApp Business API,
-              with a person one tap away.
-            </p>
-          </Head>
-          <div className="wd-ai" data-live>
-            <ul>
-              {aiInputs.map(([icon, a, b], i) => (
-                <li key={a} style={{ "--i": i }}>
-                  <i>
-                    <Icon name={icon} size={24} />
-                  </i>
-                  <span>
-                    <b>{a}</b>
-                    <small>{b}</small>
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <div className="wd-ai__core">
-              <svg viewBox="0 0 600 468" aria-hidden="true">
-                {[-1, 1].map((side) =>
-                  [0, 1, 2, 3].map((i) => (
-                    <g key={`${side}${i}`} className={side < 0 ? "is-in" : "is-out"} style={{ "--i": i }}>
-                      <path d={flowLine(i, side)} />
-                      <path className="wd-ai__pulse" pathLength="1" d={flowLine(i, side)} />
-                    </g>
-                  ))
-                )}
-              </svg>
-              <div className="wd-ai__chip">
-                <Image src={`${PHOTO}/ai-core.webp`} alt="A glowing glass microchip on a circuit board" width={1024} height={1024} sizes="260px" />
-              </div>
-              <p>
-                <b>Your assistant</b> <small>trained on your own content</small>
-              </p>
-            </div>
-            <ul className="is-out">
-              {aiOutputs.map(([icon, a, b], i) => (
-                <li key={a} style={{ "--i": i }}>
-                  <i>
-                    <Icon name={icon} size={24} />
-                  </i>
-                  <span>
-                    <b>{a}</b>
-                    <small>{b}</small>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="wd-foot-links" data-reveal>
-            <Link className="wd-btn is-blue-fill" href="/whatsapp-business-api-automation">
-              WhatsApp automation <Icon name="arrowRight" size={18} />
-            </Link>
-            <Go href="/ai-ml-automation">AI and machine learning</Go>
-            <Go href="/blog/custom-crm-development-cost">What a CRM costs</Go>
-          </div>
-        </div>
-      </section>
+      <Automation />
 
       {/* ---------- 5. Industries ---------- */}
       <section className="wd-sec" id="industries">

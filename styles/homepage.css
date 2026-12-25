@@ -443,135 +443,6 @@
   letter-spacing: -0.04em;
 }
 
-/* ---------- 4. AI and automation ---------- */
-
-.wd-ai {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.72fr) minmax(0, 1fr);
-}
-
-.wd-ai > ul {
-  display: grid;
-  grid-auto-rows: 1fr;
-  gap: 16px;
-}
-
-.wd-ai li {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 16px 18px;
-  border-radius: 14px;
-  background: var(--ink-card);
-  box-shadow: inset 0 0 0 1px var(--ink-line);
-  line-height: 1.35;
-}
-
-.wd-ai li > i {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 52px;
-  height: 52px;
-  border-radius: 13px;
-  background: var(--blue);
-  color: #fff;
-}
-
-.wd-ai .is-out li > i {
-  background: #17c98a;
-  color: var(--ink);
-}
-
-.wd-ai :is(b, small) {
-  display: block;
-}
-
-.wd-ai b {
-  font-size: 17.5px;
-  font-weight: 650;
-  color: #fff;
-}
-
-.wd-ai small {
-  font-size: 15px;
-}
-
-.wd-ai__core {
-  position: relative;
-  aspect-ratio: 600 / 468;
-}
-
-.wd-ai__core > svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.wd-ai__core path {
-  fill: none;
-  stroke: #4152b8;
-  stroke-width: 2;
-}
-
-.wd-ai__core .wd-ai__pulse {
-  stroke: var(--amber);
-  stroke-width: 3.5;
-  stroke-linecap: round;
-  stroke-dasharray: 0.12 1.2;
-  stroke-dashoffset: 0.12;
-}
-
-.wd-ai__core .is-out .wd-ai__pulse {
-  stroke: #35e3a3;
-}
-
-.wd-ai__chip {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 43%;
-  aspect-ratio: 1;
-  border-radius: 28px;
-  transform: translate(-50%, -50%);
-}
-
-.wd-ai__chip::before,
-.wd-ai__chip::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 2px solid var(--blue);
-  border-radius: 28px;
-}
-
-.wd-ai__chip img {
-  position: relative;
-  z-index: 1;
-  border-radius: 28px;
-  box-shadow: 0 0 0 5px var(--blue);
-}
-
-.wd-ai__core p {
-  position: absolute;
-  bottom: -1%;
-  left: 50%;
-  width: max-content;
-  text-align: center;
-  line-height: 1.35;
-  transform: translateX(-50%);
-}
-
-.wd-foot-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 32px;
-  margin-top: 40px;
-}
-
 /* ---------- 5. Industries ---------- */
 
 .wd-strips {
@@ -2606,30 +2477,6 @@ a.wd-map__label:hover {
   }
 
   /* AI: cards arrive, pulses travel through the chip */
-  .wd-ai.is-live .wd-ai__pulse {
-    animation: wd-pulse 3.6s calc(var(--i) * 0.45s) linear infinite;
-  }
-
-  .wd-ai.is-live .is-out .wd-ai__pulse {
-    animation-delay: calc(1.8s + var(--i) * 0.45s);
-  }
-
-  .wd-ai.is-live li > i {
-    animation: wd-nudge 3.6s calc(var(--i) * 0.45s) ease-in-out infinite;
-  }
-
-  .wd-ai.is-live .is-out li > i {
-    animation-delay: calc(3.4s + var(--i) * 0.45s);
-  }
-
-  .wd-ai.is-live .wd-ai__chip::before {
-    animation: wd-ring 3s ease-out infinite;
-  }
-
-  .wd-ai.is-live .wd-ai__chip::after {
-    animation: wd-ring 3s 1.5s ease-out infinite;
-  }
-
   /* Technology: a wave of colour crosses the board */
   .wd-tech.is-live[data-filter="all"]:not(:hover) li:not(.wd-tech__more) {
     animation: wd-tile 11s calc(1s + var(--i) * 0.14s) infinite;
@@ -2689,28 +2536,9 @@ a.wd-map__label:hover {
   to { translate: 0 -10px; }
 }
 
-@keyframes wd-settle {
-  from { scale: 1.14; }
-}
-
-@keyframes wd-pulse {
-  0% { stroke-dashoffset: 0.12; }
-  45%, 100% { stroke-dashoffset: -1.1; }
-}
-
 @keyframes wd-pulse-map {
   0% { stroke-dashoffset: 0.05; }
   50%, 100% { stroke-dashoffset: -1.1; }
-}
-
-@keyframes wd-nudge {
-  0%, 12%, 100% { scale: 1; }
-  5% { scale: 1.14; }
-}
-
-@keyframes wd-ring {
-  from { opacity: 1; scale: 1; }
-  to { opacity: 0; scale: 1.42; }
 }
 
 @keyframes wd-tile {
@@ -2823,54 +2651,6 @@ a.wd-map__label:hover {
 
 @media (max-width: 900px) {
   /* AI: inputs, chip, outputs from top to bottom. */
-  .wd-ai {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-  }
-
-  .wd-ai > ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .wd-ai__core {
-    display: grid;
-    justify-items: center;
-    gap: 14px;
-    aspect-ratio: auto;
-    padding: 56px 0;
-  }
-
-  .wd-ai__core > svg {
-    display: none;
-  }
-
-  .wd-ai__core::before,
-  .wd-ai__core::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    width: 3px;
-    height: 38px;
-    background: repeating-linear-gradient(var(--amber) 0 8px, transparent 8px 14px) 0 0 / 3px 14px;
-  }
-
-  .wd-ai__core::before { top: 6px; }
-  .wd-ai__core::after { bottom: 6px; }
-
-  .wd-ai__chip {
-    position: relative;
-    inset: auto;
-    width: 210px;
-    transform: none;
-  }
-
-  .wd-ai__core p {
-    position: static;
-    margin-top: 6px;
-    transform: none;
-  }
-
   /* Industries: stacked rows, one open. */
   .wd-strips > ul {
     flex-direction: column;
@@ -3113,22 +2893,6 @@ a.wd-map__label:hover {
 
   .wd-prod .wd-btn {
     width: 100%;
-  }
-
-  .wd-ai li {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 16px;
-  }
-
-  .wd-ai li > i {
-    width: 44px;
-    height: 44px;
-  }
-
-  .wd-ai b {
-    font-size: 16.5px;
   }
 
   .wd-prod__art {
