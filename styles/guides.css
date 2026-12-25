@@ -1,0 +1,477 @@
+/* ==========================================================================
+   Guides on the home page (components/home/Guides.jsx, Magazines.jsx). gd-.
+   --w is the width of a magazine. The open one keeps room for its cover,
+   which lies to the left of the spine.
+   ========================================================================== */
+
+.gd {
+  --ink: #17181d;
+  --go: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --turn: 0.85s cubic-bezier(0.5, 0, 0.15, 1);
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  background: #aee300 url("/assets/img/home/guides/wall.webp") 50% 0 / cover;
+  color: var(--ink);
+  font-family: var(--font-brand), system-ui, "Segoe UI", sans-serif;
+}
+
+.gd i {
+  font-style: normal;
+}
+
+.wd.is-fresh .gd {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--stand-in);
+}
+
+.wd .gd {
+  --stand-in: 680px;
+}
+
+.gd-box {
+  width: min(1280px, 100% - 40px);
+  margin: 0 auto;
+  padding: 42px 0 46px;
+}
+
+.gd-head {
+  --b: #17181d;
+  --bt: #fff;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.gd-head > div {
+  flex: 1;
+}
+
+.wd .gd h2 {
+  font-size: clamp(30px, 3.1vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+  color: inherit;
+}
+
+.gd-head p {
+  padding-top: 10px;
+  font-size: 17px;
+  font-weight: 550;
+  line-height: 1.45;
+}
+
+.gd .wd-play {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+/* ---------- Shelf ---------- */
+
+.gd-shelf {
+  --w: clamp(230px, 22.4vw, 292px);
+  --h: calc(var(--w) * 1.38);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: calc((100% - var(--w) * 3.97) / 3);
+  height: calc(var(--h) + 58px);
+  margin-top: 30px;
+}
+
+/* A glossy white board with a lit top and a thick front edge. */
+.gd-shelf::before,
+.gd-shelf::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: min(1420px, 100vw - 24px);
+  transform: translateX(-50%);
+}
+
+.gd-shelf::before {
+  bottom: 30px;
+  height: 58px;
+  background: linear-gradient(#e9ece2, #fff);
+  clip-path: polygon(2.4% 0, 97.6% 0, 100% 100%, 0 100%);
+}
+
+.gd-shelf::after {
+  height: 31px;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(#fff, #dfe2d8 75%, #c9cdc0);
+  box-shadow: 0 22px 26px rgb(50 78 0 / 0.42);
+}
+
+/* ---------- Magazine ---------- */
+
+.gd-shelf article {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: var(--w);
+  height: var(--h);
+  perspective: 1700px;
+}
+
+.gd-shelf article.is-on {
+  z-index: 2;
+  margin-left: calc(var(--w) * 0.97);
+}
+
+/* The shadow it throws on the board. */
+.gd-shelf article::before {
+  content: "";
+  position: absolute;
+  inset: auto -3% -11px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgb(35 55 0 / 0.42);
+  filter: blur(8px);
+}
+
+.gd-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px 24px 22px 28px;
+  border-radius: 2px 7px 7px 2px;
+  background: linear-gradient(90deg, #cfccc6, #f6f5f2 7%, #fff 20%);
+  /* the edges of the other pages */
+  box-shadow: 2px 1px 0 #fff, 3px 2px 0 #c9c6c0, 5px 3px 0 #fff, 6px 4px 0 #c2bfb8, 8px 5px 0 #fff, 9px 6px 0 #b9b6af;
+}
+
+.gd-page small {
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: var(--c);
+  color: var(--on);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.wd .gd h3 {
+  padding-top: 10px;
+  font-size: clamp(17px, 1.42vw, 20.5px);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+  color: inherit;
+}
+
+.gd-page > p {
+  padding: 9px 0 5px;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: #45474f;
+}
+
+.gd-page ul {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  align-self: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gd-page li {
+  padding: 5px 0;
+  border-top: 1.5px solid #e4e1db;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.gd-page .hx-btn {
+  --b: #17181d;
+  --bt: #fff;
+  min-height: 46px;
+  padding: 8px 18px;
+  font-size: 16px;
+}
+
+.gd-timer {
+  position: absolute;
+  inset: auto 0 0;
+  height: 5px;
+  background: var(--c);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.gd-cover {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+}
+
+.is-on .gd-cover {
+  transform: rotateY(-180deg);
+}
+
+.gd-front,
+.gd-back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.gd-front {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 2px 7px 7px 2px;
+  background: var(--c);
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gd-front img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The fold at the spine and the shine of coated paper. */
+.gd-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.28), rgb(255 255 255 / 0.3) 2.4%, rgb(0 0 0 / 0.14) 4.6%, transparent 8%),
+    linear-gradient(112deg, transparent 30%, rgb(255 255 255 / 0.26) 41%, rgb(255 255 255 / 0.05) 53%, transparent 54%);
+}
+
+.gd-front b,
+.gd-front span {
+  position: absolute;
+  right: 18px;
+  left: 24px;
+  z-index: 1;
+}
+
+.gd-front b {
+  top: 18px;
+  font-size: calc(var(--w) * 0.121);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.gd-front span {
+  right: auto;
+  bottom: 17px;
+  max-width: 84%;
+  padding: 7px 12px;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tone-turquoise .gd-front b {
+  color: var(--ink);
+}
+
+.gd-back {
+  display: grid;
+  align-content: center;
+  padding: 26px 30px 26px 26px;
+  border-radius: 7px 2px 2px 7px;
+  background: linear-gradient(270deg, rgb(0 0 0 / 0.3), rgb(255 255 255 / 0.16) 5%, transparent 15%), linear-gradient(color-mix(in srgb, var(--c) 93%, transparent) 45%, color-mix(in srgb, var(--c) 76%, transparent)), var(--photo) 50% 100% / cover, var(--c);
+  color: var(--on);
+  transform: rotateY(180deg);
+}
+
+.gd-back p {
+  font-size: clamp(16px, 1.36vw, 19.5px);
+  font-weight: 650;
+  line-height: 1.36;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.gd-shelf article:not(.is-on):hover .gd-cover {
+  transform: rotateY(-24deg);
+}
+
+.wd .gd :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .gd-shelf article {
+    transition: margin var(--turn);
+  }
+
+  .gd-cover {
+    transition: transform var(--turn);
+  }
+
+  .is-seen .is-on :is(.gd-page > *:not(.gd-timer), .gd-back > *) {
+    animation: hx-in 0.45s 0.5s var(--go) backwards;
+  }
+
+  .gd-timer {
+    animation: hx-timer 6.5s linear forwards paused;
+  }
+
+  .is-seen .gd-timer {
+    animation-play-state: running;
+  }
+
+  .gd-box:has(.gd-shelf :is(.gd-page, .gd-back):hover, .gd-shelf :focus-visible) .gd-timer {
+    animation-play-state: paused;
+  }
+}
+
+/* ---------- Smaller screens: three covers, the open pages below ---------- */
+
+@media (max-width: 1230px) {
+  .wd .gd {
+    --stand-in: 960px;
+  }
+
+  .gd-shelf {
+    --w: calc((min(100vw, 900px) - 72px) / 3);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    height: auto;
+  }
+
+  .gd-shelf::before,
+  .gd-shelf::after {
+    display: none;
+  }
+
+  .gd-shelf article,
+  .gd-cover {
+    display: contents;
+  }
+
+  .gd-front,
+  .gd-back,
+  .gd-page {
+    position: relative;
+    inset: auto;
+    backface-visibility: visible;
+    transform: none;
+  }
+
+  .gd-front {
+    grid-area: 1 / calc(var(--i) + 1);
+    height: auto;
+    aspect-ratio: 0.74;
+    box-shadow: 0 14px 18px rgb(50 78 0 / 0.36);
+  }
+
+  .is-on .gd-front {
+    outline: 4px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .gd-back {
+    grid-area: 2 / 1 / 3 / -1;
+    padding: 22px 24px;
+    border-radius: 14px 14px 0 0;
+    background: linear-gradient(color-mix(in srgb, var(--c) 90%, transparent) 0 0), var(--photo) 50% 70% / cover, var(--c);
+  }
+
+  .gd-page {
+    grid-area: 3 / 1 / 4 / -1;
+    margin-top: -16px;
+    padding: 22px 24px 26px;
+    border-radius: 0 0 14px 14px;
+    background: #fff;
+    box-shadow: 0 22px 28px rgb(50 78 0 / 0.36);
+  }
+
+  article:not(.is-on) :is(.gd-back, .gd-page) {
+    visibility: hidden;
+  }
+
+  .wd .gd h3 {
+    font-size: 23px;
+  }
+
+  .gd-back p {
+    font-size: 17px;
+  }
+
+  .gd-page li {
+    padding: 8px 0;
+    font-size: 16px;
+  }
+
+  .gd-page .hx-btn {
+    margin-top: 12px;
+  }
+
+  .gd-front b {
+    right: 6%;
+    left: 9%;
+  }
+
+  .gd-front span {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .gd-box {
+    width: calc(100% - 28px);
+  }
+
+  .gd-head {
+    flex-wrap: wrap;
+  }
+
+  .gd-head > div {
+    flex: 1 1 100%;
+  }
+
+  .gd-head > .hx-btn {
+    flex: 1;
+  }
+
+  .gd-shelf {
+    --w: calc((100vw - 48px) / 3);
+    gap: 10px;
+  }
+
+  .gd-page {
+    margin-top: -10px;
+  }
+
+  .gd-front b {
+    top: 9px;
+    font-size: 15.5px;
+  }
+}

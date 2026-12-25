@@ -145,35 +145,6 @@
   font-size: 17px;
 }
 
-.wd-head .wd-go {
-  margin-top: 10px;
-}
-
-.wd-go {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 600;
-  color: var(--blue);
-}
-
-.wd-go svg {
-  transition: transform 0.3s var(--go);
-}
-
-.wd-go:hover svg {
-  transform: translateX(5px);
-}
-
-.wd-go:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-:is(.is-ink, .is-cobalt) .wd-go {
-  color: var(--amber);
-}
-
 .wd :focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: 3px;
@@ -225,115 +196,7 @@
 
 /* ---------- 14. Guides ---------- */
 
-.wd-guides {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-  gap: 20px;
-}
-
-.wd-guides article {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
-  overflow: hidden;
-  border-radius: 18px;
-  background: var(--soft);
-}
-
-.wd-guides article:first-child {
-  grid-row: span 2;
-  grid-template-rows: minmax(0, 1fr) auto;
-  grid-template-columns: minmax(0, 1fr);
-  background: var(--ink);
-  color: var(--pale);
-}
-
-.wd-guides img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: scale 0.7s var(--go);
-}
-
 /* The picture fills the card and never sets its height. */
-.wd-guides article:not(:first-child) img {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 41.8%;
-}
-
-.wd-guides article:not(:first-child) > div {
-  grid-column: 2;
-}
-
-.wd-guides article:hover img {
-  scale: 1.05;
-}
-
-.wd-guides article > div {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 24px 26px;
-  background: inherit;
-}
-
-.wd-guides article:first-child img {
-  height: 330px;
-}
-
-.wd-guides article:first-child > div {
-  padding: 28px 32px 30px;
-}
-
-.wd-guides article:first-child h3 {
-  font-size: clamp(24px, 2.1vw, 30px);
-  letter-spacing: -0.03em;
-  color: #fff;
-}
-
-.wd-guides h3 a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-
-.wd-guides article:hover h3 a {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
-.wd-guides article:not(:first-child) p {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  font-size: 16px;
-}
-
-.wd-guides article span {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: auto;
-  font-weight: 600;
-  color: var(--blue);
-}
-
-.wd-guides article:first-child span {
-  color: var(--amber);
-}
-
-.wd-guides article:hover span svg {
-  transform: translateX(4px);
-}
-
-.wd-guides article span svg {
-  transition: transform 0.3s var(--go);
-}
 
 /* ---------- 15. Questions ---------- */
 
@@ -659,20 +522,6 @@
 
 }
 
-@media (max-width: 900px) {
-  .wd-guides {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .wd-guides article:first-child img {
-    height: 260px;
-  }
-
-  .wd-guides article:not(:first-child) {
-    min-height: 220px;
-  }
-}
-
 @media (max-width: 700px) {
   .wd,
   .wd-head p {
@@ -688,25 +537,6 @@
   }
 
   /* Each project becomes a card. */
-
-  .wd-guides article:not(:first-child) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .wd-guides article:not(:first-child) img {
-    position: static;
-    width: 100%;
-    height: 190px;
-  }
-
-  .wd-guides article:not(:first-child) > div {
-    grid-column: 1;
-  }
-
-  .wd-guides article > div,
-  .wd-guides article:first-child > div {
-    padding: 22px 20px;
-  }
 
   .wd-faq__photo {
     grid-template-columns: minmax(0, 1fr);

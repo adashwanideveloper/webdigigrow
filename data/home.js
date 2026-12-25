@@ -176,6 +176,14 @@ export const delhiAreas = [
   { title: "West & East Delhi", areas: ["Janakpuri", "Rajouri Garden", "Dwarka", "Laxmi Nagar", "Preet Vihar", "Mayur Vihar"] }
 ];
 
+// The magazine stand: three guides from content/blog. cover and lines are the
+// words on the cover, inside lists real chapters of the guide.
+export const homeGuides = [
+  { slug: "website-development-cost-india", photo: "cost", tone: "red", cover: "What a website really costs", lines: "Six things that decide the price", inside: ["Why website quotes vary so much", "The six things that decide the cost", "Template, custom or web app", "Costs people forget to ask about", "How to get a fixed quote"] },
+  { slug: "how-to-choose-software-development-company", photo: "choose", tone: "violet", cover: "Choose the right partner", lines: "Questions to ask before you sign", inside: ["Be clear about what you need", "Questions to ask a company", "Warning signs to watch for", "Comparing proposals fairly", "Local partner or remote team?"] },
+  { slug: "local-seo-google-business-profile-delhi", photo: "maps", tone: "turquoise", cover: "Get found on Google Maps", lines: "Local SEO for Delhi, step by step", inside: ["How Google ranks local results", "Claim and verify your profile", "Earn reviews the right way", "Common local SEO mistakes", "Measuring local SEO"] }
+];
+
 export const homeFaqs = [
   [
     "Which is the best website development company in Delhi?",

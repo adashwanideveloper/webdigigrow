@@ -20,7 +20,9 @@ The owner disliked the technology style too (dark blue, light blue, yellow, blue
 | 10 | "How to choose the best website and application development company in Delhi" | Done, live since 25 December (Step 52) |
 | 11 | "What website and app development costs in Delhi, and how long it takes" | Done, live since 25 December (Step 53) |
 | 12 | "Based in Delhi, working across India and abroad" | Done, live since 25 December (Step 54) |
-| 13 | "Read this before you hire anyone" (three guides) | Next, still in the old style |
+| 13 | "Read this before you hire anyone" (three guides) | Done, live since 25 December (Step 55) |
+| 14 | "Questions about website and app development" (FAQ, photo of a woman, must go) | Next, still in the old style |
+| 15 | Contact form, then the footer (remove the line about AI photographs) | Old style |
 | after | The other home sections, footer, then inner pages, share image, PDF brochure | Old style |
 
 - **What the owner said:** the first version of step 1 (graphite, white, one vermilion accent, a calm studio photo) was "30 percent" good. They like the red and want everything bright and shining like oil pastel, high contrast, more realistic, with unique, logical, animated sections, and a logo with a less simple font.
@@ -45,6 +47,7 @@ The owner disliked the technology style too (dark blue, light blue, yellow, blue
 - **Cost and time, tape and receipt:** a photographed tape measure pulls out to the usual weeks and a photographed printer prints a receipt with what moves the price (`Cost.jsx`, `Receipt.jsx`, `styles/cost.css`, pictures in `public/assets/img/home/cost/`). Seven kinds of project (`costRows` in `data/home.js`). Never print a price: the total is always "One fixed price, in writing". The hook of the tape stays, the case moves (`--from`, `--to`).
 - **Removing old styles:** a plain search-and-replace once cut a selector with commas inside brackets in half. Split selectors only at commas outside brackets, and look at the page afterwards.
 - **Places, the departure board:** a split-flap airport board with three lists (Delhi NCR, Across India, Worldwide), live local times and shared hours (`Places.jsx`, `DepartureBoard.jsx`, `styles/places.css`, pictures in `public/assets/img/home/places/`). Beside it a real 3D globe drawn by the graphics card (`Globe.jsx`): `land.webp` is a height map made from Natural Earth coastlines (public domain, no borders). It swings to the place the visitor points at (`data-list` and `data-place` on the section). `globe.webp` is the still picture for slow devices and "reduce motion". `WorldMap.jsx` and `lib/worldDots.js` are gone.
+- **Guides, the magazine stand:** three magazines with photographed covers on a white board (`Guides.jsx`, `Magazines.jsx`, `styles/guides.css`, pictures in `public/assets/img/home/guides/`). The chosen one opens round its spine: summary on the left, real chapters of the guide on the right (`homeGuides` in `data/home.js`; title and summary come from `content/blog`). On small screens the covers stand above the pages.
 - **Photographs:** glossy, vivid advertising look, sharp from front to back. No people or hands, nothing empty or blurred, no invented lettering or brands. Give a changed photo a new file name, or Next.js keeps showing the old one.
 - **Names on screens:** placeholders only (XYZ, ABC, PQR, LMN), never real-sounding ones.
 - **If a deploy fails:** the live site keeps running the previous version. Check https://api.github.com/repos/userAshwani/webdigigrow/actions/runs, build a clean copy, and if that works run the deploy again with an empty commit (happened with Steps 46 and 49; both times the server stopped after about 90 seconds and the second run worked).
@@ -359,9 +362,6 @@ Every scene ends with the text in section 8, except the ones marked with a star,
 | `ind-fieldsales` | 1024×768 | 310 | An Indian field sales executive in his thirties with a backpack checking his smartphone in front of a wholesale shop with stacked cartons, busy market street at dusk. |
 | `support` | 1024×768 | 313 | An Indian woman support specialist in her late twenties with a headset smiling at her monitor in a modern office. |
 | `steel-yard` | 1024×768 | 314 | Neat stacks of shiny stainless steel pipes in a clean modern industrial warehouse, a worker in a helmet blurred in the background. |
-| `guide-cost` | 1024×768 | 321 | Hands using a calculator beside an open laptop with a blank dark screen and hand-drawn website layout sketches on a dark desk, seen from above at an angle. |
-| `guide-choose` | 1024×768 | 322 | Close up of a firm handshake across a table with two laptops in a modern office, Indian professionals. |
-| `guide-maps` | 1024×768 | 323 | A hand holding a smartphone in a busy Indian market street at dusk with colourful bokeh lights, a glossy red three dimensional map pin floating just above the phone. |
 | `contact-team` | 1536×864 | 324 | Wide photograph of a group of four Indian software developers working together around laptops in a glass walled meeting room at night, seen from outside the glass. |
 | `svc-web` | 1024×768 | 401 | Over the shoulder view of an Indian web developer in his late twenties at a desk with two large monitors, one showing a colourful modern website layout with large pictures and cards, the other showing softly blurred code. |
 | `svc-app` | 1024×768 | 402 | Close up of two hands holding a modern black smartphone, its screen showing a simple clean app interface made of plain colourful rounded cards, blurred modern office behind. |

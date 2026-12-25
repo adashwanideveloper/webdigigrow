@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import "@/styles/homepage.css";
 import EnquiryForm from "@/components/common/EnquiryForm";
 import Automation from "@/components/home/Automation";
@@ -7,6 +6,7 @@ import Choose from "@/components/home/Choose";
 import Cost from "@/components/home/Cost";
 import FirstPaint from "@/components/home/FirstPaint";
 import FirstStep from "@/components/home/FirstStep";
+import Guides from "@/components/home/Guides";
 import Hero from "@/components/home/Hero";
 import HomeMotion from "@/components/home/HomeMotion";
 import Industries from "@/components/home/Industries";
@@ -19,7 +19,6 @@ import Technology from "@/components/home/Technology";
 import EnquiryFields from "@/components/site/EnquiryFields";
 import Icon from "@/components/ui/Icon";
 import JsonLd from "@/components/ui/JsonLd";
-import { blogPosts } from "@/data/blogPosts";
 import { business, whatsappLink } from "@/data/business";
 import { homeFaqs } from "@/data/home";
 
@@ -29,11 +28,6 @@ import { homeFaqs } from "@/data/home";
 // imported above; everything is readable without any of them.
 
 const PHOTO = "/assets/img/home/tech";
-
-const guides = ["website-development-cost-india", "how-to-choose-software-development-company", "local-seo-google-business-profile-delhi"]
-  .map((slug) => blogPosts.find((p) => p.slug === slug))
-  .filter(Boolean);
-const guidePhotos = ["guide-cost", "guide-choose", "guide-maps"];
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -49,14 +43,6 @@ function Head({ title, long = false, children }) {
       <h2>{title}</h2>
       <div>{children}</div>
     </div>
-  );
-}
-
-function Go({ href, children }) {
-  return (
-    <Link href={href} className="wd-go">
-      {children} <Icon name="arrowRight" size={17} />
-    </Link>
   );
 }
 
@@ -104,36 +90,7 @@ export default function HomePage() {
       <Places />
 
       {/* ---------- 14. Guides ---------- */}
-      <section className="wd-sec" id="guides">
-        <div className="container">
-          <Head
-            title={
-              <>
-                Read this <em>before you hire anyone</em>
-              </>
-            }
-          >
-            <p>{blogPosts.length} practical guides on websites, apps, CRM and SEO, written for business owners.</p>
-            <Go href="/blog">All guides</Go>
-          </Head>
-          <div className="wd-guides">
-            {guides.map((g, i) => (
-              <article key={g.slug} data-reveal style={{ "--delay": `${i * 90}ms` }}>
-                <Image src={`${PHOTO}/${guidePhotos[i]}.webp`} alt="" width={1024} height={768} sizes={i ? "(max-width: 900px) 92vw, 260px" : "(max-width: 900px) 92vw, 640px"} />
-                <div>
-                  <h3>
-                    <Link href={`/blog/${g.slug}`}>{g.title}</Link>
-                  </h3>
-                  <p>{g.excerpt}</p>
-                  <span>
-                    Read the guide <Icon name="arrowRight" size={17} />
-                  </span>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Guides />
 
       {/* ---------- 15. Questions ---------- */}
       <section className="wd-sec is-soft" id="faqs">
