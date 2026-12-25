@@ -2,20 +2,6 @@
    Supporting pages: About, Contact, FAQ, legal pages and the 404 page
    ========================================================================== */
 
-/* ---------- Footer legal links ---------- */
-
-.footer-legal {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 20px;
-  margin-right: auto;
-  font-size: 14px;
-}
-
-.footer-legal a:hover {
-  text-decoration: underline;
-}
-
 /* ---------- About: company card in the hero ---------- */
 
 .co-card__head {

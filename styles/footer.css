@@ -1,0 +1,450 @@
+/* ==========================================================================
+   Footer of every page (components/site/Footer.jsx). ft-. Bright red with the
+   brand name in glossy letters: lettering from the logo, lit and given depth.
+   ========================================================================== */
+
+.ft {
+  --ink: #17181d;
+  --go: cubic-bezier(0.2, 0.7, 0.2, 1);
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  background: linear-gradient(#d91212, #e01515 45%, #c90d0d);
+  color: #fff;
+  font-family: var(--font-brand), system-ui, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.ft :is(h2, h3, p, ul) {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+}
+
+.ft ul {
+  list-style: none;
+}
+
+.ft-wide {
+  width: min(1280px, 100% - 40px);
+  margin: 0 auto;
+}
+
+/* ---------- Yellow band ---------- */
+
+.ft-band {
+  background: linear-gradient(#ffd21a, #ffc200);
+  color: var(--ink);
+}
+
+/* One closing call per page: not below a page's own contact section. */
+main:has(.sp-cta, .contact, .lt, .pp-chips, #contact) ~ .site-footer .ft-band {
+  display: none;
+}
+
+.ft-band .ft-wide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 40px;
+  padding: 26px 0;
+}
+
+.ft-band h2 {
+  font-size: clamp(26px, 2.5vw, 36px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.ft-band p {
+  padding-top: 5px;
+  font-size: 16.5px;
+  font-weight: 550;
+}
+
+.ft-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px 20px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  transition: transform 0.25s var(--go);
+}
+
+.ft svg {
+  flex: none;
+}
+
+.ft-btn:hover {
+  transform: translateY(-3px);
+}
+
+.ft-band .ft-btn {
+  flex: none;
+  background: var(--ink);
+  color: #fff;
+}
+
+.ft-btn.is-wa {
+  background: #25d366;
+}
+
+.ft-btn.is-call {
+  background: #1a73e8;
+  color: #fff;
+}
+
+/* ---------- Columns ---------- */
+
+.ft-main {
+  display: grid;
+  grid-template-columns: 1.32fr 1fr 1.26fr 0.8fr 1.12fr;
+  gap: 34px 36px;
+  padding: 50px 0 30px;
+}
+
+/* The logo stands on a white plate. */
+.ft-brand > a {
+  display: inline-flex;
+  padding: 13px 17px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 20px rgb(90 0 0 / 0.3);
+}
+
+.ft-brand p {
+  padding: 17px 0 18px;
+  font-weight: 500;
+  line-height: 1.52;
+  text-wrap: pretty;
+}
+
+.ft-social {
+  display: flex;
+  gap: 9px;
+}
+
+.ft-social a {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  transition: transform 0.25s var(--go), background-color 0.2s;
+}
+
+.ft-social a:hover {
+  background: #ffc800;
+  transform: translateY(-3px);
+}
+
+.ft h3 {
+  padding-bottom: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.ft-links a {
+  display: inline-block;
+  padding: 5px 0;
+  font-weight: 550;
+  line-height: 1.3;
+}
+
+.ft :is(.ft-links, .ft-places, .ft-legal) a:hover {
+  color: #ffdd55;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ft-talk {
+  display: grid;
+  align-content: start;
+  gap: 9px;
+}
+
+.ft-talk h3 {
+  padding-bottom: 3px;
+}
+
+.ft-talk .ft-btn {
+  justify-content: flex-start;
+  padding-inline: 14px;
+}
+
+.ft-talk p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ft-review {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  font-size: 15.5px;
+  font-weight: 650;
+}
+
+.ft-review span {
+  display: inline-flex;
+  gap: 1px;
+  color: #ffd21a;
+}
+
+.ft-review:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Places ---------- */
+
+.ft-places {
+  display: grid;
+  gap: 4px;
+  padding: 14px 0 6px;
+  border-top: 1.5px solid rgb(255 255 255 / 0.34);
+}
+
+.ft-places p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 18px;
+  font-weight: 550;
+}
+
+.ft-places b {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 126px;
+  font-weight: 700;
+}
+
+.ft-places a {
+  padding: 5px 0;
+}
+
+/* ---------- The big letters ---------- */
+
+.ft-sign {
+  position: relative;
+  /* keeps the letters' negative margin inside, so the van stands on the road */
+  display: flow-root;
+  width: min(1280px, 100% - 40px);
+  margin: 26px auto 0;
+}
+
+.ft-word {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: -1.7%;
+  filter: drop-shadow(0 14px 10px rgb(80 0 0 / 0.42));
+}
+
+/* A light runs over the letters. */
+.ft-sign::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.85) 50%, transparent 58%) 130% 0 / 260% 100% no-repeat;
+  mask: url("/assets/img/footer/wordmark.webp") 0 0 / 100% auto no-repeat;
+  pointer-events: none;
+}
+
+.ft-van {
+  position: absolute;
+  bottom: -1px;
+  left: 46%;
+  z-index: 2;
+  width: clamp(74px, 9vw, 118px);
+}
+
+.ft-van img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ft-van img + img {
+  position: absolute;
+  top: 84.5%;
+  width: 16.1%;
+  translate: -50% -50%;
+}
+
+/* ---------- Last line: also the road of the van ---------- */
+
+.ft-legal {
+  position: relative;
+  z-index: 1;
+  background: var(--ink);
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.ft-legal .ft-wide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 28px;
+  min-height: 62px;
+  padding: 12px 0;
+}
+
+.ft-legal nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+}
+
+.ft-legal :is(a, button) {
+  padding: 5px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ft :focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+.ft-band :focus-visible {
+  outline-color: var(--ink);
+  box-shadow: 0 0 0 3px #fff;
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .ft-sign::after {
+    animation: ft-shine 6s ease-in-out infinite paused;
+  }
+
+  .ft-van {
+    animation: ft-drive 15s linear infinite paused;
+  }
+
+  .ft-van img:first-child {
+    animation: ft-bump 0.3s ease-in-out infinite alternate paused;
+  }
+
+  .ft-van img + img {
+    animation: ft-wheel 0.62s linear infinite paused;
+  }
+
+  .ft-sign.is-live :is(.ft-van, .ft-van img),
+  .ft-sign.is-live::after {
+    animation-play-state: running;
+  }
+}
+
+@keyframes ft-shine {
+  0%, 30% { background-position: 130% 0; }
+  75%, 100% { background-position: -30% 0; }
+}
+
+/* From one edge of the window to the other. */
+@keyframes ft-drive {
+  from { left: calc(50% - 50vw - 130px); }
+  to { left: calc(50% + 50vw + 20px); }
+}
+
+@keyframes ft-bump {
+  to { transform: translateY(-1px); }
+}
+
+@keyframes ft-wheel {
+  to { rotate: 360deg; }
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 1180px) {
+  .ft-main {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ft-brand {
+    grid-column: span 2;
+  }
+
+  .ft-talk {
+    grid-area: 1 / 3;
+  }
+
+  .ft-brand p {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 760px) {
+  .ft-wide,
+  .ft-sign {
+    width: calc(100% - 32px);
+  }
+
+  .ft-band .ft-wide {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ft-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 20px;
+    padding-top: 38px;
+  }
+
+  .ft-brand,
+  .ft-talk {
+    grid-area: auto;
+    grid-column: 1 / -1;
+  }
+
+  .ft-links:nth-child(3) {
+    grid-row: span 2;
+  }
+
+  .ft-links a {
+    padding: 7px 0;
+  }
+
+  .ft-places p {
+    gap: 2px 18px;
+    padding-bottom: 10px;
+  }
+
+  .ft-places b {
+    flex: 1 0 100%;
+  }
+
+  .ft-places a {
+    padding: 7px 0;
+  }
+}

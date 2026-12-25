@@ -23,7 +23,8 @@ The owner disliked the technology style too (dark blue, light blue, yellow, blue
 | 13 | "Read this before you hire anyone" (three guides) | Done, live since 25 December (Step 55) |
 | 14 | "Questions about website and app development" (FAQ) | Done, live since 25 December (Step 56) |
 | 15 | "Have a website or app in mind?" (contact form) | Done, live since 25 December (Step 57) |
-| 16 | Footer (remove the line about AI photographs) | Next, still in the old style |
+| 16 | Footer of every page | Done, live since 25 December (Step 58) |
+| 17 | Inner pages: services, solutions, cities, countries, about, contact, blog and the rest | Next, still in the old style |
 | after | The other home sections, footer, then inner pages, share image, PDF brochure | Old style |
 
 - **What the owner said:** the first version of step 1 (graphite, white, one vermilion accent, a calm studio photo) was "30 percent" good. They like the red and want everything bright and shining like oil pastel, high contrast, more realistic, with unique, logical, animated sections, and a logo with a less simple font.
@@ -51,11 +52,12 @@ The owner disliked the technology style too (dark blue, light blue, yellow, blue
 - **Guides, the magazine stand:** three magazines with photographed covers on a white board (`Guides.jsx`, `Magazines.jsx`, `styles/guides.css`, pictures in `public/assets/img/home/guides/`). The chosen one opens round its spine: summary on the left, real chapters of the guide on the right (`homeGuides` in `data/home.js`; title and summary come from `content/blog`). On small screens the covers stand above the pages.
 - **Questions, the gumball machine:** ten questions, each with its own ball (`Faqs.jsx`, `GumballMachine.jsx`, `styles/faqs.css`, pictures in `public/assets/img/home/faqs/`). Opening one turns the knob, shakes the machine and rolls its ball out. The list is plain `<details>` with the FAQ data for Google. It moves on by itself only above 1000px, so text never jumps on a phone. One photographed white ball, tinted in eight colours; the glass of the machine is really see-through.
 - **Contact, the letter:** the enquiry form is an airmail letter beside a red post box (`Contact.jsx`, `Letter.jsx`, `styles/letter.css`, pictures in `public/assets/img/home/contact/`). The stamp shows a picture of the chosen service. After a real send (`onSent` of `EnquiryForm`) the letter flies into the slot. Test the form only with the request blocked, so no fake enquiry reaches the inbox.
+- **Footer, the glossy sign:** bright red on every page (`components/site/Footer.jsx`, `FooterSign.jsx`, `styles/footer.css`, `public/assets/img/footer/wordmark.webp`). The big letters are the logo's own outlines, lit and given depth in Python; a light runs over them and the van of the town drives past. Phone, WhatsApp and email appear once. The yellow band on top hides itself on pages that have their own contact section (`main:has(...)`): add the class there when a new one is made. The line about AI photographs is gone.
 - **All home sections are new.** `styles/homepage.css` holds only shared rules; the old photo folder `home/tech/` is gone.
 - **Photographs:** glossy, vivid advertising look, sharp from front to back. No people or hands, nothing empty or blurred, no invented lettering or brands. Give a changed photo a new file name, or Next.js keeps showing the old one.
 - **Names on screens:** placeholders only (XYZ, ABC, PQR, LMN), never real-sounding ones.
 - **If a deploy fails:** the live site keeps running the previous version. Check https://api.github.com/repos/userAshwani/webdigigrow/actions/runs, build a clean copy, and if that works run the deploy again with an empty commit (happened with Steps 46 and 49; both times the server stopped after about 90 seconds and the second run worked).
-- **Also asked for:** no border on one side of a box, and no line in the footer saying that photographs are AI-generated (remove it in the footer step).
+- **Also asked for:** no border on one side of a box, and no line in the footer saying that photographs are AI-generated (removed in Step 58).
 - **Files:** `components/home/Hero.jsx`, `HeroStage.jsx`, `HeroScreens.jsx`, `styles/hero.css`, `data/banners.js`, `lib/festivals.js`, `public/assets/img/home/hero/`.
 
 ## 1. Where things stand
