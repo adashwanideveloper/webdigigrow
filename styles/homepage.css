@@ -312,160 +312,11 @@
   opacity: 0.26;
 }
 
-/* Panels share one cell, so the height never changes. */
-.wd-timer {
-  position: absolute;
-  inset: auto 0 0;
-  height: 3px;
-  background: var(--amber);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-}
-
 .wd-mono {
   display: inline-grid;
   place-items: center;
   font-weight: 800;
   letter-spacing: -0.04em;
-}
-
-/* ---------- 8. Problems and fixes ---------- */
-
-.wd-rail > ul {
-  position: relative;
-  display: flex;
-  gap: 20px;
-  margin: 0 -4px;
-  padding: 4px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.wd-rail > ul::-webkit-scrollbar {
-  display: none;
-}
-
-.wd-rail > ul:focus-visible {
-  border-radius: 18px;
-  outline-offset: 0;
-}
-
-.wd-fix {
-  display: flex;
-  flex: 0 0 calc((100% - 40px) / 3);
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  min-width: 0;
-  padding: 0 26px 26px;
-  overflow: hidden;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 0 0 1.5px var(--line);
-  scroll-snap-align: start;
-  scroll-margin-left: 4px;
-}
-
-.wd-fix img {
-  width: calc(100% + 52px);
-  max-width: none;
-  height: 220px;
-  margin: 0 -26px 10px;
-  object-fit: cover;
-  transition: scale 0.7s var(--go);
-}
-
-.wd-fix:hover img {
-  scale: 1.05;
-}
-
-.wd-fix h3 {
-  font-size: 23px;
-}
-
-.wd-fix__how {
-  display: flex;
-  gap: 12px;
-  flex: 1;
-  align-self: stretch;
-  margin-top: 4px;
-  padding: 16px;
-  border-radius: 12px;
-  background: #daf4e8;
-  color: #0b3f2c;
-  line-height: 1.45;
-}
-
-.wd-fix__how svg {
-  flex: none;
-  margin-top: 2px;
-  color: var(--green);
-}
-
-.wd-fix .wd-go {
-  margin-top: 6px;
-}
-
-.wd-rail__bar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 26px;
-}
-
-.wd-rail__track {
-  flex: 1;
-  height: 4px;
-  margin-right: 14px;
-  overflow: hidden;
-  border-radius: 2px;
-  background: var(--line);
-}
-
-.wd-rail__track i {
-  display: block;
-  width: calc(var(--view, 0.5) * 100%);
-  height: 100%;
-  border-radius: 2px;
-  background: var(--blue);
-  transform: translateX(calc(var(--at, 0) * (1 / var(--view, 0.5) - 1) * 100%));
-}
-
-/* The carousel's clock has nothing to show; the line above does. */
-.wd-rail .wd-timer {
-  visibility: hidden;
-}
-
-.wd-rail__bar button:not(.wd-play) {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border: 0;
-  border-radius: 12px;
-  background: var(--ink);
-  color: #fff;
-  cursor: pointer;
-  transition: background-color 0.2s, opacity 0.2s;
-}
-
-.wd-rail__bar button[aria-label="Previous"] svg {
-  rotate: 180deg;
-}
-
-.wd-rail__bar button:not(.wd-play):hover {
-  background: var(--blue);
-}
-
-.wd-rail__bar button:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-
-.wd-rail .wd-play {
-  width: 48px;
-  height: 48px;
 }
 
 /* ---------- 9. Technology ---------- */
@@ -1501,24 +1352,6 @@ a.wd-map__label:hover {
    Everything above is the finished state; this only plays on top of it. */
 
 @media (prefers-reduced-motion: no-preference) {
-  .wd-rail > ul {
-    scroll-behavior: smooth;
-  }
-
-  .wd-timer {
-    animation: wd-timer 5.5s linear forwards paused;
-  }
-
-  .is-seen .wd-timer {
-    animation-play-state: running;
-  }
-
-  /* Reading, pointing at or tabbing into the content stops the clock. */
-  .wd-rail:has(ul:hover, :focus-visible:not(.wd-play)) .wd-timer {
-    animation-play-state: paused;
-  }
-
-  /* Panels */
   /* AI: cards arrive, pulses travel through the chip */
   /* Technology: a wave of colour crosses the board */
   .wd-tech.is-live[data-filter="all"]:not(:hover) li:not(.wd-tech__more) {
@@ -1556,10 +1389,6 @@ a.wd-map__label:hover {
       animation-timeline: view();
     }
   }
-}
-
-@keyframes wd-timer {
-  to { transform: scaleX(1); }
 }
 
 @keyframes wd-pop {
@@ -1627,11 +1456,6 @@ a.wd-map__label:hover {
 
   .wd-head > div {
     max-width: 680px;
-  }
-
-  /* The tab list becomes one row that scrolls sideways. */
-  .wd-fix {
-    flex-basis: calc((100% - 20px) / 2);
   }
 
   .wd-choose,
@@ -1751,18 +1575,6 @@ a.wd-map__label:hover {
 
   .wd-ask .wd-actions .wd-btn {
     flex: 1 1 100%;
-  }
-
-  /* On phones the dashboard and the phone carry the picture. */
-  .wd-fix {
-    flex-basis: 88%;
-    padding: 0 20px 22px;
-  }
-
-  .wd-fix img {
-    width: calc(100% + 40px);
-    height: 190px;
-    margin-inline: -20px;
   }
 
   .wd-filters {
@@ -1949,7 +1761,7 @@ a.wd-map__label:hover {
 /* Laptops with a short screen. */
 /* Without JavaScript nothing can be switched, so every panel is shown. */
 @media (scripting: none) {
-  .wd :is(.wd-play, .wd-filters, .wd-rail__bar) {
+  .wd :is(.wd-play, .wd-filters) {
     display: none;
   }
 }

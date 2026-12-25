@@ -8,8 +8,8 @@ import Hero from "@/components/home/Hero";
 import HomeMotion from "@/components/home/HomeMotion";
 import Industries from "@/components/home/Industries";
 import LiveBuild from "@/components/home/LiveBuild";
-import Rail from "@/components/home/Rail";
 import Services from "@/components/home/Services";
+import Problems from "@/components/home/Problems";
 import Systems from "@/components/home/Systems";
 import TechGrid from "@/components/home/TechGrid";
 import WorldMap from "@/components/home/WorldMap";
@@ -19,7 +19,7 @@ import JsonLd from "@/components/ui/JsonLd";
 import { blogPosts } from "@/data/blogPosts";
 import { business, googleMapsLink, whatsappLink } from "@/data/business";
 import { cities, cityPath } from "@/data/cities";
-import { buildOptions, challenges, chooseItems, costRows, delhiAreas, homeFaqs } from "@/data/home";
+import { buildOptions, chooseItems, costRows, delhiAreas, homeFaqs } from "@/data/home";
 import { INDIA_PATH, indiaCities, indiaCityPath } from "@/data/indiaCities";
 import { HUB_PATH, regionPath, regions } from "@/data/regions";
 import { tech, techGroups } from "@/data/tech";
@@ -106,32 +106,7 @@ export default function HomePage() {
       <Systems />
 
       {/* ---------- 8. Problems and fixes ---------- */}
-      <section className="wd-sec" id="problems">
-        <div className="container">
-          <Head
-            title={
-              <>
-                Problems we hear every week, <em>and how we fix them</em>
-              </>
-            }
-          >
-            <p>If two of these sound familiar, your website or software is costing you customers. All six can be fixed.</p>
-          </Head>
-          <Rail label="Problems and fixes" count={challenges.length}>
-            {challenges.map((c) => (
-              <li key={c.problem} className="wd-fix">
-                <Image src={`${PHOTO}/${c.photo}.webp`} alt={c.alt} width={1024} height={768} sizes="(max-width: 700px) 84vw, 410px" />
-                <h3>{c.problem}</h3>
-                <p>{c.pain}</p>
-                <p className="wd-fix__how">
-                  <Icon name="check" size={18} /> <span>{c.fix}</span>
-                </p>
-                <Go href={c.href}>{c.cta}</Go>
-              </li>
-            ))}
-          </Rail>
-        </div>
-      </section>
+      <Problems />
 
       {/* ---------- 9. Technology ---------- */}
       <section className="wd-sec is-soft" id="technology">

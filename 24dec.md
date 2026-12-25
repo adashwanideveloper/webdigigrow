@@ -14,7 +14,8 @@ The owner disliked the technology style too (dark blue, light blue, yellow, blue
 | 4 | "Websites, apps and software for your industry" | Done, live since 25 December (Step 46) |
 | 5 | "Watch your idea turn into a live website" | Done, live since 25 December (Step 47) |
 | 6 | "CRM, apps and dashboards your team will open every day" | Done, live since 25 December (Step 48) |
-| 7 | "Problems we hear every week" | Next, still in the old style |
+| 7 | "Problems we hear every week" | Done, live since 25 December (Step 49) |
+| 8 | "The technology behind our websites and apps" | Next, still in the old style |
 | after | The other home sections, footer, then inner pages, share image, PDF brochure | Old style |
 
 - **What the owner said:** the first version of step 1 (graphite, white, one vermilion accent, a calm studio photo) was "30 percent" good. They like the red and want everything bright and shining like oil pastel, high contrast, more realistic, with unique, logical, animated sections, and a logo with a less simple font.
@@ -32,6 +33,7 @@ The owner disliked the technology style too (dark blue, light blue, yellow, blue
 - **Industries, the miniature town:** one street with eight photographed model buildings (`Industries.jsx`, `Town.jsx`, `styles/town.css`, pictures in `public/assets/img/home/town/`). Clouds, hills, street and road slide by different distances, a van with turning wheels drives along, the sky takes the colour of the stop, a card holds the words (`industriesHome` in `data/home.js`). Models were photographed on magenta and cut out; new ones must be seen straight from the front and contain nothing pink.
 - **Build stage:** a photographed monitor stays in place while the visitor scrolls through six steps (`LiveBuild.jsx`, `styles/build.css`, pictures in `public/assets/img/home/build/`). The website of "XYZ Cakes" grows on its screen from chat to first orders, glossy things pop up around it, a rocket takes off at launch, the wall changes colour (`tone` in `buildSteps`). `ScrollScenes.jsx` writes the step. Without motion all steps are listed beside the finished website.
 - **Software, the turntable:** six photographed laptop-and-phone sets go round in 3D (`Systems.jsx`, `Turntable.jsx`, `SystemScreens.jsx`, `styles/turntable.css`, pictures in `public/assets/img/home/systems/`). One photo of the set (`stand.webp`) serves all six; the systems are live HTML. A click on a neighbour, a swipe or a tab turns the table. The old `Screens.jsx`, `Tabs.jsx`, `Strips.jsx` and `home-screens.css` are gone.
+- **Problems, before and after:** one stage with a handle (`Problems.jsx`, `BeforeAfter.jsx`, `styles/problems.css`, pictures in `public/assets/img/home/problems/`). Left of the handle is the mess, right of it the fix: leaking and full bucket, tangled phones and sorted chats, paper towers and a billing screen, snail and racing car, heap of pins and a city model, pile of telephones and a robot. The handle uncovers the problem, waits, then wipes it away; it is a range input, so visitors can drag it. Each problem has two colours (`tones` in `challenges`, `data/home.js`). `Rail.jsx` and the `pb-*` photos of people are gone.
 - **Photographs:** glossy, vivid advertising look, sharp from front to back. No people or hands, nothing empty or blurred, no invented lettering or brands. Give a changed photo a new file name, or Next.js keeps showing the old one.
 - **Names on screens:** placeholders only (XYZ, ABC, PQR, LMN), never real-sounding ones.
 - **If a deploy fails:** the live site keeps running the previous version. Check https://api.github.com/repos/userAshwani/webdigigrow/actions/runs, build a clean copy, and if that works run the deploy again with an empty commit (happened with Step 46).
@@ -127,7 +129,6 @@ Backgrounds alternate so no two neighbours match: ink, white, soft, ink, white, 
 | Buttons: `wd-btn` (amber), `is-blue-fill`, `is-ink-fill`, `is-line`; text link `wd-go` | `styles/homepage.css` |
 | Tabs that advance by themselves, at the side (`is-side`) or on top (`is-top`) | `components/home/Tabs.jsx` |
 | Photo strips, one open at a time | `components/home/Strips.jsx` |
-| Swipeable cards with buttons and a progress line | `components/home/Rail.jsx` |
 | Technology logo from one sprite file | `components/home/TechMark.jsx`, `data/tech.js` |
 | Laptop, phone and twelve drawn software screens | `components/home/Screens.jsx`, `styles/home-screens.css` |
 | Rolling number, star row | `Roll`, `Stars` in `HomePage.jsx` |
@@ -170,7 +171,7 @@ The finished state is plain CSS. Motion only plays on top of it, inside `@media 
 | Play while on screen, rest when off screen | Add `data-live`; style with `.is-live` | `HomeMotion.jsx` (home page only) |
 | Fade in on arrival | Add `data-reveal` (`left`, `right`, `scale` or empty) and `--delay` | `components/site/RevealObserver.jsx` (all pages) |
 | Tie to scroll | `data-scene="pin"` or `"read"`, with `data-steps` if needed; use `--p` and `data-step` | `components/site/ScrollScenes.jsx` (all pages) |
-| Advance by itself, with pause | `useAuto()` plus `<i className="wd-timer" onAnimationEnd={next} />` | `components/home/useAuto.js` |
+| Advance by itself, with pause | `useAuto()` plus a timer line, for example `<i className="tt-timer" onAnimationEnd={next} />` | `components/home/useAuto.js` |
 | Tilt with the mouse | `data-tilt`; use `--rx` and `--ry` | `HomeMotion.jsx` |
 
 `FirstPaint.jsx` adds the class `is-fresh` on a new visit only. It lets the browser lay out sections below the screen later, which halved the first paint on slow phones. It is left off for Back, reload and `#links`, because rough heights sent visitors to the wrong section. Do not make that rule permanent again.
@@ -349,12 +350,6 @@ Every scene ends with the text in section 8, except the ones marked with a star,
 | `meeting` | 1024×768 | 312 | Two Indian professionals, a woman and a man, discussing a project at a table with a laptop and printed wireframe sketches in a glass meeting room in the evening. |
 | `support` | 1024×768 | 313 | An Indian woman support specialist in her late twenties with a headset smiling at her monitor in a modern office. |
 | `steel-yard` | 1024×768 | 314 | Neat stacks of shiny stainless steel pipes in a clean modern industrial warehouse, a worker in a helmet blurred in the background. |
-| `pb-no-leads` | 1024×768 | 315 | An Indian shop owner in his forties sitting at the counter of his empty store looking worried at a laptop. |
-| `pb-whatsapp` | 1024×768 | 316 | A smartphone lighting up on a messy office desk at night, surrounded by blank sticky notes, a notebook and a cold cup of tea. |
-| `pb-paper` | 1024×768 | 317 | An overloaded office desk with tall piles of paper files, open registers and a calculator, a tired Indian accountant behind them. |
-| `pb-slow` | 1024×768 | 318 | An Indian woman in her thirties standing on a metro station platform, looking impatiently at her smartphone, a train rushing past behind her. |
-| `pb-field` | 1024×768 | 319 | An Indian sales manager on a phone call standing in front of a wall map covered in coloured pins in an office. |
-| `pb-repeat` | 1024×768 | 320 | A tired Indian receptionist in her thirties with a headset at a busy front desk with several telephones. |
 | `guide-cost` | 1024×768 | 321 | Hands using a calculator beside an open laptop with a blank dark screen and hand-drawn website layout sketches on a dark desk, seen from above at an angle. |
 | `guide-choose` | 1024×768 | 322 | Close up of a firm handshake across a table with two laptops in a modern office, Indian professionals. |
 | `guide-maps` | 1024×768 | 323 | A hand holding a smartphone in a busy Indian market street at dusk with colourful bokeh lights, a glossy red three dimensional map pin floating just above the phone. |

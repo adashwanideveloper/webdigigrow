@@ -1,0 +1,521 @@
+/* ==========================================================================
+   Problems and fixes on the home page (components/home/Problems.jsx,
+   BeforeAfter.jsx). pb-. --x is the handle: 1 shows the problem, 0 the fix.
+   It travels between the two columns of words, from --lo over --span.
+   ========================================================================== */
+
+@property --x {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.5;
+}
+
+.pb {
+  --ink: #17181d;
+  --text: #45474f;
+  --soft: #f4f3f1;
+  --go: cubic-bezier(0.2, 0.7, 0.2, 1);
+  padding: clamp(42px, 3.1vw, 60px) 0 clamp(44px, 4.4vw, 70px);
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-brand), system-ui, "Segoe UI", sans-serif;
+}
+
+.pb i {
+  font-style: normal;
+}
+
+.wd.is-fresh .pb {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--stand-in);
+}
+
+.wd .pb {
+  --stand-in: 790px;
+}
+
+.pb-head {
+  width: min(1080px, 100% - 40px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.wd .pb h2 {
+  font-size: clamp(30px, 3.1vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  color: inherit;
+}
+
+.pb-head p {
+  padding-top: 12px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-wrap: pretty;
+  color: var(--text);
+}
+
+/* ---------- Stage ---------- */
+
+.pb-stage {
+  --lo: 27.5%;
+  --span: 45%;
+  --at: calc(var(--lo) + var(--x) * var(--span));
+  position: relative;
+  display: grid;
+  grid-template-columns: 27.5% minmax(0, 1fr) 27.5%;
+  width: min(1480px, 100% - 40px);
+  height: clamp(390px, 100svh - 332px, 560px);
+  margin: 22px auto 0;
+  overflow: clip;
+  isolation: isolate;
+  border-radius: 28px;
+}
+
+.pb-side {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  background: var(--c) 50% 0 / cover;
+}
+
+/* A glossy floor in the colour of the wall. */
+.pb-side::before {
+  content: "";
+  position: absolute;
+  inset: 77% 0 0;
+  background:
+    radial-gradient(60% 130% at 50% 0, rgb(255 255 255 / 0.4), transparent 70%),
+    linear-gradient(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.02) 60%),
+    var(--c);
+}
+
+.pb-side.is-on,
+.pb-side.is-was.is-b {
+  visibility: visible;
+}
+
+.pb-side.is-on.is-b {
+  z-index: 1;
+}
+
+.pb-side.is-on.is-a {
+  z-index: 2;
+  clip-path: inset(0 calc(100% - var(--at)) 0 0);
+}
+
+.pb-side > span {
+  position: absolute;
+  inset: 5% 27% 6%;
+}
+
+.pb-side > span::before {
+  content: "";
+  position: absolute;
+  inset: auto 6% -2.5%;
+  height: 15%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.42), transparent);
+}
+
+.pb-side img {
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.pb-line {
+  position: absolute;
+  inset: 0 auto 0 var(--at);
+  z-index: 3;
+  width: 5px;
+  margin-left: -2.5px;
+  background: #fff;
+  box-shadow: 0 0 22px rgb(0 0 0 / 0.28);
+}
+
+.pb-line svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 62px;
+  max-width: none;
+  height: 62px;
+  padding: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.3), inset 0 -4px 8px rgb(0 0 0 / 0.1);
+  color: var(--ink);
+  transform: translate(-50%, -50%);
+}
+
+/* The real slider: invisible, exactly over the way of the handle. */
+.pb-range {
+  position: relative;
+  z-index: 5;
+  grid-area: 1 / 2;
+  width: calc(100% + 62px);
+  height: 100%;
+  margin: 0 -31px;
+  appearance: none;
+  background: none;
+  cursor: ew-resize;
+  opacity: 0;
+  touch-action: pan-y;
+}
+
+.pb-range::-webkit-slider-thumb {
+  width: 62px;
+  height: 200px;
+  appearance: none;
+}
+
+.pb-range::-moz-range-thumb {
+  width: 62px;
+  height: 200px;
+  border: 0;
+}
+
+.pb-stage:has(.pb-range:focus-visible) .pb-line svg {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ---------- Words ---------- */
+
+.pb-stage article {
+  z-index: 4;
+  display: grid;
+  grid-area: 1 / 1 / 2 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.pb-stage article.is-on {
+  visibility: visible;
+  opacity: 1;
+}
+
+.pb-words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 24px 18px 24px 44px;
+  color: var(--on);
+}
+
+.pb-words.is-b {
+  grid-column: 3;
+  padding: 24px 26px 24px 46px;
+}
+
+.pb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 7px;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.pb-chip svg {
+  width: 22px;
+  height: 22px;
+  padding: 4px;
+  border-radius: 50%;
+  background: #e81818;
+  color: #fff;
+}
+
+.is-b .pb-chip svg {
+  background: #08703c;
+}
+
+.wd .pb h3 {
+  font-size: clamp(27px, 2.35vw, 36px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  color: inherit;
+}
+
+.pb-words > p:last-child {
+  font-size: 17.5px;
+  font-weight: 550;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.pb-words .pb-fix {
+  font-size: clamp(18px, 1.35vw, 20.5px);
+  font-weight: 650;
+  line-height: 1.36;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.pb-words .hx-btn {
+  margin-top: 4px;
+}
+
+/* ---------- Buttons ---------- */
+
+.pb-tabs {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(1280px, 100% - 40px);
+  margin: 12px auto 0;
+}
+
+.pb-tabs > div {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+.pb-tabs > div > button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 74px;
+  padding: 8px 10px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px;
+  background: var(--soft);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.pb-tabs > div > button:not([aria-pressed="true"]):hover {
+  background: #e6e4e0;
+}
+
+.pb-tabs > div > [aria-pressed="true"] {
+  background: var(--c);
+  color: var(--on);
+}
+
+.pb-tabs button img {
+  flex: none;
+  width: 60px;
+  height: 54px;
+  object-fit: contain;
+  transition: scale 0.3s var(--go);
+}
+
+.pb-tabs button:hover img {
+  scale: 1.1;
+}
+
+.pb-tabs b {
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.pb-timer {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--on);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.pb .wd-play {
+  border-radius: 50%;
+}
+
+.wd .pb :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+
+/* ---------- Motion: one problem takes 6 seconds ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .pb-stage:not(.is-held) {
+    animation: pb-sweep-0 6s both paused;
+  }
+
+  /* The same sweep under a second name, so every change starts it again. */
+  .pb-stage.is-turn-1:not(.is-held) {
+    animation-name: pb-sweep-1;
+  }
+
+  .is-seen .pb-stage {
+    animation-play-state: running;
+  }
+
+  /* The last fix stays until the new problem has covered it. */
+  .pb-side.is-on.is-b {
+    animation: pb-fade 0.3s 0.55s backwards;
+  }
+
+  .pb-stage article {
+    transition: opacity 0.2s, visibility 0s 0.2s;
+  }
+
+  .pb-stage article.is-on {
+    transition: opacity 0.3s 0.25s, visibility 0s 0.25s;
+  }
+
+  .is-seen .is-on .pb-words > * {
+    animation: hx-in 0.45s calc(0.25s + var(--k, 0) * 0.06s) var(--go) backwards;
+  }
+
+  .is-seen .is-on .pb-words.is-b > * {
+    animation-delay: calc(0.6s + var(--k, 0) * 0.06s);
+  }
+
+  .pb-words > :nth-child(2) { --k: 1; }
+  .pb-words > :nth-child(3) { --k: 2; }
+
+  .is-seen .is-on .is-b .pb-chip svg {
+    animation: hx-pop 0.5s 2.9s var(--go);
+  }
+
+  .pb-timer {
+    animation: hx-timer 6s linear forwards paused;
+  }
+
+  .is-seen .pb-timer {
+    animation-play-state: running;
+  }
+
+  /* Reading or tabbing into the words stops the clock. */
+  .pb-box:has(.pb-words:hover, .pb-stage :focus-visible) .pb-timer {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes pb-sweep-0 {
+  0% { --x: var(--from); animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1); }
+  11%, 36% { --x: 1; animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+  52%, 100% { --x: 0; }
+}
+
+@keyframes pb-sweep-1 {
+  0% { --x: var(--from); animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1); }
+  11%, 36% { --x: 1; animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+  52%, 100% { --x: 0; }
+}
+
+@keyframes pb-fade {
+  from { opacity: 0; }
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 1280px) {
+  .pb-tabs > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .wd .pb {
+    --stand-in: 920px;
+  }
+
+  .pb-words {
+    padding-left: 30px;
+  }
+
+  .pb-words.is-b {
+    padding: 24px 14px 24px 42px;
+  }
+
+  .pb-words .hx-btn {
+    padding-inline: 18px;
+    white-space: nowrap;
+  }
+}
+
+/* The problem on top, the picture with the handle, the fix below. */
+@media (max-width: 1000px) {
+  .pb-stage {
+    --lo: 7%;
+    --span: 86%;
+    grid-template: auto clamp(270px, 52vw, 420px) auto / minmax(0, 1fr);
+    height: auto;
+  }
+
+  .pb-view {
+    position: relative;
+    grid-area: 2 / 1;
+    overflow: clip;
+  }
+
+  .pb-side > span {
+    inset: 6% 5% 6%;
+  }
+
+  .pb-range {
+    grid-area: 2 / 1;
+    width: calc(86% + 62px);
+    margin: 0 calc(7% - 31px);
+  }
+
+  .pb-stage article {
+    grid-area: 1 / 1 / -1 / -1;
+    grid-template: subgrid / minmax(0, 1fr);
+    align-items: stretch;
+    pointer-events: none;
+  }
+
+  .pb-words,
+  .pb-words.is-b {
+    gap: 11px;
+    padding: 24px 24px 22px;
+    background: var(--c);
+    pointer-events: auto;
+  }
+
+  .pb-words.is-b {
+    grid-area: 3 / 1;
+  }
+
+  .wd .pb h3 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 700px) {
+  .pb-tabs > div {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .pb-tabs > div::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pb-tabs > div > button {
+    flex: 0 0 210px;
+  }
+
+  .pb-stage,
+  .pb-tabs {
+    width: calc(100% - 28px);
+  }
+}
