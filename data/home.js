@@ -2,98 +2,6 @@
 // "website development company in Delhi" and "application development
 // company in Delhi" (with "best"), so those phrases lead its main sections.
 
-// "What do you want to build?" picker. Timelines match the service pages.
-export const buildOptions = [
-  {
-    key: "website",
-    tab: "Business website",
-    icon: "globe",
-    title: "A website that brings enquiries",
-    text: "A fast, mobile-first website that explains what you do, ranks on Google for your services and area, and puts Call, WhatsApp and an enquiry form one tap away.",
-    features: ["Service and location pages", "WhatsApp & call buttons", "Enquiry forms to your inbox", "SEO and Search Console setup", "Edit content yourself"],
-    timeline: "4–6 weeks",
-    bestFor: "Clinics, manufacturers, consultants, schools and local businesses",
-    href: "/website-development"
-  },
-  {
-    key: "store",
-    tab: "Online store",
-    icon: "cart",
-    title: "An online store that sells",
-    text: "Shopify, WooCommerce or a custom store with quick product pages, a short checkout, UPI, cards and cash on delivery, shipping and GST invoices.",
-    features: ["UPI, cards & COD", "Courier & shipping links", "GST invoices", "Product SEO", "Ads tracking"],
-    timeline: "3–6 weeks on Shopify or WooCommerce",
-    bestFor: "D2C brands, retailers, wholesalers and exporters",
-    href: "/ecommerce-website-development"
-  },
-  {
-    key: "app",
-    tab: "Mobile app",
-    icon: "smartphone",
-    title: "An Android and iOS app",
-    text: "Apps for customers, staff or a new product, built once for Android and iPhone, tested on real phones and published on the Play Store and App Store.",
-    features: ["Android & iPhone", "Logins & payments", "Push notifications", "Admin panel", "Store publishing"],
-    timeline: "8–12 weeks for a first version",
-    bestFor: "Ordering, booking, loyalty, field staff and startup apps",
-    href: "/app-development"
-  },
-  {
-    key: "webapp",
-    tab: "Web app or portal",
-    icon: "layout",
-    title: "A web application or portal",
-    text: "Customer and dealer portals, booking systems, SaaS products and internal tools, with secure logins, roles and the integrations you already use.",
-    features: ["Secure logins & roles", "Customer & dealer portals", "Payments & invoices", "API integrations", "Works on any device"],
-    timeline: "8–12 weeks for a first version",
-    bestFor: "B2B companies, service businesses and SaaS founders",
-    href: "/web-application-development"
-  },
-  {
-    key: "software",
-    tab: "CRM & business software",
-    icon: "layers",
-    title: "CRM, ERP and business software",
-    text: "Software built around how your business works: leads and follow-ups, orders, stock, billing and approvals, connected to Tally and WhatsApp.",
-    features: ["Lead capture & follow-ups", "Orders, stock & billing", "Tally integration", "Role-based access", "Mobile access"],
-    timeline: "6–10 weeks for a focused system",
-    bestFor: "Sales teams, distributors, manufacturers and clinics",
-    href: "/crm-development"
-  },
-  {
-    key: "dashboard",
-    tab: "Dashboard",
-    icon: "barChart",
-    title: "A live business dashboard",
-    text: "Sales, operations and finance numbers from your CRM, ERP, Tally and sheets in one live view, with alerts and daily WhatsApp summaries.",
-    features: ["Agreed KPIs", "CRM, Tally & sheets", "Alerts", "Daily summaries", "Phone-friendly"],
-    timeline: "3–6 weeks",
-    bestFor: "Owners and managers who want answers every day",
-    href: "/dashboard-development"
-  },
-  {
-    key: "automation",
-    tab: "WhatsApp & AI automation",
-    icon: "whatsapp",
-    title: "WhatsApp and AI automation",
-    text: "Instant replies to every enquiry, chatbots, reminders and order updates on the official WhatsApp Business API, with AI where it genuinely saves time.",
-    features: ["Instant lead replies", "Chatbot flows", "Team inbox", "CRM connection", "Reminders & updates"],
-    timeline: "2–5 weeks",
-    bestFor: "Businesses that get many enquiries on WhatsApp",
-    href: "/whatsapp-business-api-automation"
-  },
-  {
-    key: "seo",
-    tab: "SEO & marketing",
-    icon: "trendingUp",
-    title: "SEO and digital marketing",
-    text: "Local SEO, Google Business Profile, content and Google Ads that bring enquiries from people searching for what you sell, with plain-language reports.",
-    features: ["Local SEO", "Google Business Profile", "Content", "Google & Meta Ads", "Call & WhatsApp tracking"],
-    timeline: "Monthly, with results building over a few months",
-    bestFor: "Businesses that want steady enquiries from Google",
-    href: "/digital-marketing-seo"
-  }
-];
-
 // Services explorer: one panel per service. `tech` ids come from data/tech.js,
 // photos from public/assets/img/home/services/, `tone` is the colour of the
 // service everywhere on the page (styles/hero.css).
@@ -239,12 +147,16 @@ export const buildSteps = [
   { name: "Grow", tone: "yellow", when: "After launch", icon: "trendingUp", title: "Enquiries reach your phone", text: "Calls, forms and WhatsApp chats tracked by page, with the same team on support.", log: "3 new enquiries today" }
 ];
 
-// Cost guide: honest drivers and timelines in weeks, no made-up prices.
+// Cost guide: honest drivers and timelines in weeks, no made-up prices. key is the project type of the quote form;
+// data/banners.js looks up the weeks by type.
 export const costRows = [
-  { type: "Business website", icon: "globe", from: 4, to: 6, drives: "Pages, custom design or theme, copywriting, languages", href: "/blog/website-development-cost-india", link: "Website cost guide" },
-  { type: "Online store", icon: "cart", from: 3, to: 6, drives: "Catalogue size, payment and shipping rules, Tally or ERP links", href: "/blog/ecommerce-website-cost-india", link: "Store cost guide" },
-  { type: "Mobile app", icon: "smartphone", from: 8, to: 12, drives: "Screens, logins and payments, offline use, the admin panel", href: "/blog/app-development-cost-india", link: "App cost guide" },
-  { type: "CRM or software", icon: "layers", from: 6, to: 10, drives: "User roles, moving old data, integrations, reports", href: "/blog/custom-crm-development-cost", link: "CRM cost guide" }
+  { key: "website", type: "Business website", icon: "globe", from: 4, to: 6, drivers: [["Pages", "How many, and how different"], ["Design", "Made for you, or a ready theme"], ["Words and photos", "Ours or yours"], ["Languages", "English, Hindi or more"]], href: "/blog/website-development-cost-india", link: "Website cost guide" },
+  { key: "store", type: "Online store", icon: "cart", from: 3, to: 6, drivers: [["Products", "How many, and who adds them"], ["Payments", "UPI, cards, cash on delivery"], ["Shipping", "Couriers, zones and rules"], ["Tally or ERP links", "Stock and bills in step"]], href: "/blog/ecommerce-website-cost-india", link: "Store cost guide" },
+  { key: "app", type: "Mobile app", icon: "smartphone", from: 8, to: 12, drivers: [["Screens", "How many, and how complex"], ["Logins and payments", "OTP, UPI, cards"], ["Offline use", "Works without a network"], ["Admin panel", "What your team controls"]], href: "/blog/app-development-cost-india", link: "App cost guide" },
+  { key: "software", type: "CRM or software", icon: "layers", from: 6, to: 10, drivers: [["User roles", "Who sees and does what"], ["Old data", "Moved from Excel or Tally"], ["Integrations", "WhatsApp, IndiaMART, accounts"], ["Reports", "What you check every day"]], href: "/blog/custom-crm-development-cost", link: "CRM cost guide" },
+  { key: "webapp", type: "Web app or portal", icon: "layout", from: 8, to: 12, drivers: [["User types", "Customers, staff, partners"], ["Screens and forms", "How many, and how complex"], ["Logins and payments", "OTP, UPI, cards"], ["Links to other systems", "CRM, ERP, accounts"]], href: "/web-application-development", link: "Web app development" },
+  { key: "dashboard", type: "Dashboard", icon: "barChart", from: 3, to: 6, drivers: [["Data sources", "Sheets, Tally, CRM, ads"], ["Charts and filters", "How many views you need"], ["Updates", "Live, or once a day"], ["Access", "Who may see what"]], href: "/dashboard-development", link: "Dashboard development" },
+  { key: "automation", type: "WhatsApp and AI", icon: "whatsapp", from: 2, to: 5, drivers: [["Conversations", "How many kinds to answer"], ["Answers", "From your website, files or sheets"], ["Links", "CRM, orders and payments"], ["Languages", "English, Hindi or more"]], href: "/whatsapp-business-api-automation", link: "WhatsApp automation" }
 ];
 
 // "How to choose the best website and application development company".

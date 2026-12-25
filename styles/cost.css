@@ -1,0 +1,491 @@
+/* ==========================================================================
+   Cost and time on the home page (components/home/Cost.jsx, Receipt.jsx).
+   ct-. --from and --to are the weeks on the tape, from 0 to 1 (12 weeks).
+   ========================================================================== */
+
+.ct {
+  --ink: #17181d;
+  --go: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --b: #17181d;
+  --bt: #fff;
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  background: #ff7a00 url("/assets/img/home/cost/wall.webp") 50% 50% / cover;
+  color: var(--ink);
+  font-family: var(--font-brand), system-ui, "Segoe UI", sans-serif;
+}
+
+.ct i {
+  font-style: normal;
+}
+
+.wd.is-fresh .ct {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--stand-in);
+}
+
+.wd .ct {
+  --stand-in: 690px;
+}
+
+.ct-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 40px 60px;
+  align-items: center;
+  width: min(1280px, 100% - 40px);
+  min-height: clamp(600px, 100svh - 62px, 780px);
+  margin: 0 auto;
+  padding: 20px 0 22px;
+}
+
+.wd .ct h2 {
+  font-size: clamp(30px, 3vw, 46px);
+  line-height: 1.04;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+  color: inherit;
+}
+
+.ct-lead {
+  max-width: 640px;
+  padding: 11px 0 16px;
+  font-size: 17px;
+  font-weight: 550;
+  line-height: 1.46;
+  text-wrap: pretty;
+}
+
+/* ---------- Projects ---------- */
+
+.ct-types > div {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.ct-types button:not(.wd-play) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 8px 17px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 5px 10px rgb(130 50 0 / 0.2), inset 0 -3px 0 rgb(0 0 0 / 0.08);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.ct-types button:not([aria-pressed="true"], .wd-play):hover {
+  background: #ffe9d5;
+}
+
+.ct-types [aria-pressed="true"] {
+  background: var(--ink) !important;
+  color: #fff !important;
+}
+
+.ct-timer {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: #ffc800;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.ct .wd-play {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+/* ---------- Tape measure: the hook stays, the case moves ---------- */
+
+.ct-tape {
+  --case: 116px;
+  --slide: calc(var(--to) * (100% - var(--case) * 0.86));
+  position: relative;
+  /* the words, then the case (1.18 times as high as wide) */
+  height: calc(var(--case) * 1.18 + 32px);
+  margin-top: 15px;
+}
+
+.ct-tape > p {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.ct-tape b {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.ct-blade {
+  position: absolute;
+  right: calc(var(--case) * 0.86);
+  bottom: 11px;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  height: 42px;
+  clip-path: inset(-6px calc((1 - var(--to)) * 100% - var(--case) * 0.3) -14px -12px);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(100% / 48 - 1.5px), rgb(23 24 29 / 0.75) calc(100% / 48 - 1.5px) calc(100% / 48)) 0 0 / 100% 9px no-repeat,
+    linear-gradient(#fff27a, #ffd400 40%, #f2b800);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.16);
+  filter: drop-shadow(0 8px 6px rgb(120 45 0 / 0.38));
+}
+
+/* A little more tape, inside the case. */
+.ct-blade::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 100%;
+  width: calc(var(--case) * 0.3);
+  background: linear-gradient(#fff27a, #ffd400 40%, #f2b800);
+}
+
+/* The metal hook at the end of the tape. */
+.ct-blade::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  bottom: -11px;
+  left: -8px;
+  z-index: 1;
+  width: 11px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #8d9197, #f6f8fa 45%, #a2a6ac);
+}
+
+.ct-blade span {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 5px 3px 0;
+  border-right: 2px solid rgb(23 24 29 / 0.85);
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.ct-blade span.is-in {
+  background: linear-gradient(rgb(232 24 24 / 0.92), #d01010);
+  color: #fff;
+}
+
+.ct .ct-case {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--case);
+  height: auto;
+  filter: drop-shadow(8px 12px 9px rgb(120 45 0 / 0.45));
+}
+
+.ct .ct-case {
+  left: var(--slide);
+}
+
+/* ---------- Printer and receipt ---------- */
+
+.ct-till {
+  position: relative;
+  width: min(100%, 515px);
+  justify-self: center;
+}
+
+.ct-paper {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: calc(74% + 28px);
+  margin: 0 auto;
+  padding: 12px 14px 0;
+  overflow: hidden;
+}
+
+.ct-paper article {
+  display: flex;
+  grid-area: 1 / 1;
+  flex-direction: column;
+  padding: 21px 24px 20px;
+  background: linear-gradient(90deg, #ece9e4, #fff 7% 92%, #e8e5df);
+  box-shadow: 0 0 14px rgb(110 40 0 / 0.4);
+  visibility: hidden;
+  /* torn edge */
+  clip-path: polygon(0 7px, 2.5% 0, 5% 7px, 7.5% 0, 10% 7px, 12.5% 0, 15% 7px, 17.5% 0, 20% 7px, 22.5% 0, 25% 7px, 27.5% 0, 30% 7px, 32.5% 0, 35% 7px, 37.5% 0, 40% 7px, 42.5% 0, 45% 7px, 47.5% 0, 50% 7px, 52.5% 0, 55% 7px, 57.5% 0, 60% 7px, 62.5% 0, 65% 7px, 67.5% 0, 70% 7px, 72.5% 0, 75% 7px, 77.5% 0, 80% 7px, 82.5% 0, 85% 7px, 87.5% 0, 90% 7px, 92.5% 0, 95% 7px, 97.5% 0, 100% 7px, 100% 100%, 0 100%);
+}
+
+.ct-paper .is-on {
+  visibility: visible;
+}
+
+.wd .ct h3 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-align: center;
+  color: inherit;
+}
+
+.ct-paper article > p {
+  padding: 3px 0 10px;
+  border-bottom: 2px dashed #b9b5ad;
+  font-size: 14.5px;
+  font-weight: 550;
+  text-align: center;
+  color: #45474f;
+}
+
+.ct-paper dl {
+  margin: 0;
+}
+
+/* A barcode fills what is left of the paper. */
+.ct-code {
+  flex: 1;
+  min-height: 22px;
+  max-height: 40px;
+  margin-top: 11px;
+  background: repeating-linear-gradient(90deg, #17181d 0 2px, transparent 2px 5px, #17181d 5px 9px, transparent 9px 11px, #17181d 11px 12px, transparent 12px 16px, #17181d 16px 19px, transparent 19px 21px, #17181d 21px 23px, transparent 23px 29px);
+}
+
+.ct-paper dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 7px;
+}
+
+.ct-paper dt {
+  flex: none;
+  max-width: 45%;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.ct-paper dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: right;
+  text-wrap: balance;
+  color: #45474f;
+}
+
+.ct-paper .is-time {
+  margin-top: 11px;
+  border-top: 2px dashed #b9b5ad;
+}
+
+.ct-paper .is-time dd {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ct-paper .is-total {
+  align-items: center;
+  margin-top: 9px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #ffc800;
+}
+
+.ct-paper .is-total dt {
+  font-size: 18px;
+}
+
+.ct-paper .is-total dd {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ct-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding-top: 12px;
+}
+
+.ct-links .hx-btn {
+  min-height: 46px;
+  padding: 8px 18px;
+  font-size: 16px;
+}
+
+.ct-guide {
+  padding: 6px 0;
+  font-size: 14.5px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ct .ct-printer {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: -8.7%;
+  filter: drop-shadow(0 20px 16px rgb(110 40 0 / 0.5));
+}
+
+.wd .ct :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .ct .ct-case {
+    transition: left 0.75s cubic-bezier(0.5, 0, 0.15, 1);
+  }
+
+  .ct-blade {
+    transition: clip-path 0.75s cubic-bezier(0.5, 0, 0.15, 1);
+  }
+
+  .is-seen .ct-tape > p {
+    animation: hx-in 0.4s 0.35s var(--go) backwards;
+  }
+
+  /* The paper comes out line by line. */
+  .is-seen .ct-paper .is-on {
+    animation: ct-print 0.95s 0.12s steps(13) backwards;
+  }
+
+  .ct-paper .is-was {
+    visibility: visible;
+    animation: ct-tear 0.32s ease-in forwards;
+  }
+
+  .is-seen .ct-printer {
+    animation: ct-hum 0.11s 10 alternate;
+  }
+
+  .ct-timer {
+    animation: hx-timer 5.5s linear forwards paused;
+  }
+
+  .is-seen .ct-timer {
+    animation-play-state: running;
+  }
+
+  .ct-box:has(.ct-till:hover, .ct-till :focus-visible) .ct-timer {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes ct-print {
+  from { transform: translateY(101%); }
+}
+
+@keyframes ct-tear {
+  to { opacity: 0; transform: translateY(-90px) rotate(5deg); }
+}
+
+@keyframes ct-hum {
+  to { transform: translateY(1.5px); }
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 1240px) {
+  .ct-box {
+    gap: 36px;
+  }
+
+  .ct-types button:not(.wd-play) {
+    padding-inline: 13px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .wd .ct {
+    --stand-in: 1230px;
+  }
+
+  .ct-box {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    padding: 48px 0 44px;
+  }
+}
+
+@media (max-width: 700px) {
+  .ct-box {
+    width: calc(100% - 28px);
+  }
+
+  .ct-types {
+    margin: 0 -14px;
+  }
+
+  .ct-types > div {
+    flex-wrap: nowrap;
+    padding: 2px 14px 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .ct-types > div::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ct-types button {
+    flex: none;
+  }
+
+  .ct-tape {
+    --case: 92px;
+    margin-top: 12px;
+  }
+
+  .ct-blade {
+    height: 34px;
+    bottom: 9px;
+  }
+
+  .ct-blade span {
+    padding-right: 3px;
+    font-size: 14px;
+  }
+
+  .ct-paper {
+    width: calc(76% + 16px);
+    padding-inline: 8px;
+  }
+
+  .ct-paper article {
+    padding-inline: 14px;
+  }
+}

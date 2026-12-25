@@ -4,6 +4,7 @@ import "@/styles/homepage.css";
 import EnquiryForm from "@/components/common/EnquiryForm";
 import Automation from "@/components/home/Automation";
 import Choose from "@/components/home/Choose";
+import Cost from "@/components/home/Cost";
 import FirstPaint from "@/components/home/FirstPaint";
 import FirstStep from "@/components/home/FirstStep";
 import Hero from "@/components/home/Hero";
@@ -21,7 +22,7 @@ import JsonLd from "@/components/ui/JsonLd";
 import { blogPosts } from "@/data/blogPosts";
 import { business, whatsappLink } from "@/data/business";
 import { cities, cityPath } from "@/data/cities";
-import { buildOptions, costRows, delhiAreas, homeFaqs } from "@/data/home";
+import { delhiAreas, homeFaqs } from "@/data/home";
 import { INDIA_PATH, indiaCities, indiaCityPath } from "@/data/indiaCities";
 import { HUB_PATH, regionPath, regions } from "@/data/regions";
 
@@ -31,7 +32,6 @@ import { HUB_PATH, regionPath, regions } from "@/data/regions";
 // imported above; everything is readable without any of them.
 
 const PHOTO = "/assets/img/home/tech";
-const MAX_WEEKS = 12;
 
 const guides = ["website-development-cost-india", "how-to-choose-software-development-company", "local-seo-google-business-profile-delhi"]
   .map((slug) => blogPosts.find((p) => p.slug === slug))
@@ -101,81 +101,7 @@ export default function HomePage() {
       <Choose />
 
       {/* ---------- 12. Cost and time ---------- */}
-      <section className="wd-sec is-soft" id="cost">
-        <div className="container">
-          <Head
-            long
-            title={
-              <>
-                What website and app development costs in Delhi, <em>and how long it takes</em>
-              </>
-            }
-          >
-            <p>
-              Two companies can quote very different prices for the same line, because the line hides the work. This is what moves the
-              price, and the usual time for each project.
-            </p>
-          </Head>
-          <div className="wd-cost">
-            <table data-live>
-              <thead>
-                <tr>
-                  <th scope="col">Project</th>
-                  <th scope="col">
-                    Usual time
-                    <span className="wd-cost__axis" aria-hidden="true">
-                      {[0, 4, 8, 12].map((w) => (
-                        <i key={w} style={{ left: `${(w / MAX_WEEKS) * 100}%` }}>
-                          {w === MAX_WEEKS ? `${w} weeks` : w}
-                        </i>
-                      ))}
-                    </span>
-                  </th>
-                  <th scope="col">What moves the price</th>
-                </tr>
-              </thead>
-              <tbody>
-                {costRows.map((r, i) => (
-                  <tr key={r.type}>
-                    <th scope="row">
-                      <i>
-                        <Icon name={r.icon} size={21} />
-                      </i>
-                      <span>
-                        {r.type}
-                        <Link href={r.href}>{r.link}</Link>
-                      </span>
-                    </th>
-                    <td>
-                      <b>
-                        {r.from} to {r.to} weeks
-                      </b>
-                      <span className="wd-cost__bar" aria-hidden="true">
-                        <i style={{ "--from": r.from / MAX_WEEKS, "--to": r.to / MAX_WEEKS, "--i": i }} />
-                      </span>
-                    </td>
-                    <td>{r.drives}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <div className="wd-plan" data-reveal="right">
-              <h3>Get a price for your project</h3>
-              <p>Pick what you need. Four short steps, about two minutes, and the quote comes back in writing.</p>
-              <ul>
-                {buildOptions.map((o) => (
-                  <li key={o.key}>
-                    <Link href={`/get-a-quote?type=${o.key}`}>
-                      <Icon name={o.icon} size={19} /> {o.tab}
-                      <Icon name="arrowRight" size={16} />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Cost />
 
       {/* ---------- 13. Places ---------- */}
       <section className="wd-sec is-ink wd-where" id="where-we-work">
