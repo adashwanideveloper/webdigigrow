@@ -436,162 +436,11 @@
   color: var(--green);
 }
 
-/* ---------- 3. Services ---------- */
-
-.wd-tabs.is-side {
-  display: grid;
-  grid-template-columns: 312px minmax(0, 1fr);
-  gap: 18px;
-}
-
-.is-side .wd-tabs__bar {
-  position: relative;
-  padding: 10px;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: inset 0 0 0 1px var(--line);
-}
-
-.is-side .wd-tabs__list {
-  display: grid;
-  grid-auto-rows: 1fr;
-  gap: 4px;
-  height: calc(100% - 52px);
-}
-
-.is-side .wd-tabs__list button {
-  padding: 8px 14px 8px 10px;
-}
-
-.is-side .wd-tabs__list button:not([aria-selected="true"]):hover {
-  background: var(--soft);
-}
-
-.is-side .wd-play {
-  position: absolute;
-  bottom: 10px;
-  left: 10px;
-  width: calc(100% - 20px);
-  background: var(--soft);
-  box-shadow: none;
-}
-
-.is-side .wd-play:hover {
-  background: var(--ink);
-}
-
-.wd-svc {
-  display: grid;
-  grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
-  height: 100%;
-  overflow: hidden;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: inset 0 0 0 1px var(--line);
-}
-
-.wd-svc__copy {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: 38px;
-}
-
-.wd-svc__copy > p {
-  font-size: 17px;
-}
-
-.wd-svc h3 {
-  font-size: clamp(25px, 2.2vw, 31px);
-  letter-spacing: -0.035em;
-}
-
-.wd-svc .wd-checks {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px 22px;
-}
-
-.wd-techs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.wd-techs li {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 11px;
-  border-radius: 9px;
-  background: var(--soft);
-  font-size: 14.5px;
-  font-weight: 550;
-  color: var(--ink);
-}
-
-.wd-techs :is(svg, .wd-mono) {
-  color: var(--c);
-}
-
-.wd-techs .wd-mono {
-  color: color-mix(in oklab, var(--c) 78%, var(--ink));
-}
-
 .wd-mono {
   display: inline-grid;
   place-items: center;
   font-weight: 800;
   letter-spacing: -0.04em;
-}
-
-.wd-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 24px;
-  margin-top: auto;
-}
-
-.wd-svc__photo {
-  position: relative;
-  min-height: 560px;
-  overflow: hidden;
-}
-
-.wd-svc__photo img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.wd-svc__photo p {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  left: 16px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 18px;
-  border-radius: 12px;
-  background: var(--ink);
-  font-size: 15px;
-  line-height: 1.35;
-  color: var(--pale);
-}
-
-.wd-svc__photo p svg {
-  flex: none;
-  color: var(--amber);
-}
-
-.wd-svc__photo p b {
-  display: block;
-  font-size: 18px;
-  font-weight: 650;
-  color: #fff;
 }
 
 /* ---------- 4. AI and automation ---------- */
@@ -2748,14 +2597,6 @@ a.wd-map__label:hover {
     animation: wd-in 0.5s calc(0.12s + var(--i) * 0.07s) var(--go) backwards;
   }
 
-  .is-live .wd-svc__photo img {
-    animation: wd-settle 7s var(--go) backwards;
-  }
-
-  .is-live .wd-svc__photo p {
-    animation: wd-rise 0.6s 0.25s var(--go) backwards;
-  }
-
   .is-live .dv-laptop {
     animation: wd-rise 0.7s var(--go) backwards;
   }
@@ -2904,14 +2745,6 @@ a.wd-map__label:hover {
 /* ---------- Smaller screens ---------- */
 
 @media (max-width: 1240px) {
-  .wd-tabs.is-side {
-    grid-template-columns: 268px minmax(0, 1fr);
-  }
-
-  .wd-svc__copy {
-    padding: 30px;
-  }
-
   .wd-tech {
     grid-template-columns: repeat(7, minmax(0, 1fr));
   }
@@ -2937,39 +2770,6 @@ a.wd-map__label:hover {
   }
 
   /* The tab list becomes one row that scrolls sideways. */
-  .wd-tabs.is-side {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  .is-side .wd-tabs__bar {
-    display: flex;
-    gap: 8px;
-    padding: 6px;
-    border-radius: 16px;
-  }
-
-  .is-side .wd-tabs__list {
-    display: flex;
-    flex: 1;
-    min-width: 0;
-    height: auto;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .is-side .wd-tabs__list button {
-    flex: none;
-    padding: 6px 16px 6px 6px;
-    white-space: nowrap;
-  }
-
-  .is-side .wd-play {
-    position: static;
-    width: 50px;
-    height: 50px;
-  }
-
   .wd-prod {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -3306,29 +3106,11 @@ a.wd-map__label:hover {
   }
 
   /* On phones the dashboard and the phone carry the picture. */
-  .wd-svc {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-  }
-
-  .wd-svc__photo {
-    order: -1;
-    min-height: 220px;
-    height: 220px;
-  }
-
-  .wd-svc__copy {
-    gap: 18px;
-    padding: 24px 20px 26px;
-  }
-
-  .wd-svc .wd-checks,
   .wd-prod .wd-checks {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
 
-  .wd-svc .wd-btn,
   .wd-prod .wd-btn {
     width: 100%;
   }
@@ -3591,10 +3373,6 @@ a.wd-map__label:hover {
 
   .wd :is(.wd-tabs__bar, .wd-play, .wd-filters, .wd-rail__bar) {
     display: none;
-  }
-
-  .wd-tabs.is-side {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .wd-strips > ul {

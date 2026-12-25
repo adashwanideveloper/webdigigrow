@@ -95,61 +95,62 @@ export const buildOptions = [
 ];
 
 // Services explorer: one panel per service. `tech` ids come from data/tech.js,
-// photos from public/assets/img/home/tech/.
+// photos from public/assets/img/home/services/, `tone` is the colour of the
+// service everywhere on the page (styles/hero.css).
 export const homeServices = [
   {
-    key: "web", tone: "blue", icon: "globe", name: "Website development", photo: "svc-web", alt: "A developer building a website on two monitors",
+    key: "web", tone: "red", icon: "globe", name: "Website development", photo: "panel-web", alt: "One website on a laptop beside a globe on glossy red podiums",
     lead: "As a website design and development company in Delhi, we build sites that load fast on any phone, say clearly what you do, and turn visitors into calls, WhatsApp chats and enquiries.",
     points: ["Business and corporate websites", "Landing pages for Google and Meta ads", "WordPress, Shopify or custom Next.js", "Redesigns that keep your rankings", "On-page SEO and Search Console setup", "Call, WhatsApp and form tracking"],
     tech: ["nextdotjs", "react", "wordpress", "tailwindcss", "googleanalytics"], time: "4 to 6 weeks", href: "/website-development", more: ["Web applications", "/web-application-development"]
   },
   {
-    key: "app", tone: "pink", icon: "smartphone", name: "Mobile app development", photo: "svc-app", alt: "Hands holding a phone with a simple app on its screen",
+    key: "app", tone: "pink", icon: "smartphone", name: "Mobile app development", photo: "panel-app", alt: "A fitness app on a large phone between colourful cubes and earbuds",
     lead: "As an application development company in Delhi, we build Android and iPhone apps from one codebase, test them on real phones and publish them under your own store accounts.",
     points: ["Ordering, booking and loyalty apps", "Field staff and delivery apps", "Logins, payments and maps", "Push notifications", "Admin panel for your team", "Play Store and App Store launch"],
-    tech: ["flutter", "react-native", "kotlin", "swift", "firebase"], time: "8 to 12 weeks for a first version", href: "/app-development", more: ["MVPs for startups", "/mvp-development"]
+    tech: ["flutter", "react-native", "kotlin", "swift", "firebase"], time: "8 to 12 weeks", href: "/app-development", more: ["MVPs for startups", "/mvp-development"]
   },
   {
-    key: "store", tone: "amber", icon: "cart", name: "E-commerce development", photo: "ind-ecommerce", alt: "Packing online orders beside a laptop and a barcode scanner",
+    key: "store", tone: "yellow", icon: "cart", name: "E-commerce development", photo: "panel-store", alt: "A red shopping cart full of parcels, a bag and a sneaker beside a card terminal",
     lead: "Online stores on Shopify, WooCommerce or a custom build, with the checkout Indian shoppers expect and an admin your team can run without us.",
     points: ["UPI, cards, wallets and COD", "Courier and shipping links", "GST invoices and order emails", "Product pages built for search", "Stock and catalogue admin", "Ads and conversion tracking"],
     tech: ["shopify", "woocommerce", "nextdotjs", "razorpay", "stripe"], time: "3 to 6 weeks", href: "/ecommerce-website-development", more: ["Store cost guide", "/blog/ecommerce-website-cost-india"]
   },
   {
-    key: "crm", tone: "green", icon: "layers", name: "CRM development", photo: "svc-crm", alt: "A sales team looking at a dashboard on a wall screen",
+    key: "crm", tone: "turquoise", icon: "layers", name: "CRM development", photo: "panel-crm", alt: "A follow-up list on a tablet beside a red telephone and a desk bell",
     lead: "Every lead from your website, ads, calls and WhatsApp lands in one pipeline, with owners, reminders and follow-ups that nobody forgets.",
     points: ["Lead capture and assignment", "Pipeline, tasks and reminders", "Quotations and call notes", "WhatsApp chats saved to the lead", "Reports by source and salesperson", "Roles, branches and permissions"],
     tech: ["react", "nodedotjs", "postgresql", "whatsapp", "zoho"], time: "6 to 10 weeks", href: "/crm-development", more: ["CRM cost guide", "/blog/custom-crm-development-cost"]
   },
   {
-    key: "software", tone: "blue", icon: "code", name: "Custom software and portals", photo: "svc-software", alt: "An engineer drawing a system diagram on a glass wall",
+    key: "software", tone: "orange", icon: "code", name: "Custom software and portals", photo: "panel-software", alt: "Stock software on a monitor inside a tower of colourful building blocks",
     lead: "ERP, billing, inventory and portals built around the way your business already works, in place of spreadsheets that five people edit at once.",
     points: ["ERP, stock and production", "GST billing and payment links", "Customer, dealer and vendor portals", "SaaS products", "Tally and Zoho Books integration", "Old software moved to the cloud"],
-    tech: ["nextdotjs", "nodedotjs", "python", "postgresql", "docker"], time: "6 to 10 weeks for a focused system", href: "/custom-software-development", more: ["Web applications", "/web-application-development"]
+    tech: ["nextdotjs", "nodedotjs", "python", "postgresql", "docker"], time: "6 to 10 weeks", href: "/custom-software-development", more: ["Web applications", "/web-application-development"]
   },
   {
-    key: "dash", tone: "pink", icon: "barChart", name: "Business dashboards", photo: "svc-dashboard", alt: "An analytics dashboard glowing on a curved monitor",
+    key: "dash", tone: "violet", icon: "barChart", name: "Business dashboards", photo: "panel-dash", alt: "A sales dashboard on a tablet beside large 3D charts",
     lead: "Sales, operations and finance numbers in one live view, built on the data you already have in your CRM, Tally, sheets and ad accounts.",
     points: ["KPIs agreed before we start", "CRM, Tally, sheets and ads connected", "Alerts when a number drops", "Daily summary on WhatsApp", "Access by role and branch", "Desktop, tablet and phone"],
     tech: ["react", "postgresql", "python", "googlesheets", "looker"], time: "3 to 6 weeks", href: "/dashboard-development", more: ["Field sales app", "/field-sales-tracking-app"]
   },
   {
-    key: "ai", tone: "amber", icon: "cpu", name: "AI and WhatsApp automation", photo: "ai-core", alt: "A glowing glass microchip on a circuit board",
+    key: "ai", tone: "lime", icon: "cpu", name: "AI and WhatsApp automation", photo: "panel-ai", alt: "A small white robot beside a phone that answers a WhatsApp chat",
     lead: "Instant replies, reminders and document reading on the official WhatsApp Business API, with AI that hands over to your team when it should.",
     points: ["Chatbots for website and WhatsApp", "Lead capture and instant replies", "Appointment and payment reminders", "Invoices and forms read for you", "One shared team inbox", "Every chat saved to your CRM"],
     tech: ["whatsapp", "openai", "claude", "python", "nodedotjs"], time: "2 to 5 weeks", href: "/whatsapp-business-api-automation", more: ["AI automation", "/ai-ml-automation"]
   },
   {
-    key: "seo", tone: "green", icon: "trendingUp", name: "SEO and digital marketing", photo: "guide-maps", alt: "A map pin floating above a phone in a busy market street",
+    key: "seo", tone: "green", icon: "trendingUp", name: "SEO and digital marketing", photo: "panel-seo", alt: "A giant red map pin and a magnifying glass on a miniature city",
     lead: "Local SEO, Google Business Profile, content and ads that bring calls, reported in plain language: which searches, how many calls, what it cost.",
     points: ["Local SEO for Delhi NCR", "Google Business Profile", "Google and Meta ads", "Technical SEO and page speed", "Content and landing pages", "Call and WhatsApp tracking"],
     tech: ["googlesearchconsole", "googleanalytics", "googleads", "meta", "googletagmanager"], time: "Monthly, building over a few months", href: "/digital-marketing-seo", more: ["Local SEO guide", "/blog/local-seo-google-business-profile-delhi"]
   },
   {
-    key: "brand", tone: "blue", icon: "penTool", name: "Branding and UI/UX design", photo: "svc-brand", alt: "A designer working with a stylus on a graphics tablet",
+    key: "brand", tone: "mint", icon: "penTool", name: "Branding and UI/UX design", photo: "panel-brand", alt: "Paint tins, colour swatches and pencils on a mint background",
     lead: "Logos, brand identity and product screens that make your business look credible from the first glance, on a phone, a box or a signboard.",
     points: ["Three logo directions to choose from", "Colours, type and brand guidelines", "Website and app UI design", "Clickable prototypes", "Packaging and print files", "All final files are yours"],
-    tech: ["figma", "illustrator", "photoshop"], time: "Fixed quote, clear rounds of changes", href: "/branding-design", more: ["All services", "/services"]
+    tech: ["figma", "illustrator", "photoshop"], time: "Set in your fixed quote", href: "/branding-design", more: ["All services", "/services"]
   }
 ];
 

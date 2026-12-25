@@ -8,6 +8,7 @@ import Hero from "@/components/home/Hero";
 import HomeMotion from "@/components/home/HomeMotion";
 import LiveBuild from "@/components/home/LiveBuild";
 import Rail from "@/components/home/Rail";
+import Services from "@/components/home/Services";
 import {
   ChatPhone,
   ClinicPhone,
@@ -26,7 +27,6 @@ import {
 import Strips from "@/components/home/Strips";
 import Tabs from "@/components/home/Tabs";
 import TechGrid from "@/components/home/TechGrid";
-import TechMark from "@/components/home/TechMark";
 import WorldMap from "@/components/home/WorldMap";
 import EnquiryFields from "@/components/site/EnquiryFields";
 import Icon from "@/components/ui/Icon";
@@ -34,12 +34,10 @@ import JsonLd from "@/components/ui/JsonLd";
 import { blogPosts } from "@/data/blogPosts";
 import { business, googleMapsLink, whatsappLink } from "@/data/business";
 import { cities, cityPath } from "@/data/cities";
-import { aiInputs, aiOutputs, buildOptions, challenges, chooseItems, costRows, delhiAreas, homeFaqs, homeServices, industriesHome, products } from "@/data/home";
+import { aiInputs, aiOutputs, buildOptions, challenges, chooseItems, costRows, delhiAreas, homeFaqs, industriesHome, products } from "@/data/home";
 import { INDIA_PATH, indiaCities, indiaCityPath } from "@/data/indiaCities";
 import { HUB_PATH, regionPath, regions } from "@/data/regions";
-import { services } from "@/data/services";
-import { solutions } from "@/data/solutions";
-import { tech, techById, techGroups } from "@/data/tech";
+import { tech, techGroups } from "@/data/tech";
 
 // The home page. Text and links: data/home.js. Styles: styles/homepage.css
 // (wd-) and styles/home-screens.css (the drawn devices and software).
@@ -127,65 +125,7 @@ export default function HomePage() {
       <Hero />
 
       {/* ---------- 3. Services ---------- */}
-      <section className="wd-sec is-soft" id="services">
-        <div className="container">
-          <Head
-            title={
-              <>
-                Website and application development <em>services in Delhi</em>
-              </>
-            }
-          >
-            <p>
-              Nine things we design, build and run for businesses in Delhi NCR, across India and abroad. Pick one to see what you get,
-              what it is built with and how long it takes.
-            </p>
-          </Head>
-          <Tabs
-            id="service"
-            label="Services"
-            className="is-side"
-            tabs={homeServices.map(({ key, name, icon, tone }) => ({ key, name, icon, tone }))}
-            panels={homeServices.map((s) => (
-              <article key={s.key} className={`wd-svc is-${s.tone}`}>
-                <div className="wd-svc__copy">
-                  <h3>{s.name}</h3>
-                  <p>{s.lead}</p>
-                  <ul className="wd-checks">
-                    {s.points.map((p, i) => (
-                      <li key={p} style={{ "--i": i }}>
-                        <Icon name="check" size={16} /> {p}
-                      </li>
-                    ))}
-                  </ul>
-                  <ul className="wd-techs" aria-label="Built with">
-                    {s.tech.map((id) => (
-                      <li key={id} style={{ "--c": techById[id].color }}>
-                        <TechMark t={techById[id]} size={18} /> {techById[id].label}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="wd-links">
-                    <Link className="wd-btn is-blue-fill" href={s.href}>
-                      {s.name} <Icon name="arrowRight" size={18} />
-                    </Link>
-                    <Go href={s.more[1]}>{s.more[0]}</Go>
-                  </div>
-                </div>
-                <div className="wd-svc__photo">
-                  <Image src={`${PHOTO}/${s.photo}.webp`} alt={s.alt} width={1024} height={768} sizes="(max-width: 700px) 92vw, 880px" />
-                  <p>
-                    <Icon name="clock" size={22} />
-                    <span>
-                      Usual time <b>{s.time}</b>
-                    </span>
-                  </p>
-                </div>
-              </article>
-            ))}
-          />
-        </div>
-      </section>
+      <Services />
 
       {/* ---------- 4. AI and automation ---------- */}
       <section className="wd-sec is-ink" id="ai-automation">
