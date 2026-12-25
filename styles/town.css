@@ -1,0 +1,546 @@
+/* ==========================================================================
+   Industries on the home page (components/home/Industries.jsx, Town.jsx).
+   Prefix tw-. A miniature street: sky, clouds, hills, buildings and road are
+   layers that slide by different distances. --step is the way from one
+   building to the next, --on-stop the current one, --c the colour of the sky.
+   ========================================================================== */
+
+.tw {
+  --ink: #17181d;
+  --soft: #f4f3f1;
+  --go: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ride: 1.7s cubic-bezier(0.55, 0, 0.2, 1);
+  padding-bottom: clamp(36px, 3.6vw, 58px);
+  overflow: clip;
+  background: #fff;
+  font-family: var(--font-brand), system-ui, "Segoe UI", sans-serif;
+  color: var(--ink);
+}
+
+.tw i {
+  font-style: normal;
+}
+
+.wd.is-fresh .tw {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--stand-in);
+}
+
+.wd .tw {
+  --stand-in: 820px;
+}
+
+.tw-stage {
+  --step: max(920px, 62vw);
+  --road: 104px;
+  position: relative;
+  height: clamp(640px, 100svh - 96px, 760px);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--c);
+  color: var(--on);
+}
+
+.tw-view {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.tw-sky {
+  position: absolute;
+  inset: 0;
+  background: 50% 0 / cover;
+}
+
+.tw-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 14px 64px;
+  align-items: start;
+  width: min(1280px, 100% - 40px);
+  margin: 0 auto;
+  padding-top: clamp(38px, 3.4vw, 56px);
+}
+
+.wd .tw h2 {
+  max-width: 620px;
+  font-size: clamp(30px, 3.1vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  color: inherit;
+}
+
+.tw-head p {
+  padding-top: 6px;
+  font-size: 17px;
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+/* ---------- Layers ---------- */
+
+.tw-clouds {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(var(--on-stop) * var(--step) * -0.09));
+}
+
+.tw-clouds img {
+  position: absolute;
+  top: calc(222px + var(--y));
+  left: calc(var(--i) * 390px + 40%);
+  width: calc(84px + var(--z));
+  height: auto;
+}
+
+.tw-hills {
+  position: absolute;
+  bottom: calc(var(--road) - 6px);
+  left: -60px;
+  width: calc(100% + 8 * var(--step) * 0.35);
+  height: 190px;
+  background: url("/assets/img/home/town/hills.webp") 0 100% / auto 100% repeat-x;
+  transform: translateX(calc(var(--on-stop) * var(--step) * -0.35));
+}
+
+.tw-road {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: calc(100% + 8 * var(--step));
+  height: var(--road);
+  background: url("/assets/img/home/town/road.webp") 0 0 / auto 100% repeat-x;
+  transform: translateX(calc(var(--on-stop) * var(--step) * -1));
+}
+
+.tw-street {
+  position: absolute;
+  bottom: calc(var(--road) - 26px);
+  left: 66%;
+  z-index: 1;
+  transform: translateX(calc(var(--on-stop) * var(--step) * -1));
+}
+
+.tw-street > div {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--i) * var(--step));
+  width: max-content;
+  transform: translateX(-50%);
+}
+
+.tw-street img {
+  display: block;
+  width: auto;
+  max-width: min(780px, 52vw);
+  height: auto;
+  max-height: min(430px, 100svh - 330px);
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+/* What the software just did there. */
+.tw-street p {
+  position: absolute;
+  top: 5%;
+  right: 78%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 8px;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: var(--ink);
+  opacity: 0;
+  transform: scale(0.6);
+  transform-origin: 100% 100%;
+}
+
+.tw-street p i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--c);
+  color: var(--on);
+}
+
+.tw-street .is-on p {
+  opacity: 1;
+  transform: none;
+}
+
+.tw-van {
+  position: absolute;
+  bottom: 12px;
+  left: 38%;
+  z-index: 2;
+  width: clamp(130px, 12vw, 190px);
+}
+
+.tw-van > div {
+  position: relative;
+}
+
+.tw-van img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Two wheels lie over the painted ones, so they can turn. */
+.tw-van img + img {
+  position: absolute;
+  top: 84.5%;
+  width: 16.1%;
+  translate: -50% -50%;
+}
+
+.tw-van.is-back {
+  scale: -1 1;
+}
+
+/* ---------- Card ---------- */
+
+.tw-cards {
+  display: grid;
+  width: min(1280px, 100% - 40px);
+  margin: clamp(16px, 2vw, 28px) auto 0;
+}
+
+.tw-card {
+  grid-area: 1 / 1;
+  justify-self: start;
+  align-self: start;
+  width: 372px;
+  padding: 24px 24px 26px;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.25s, transform 0.25s, visibility 0s 0.25s;
+}
+
+.tw-card.is-on {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.5s 0.55s, transform 0.7s 0.55s var(--go), visibility 0s 0.55s;
+}
+
+.wd .tw h3 {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.tw-card ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 14px 0 20px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.tw-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.tw-card li svg {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--c);
+  color: var(--on);
+}
+
+.tw .hx-btn {
+  --b: #17181d;
+  --bt: #fff;
+  min-height: 50px;
+  font-size: 16px;
+}
+
+/* ---------- Stops ---------- */
+
+.tw-stops {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(1320px, 100% - 40px);
+  margin: 0 auto;
+  padding-top: 16px;
+}
+
+.tw-stops > div {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tw-stops > div > button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 11px 6px 14px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  background: var(--soft);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.4s, color 0.4s, transform 0.3s var(--go);
+}
+
+.tw-stops > div > button:hover {
+  transform: translateY(-3px);
+}
+
+.tw-stops button > i:first-child {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--c);
+  color: var(--on);
+  transition: background-color 0.4s, color 0.4s;
+}
+
+.tw-stops b {
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.tw-stops > div > [aria-pressed="true"] {
+  background: var(--c);
+  color: var(--on);
+}
+
+.tw-stops > div > [aria-pressed="true"] > i:first-child {
+  background: #fff;
+  color: var(--ink);
+}
+
+.tw-timer {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--on);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.tw .wd-play {
+  border-radius: 50%;
+}
+
+.wd .tw :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .tw-stage {
+    transition: background-color 1.4s 0.2s, color 0.8s 0.4s;
+  }
+
+  .tw-sky.is-new {
+    animation: tw-dawn 1.3s 0.2s backwards;
+  }
+
+  .tw-clouds,
+  .tw-hills,
+  .tw-road,
+  .tw-street {
+    transition: transform var(--ride);
+  }
+
+  .tw-clouds img {
+    animation: tw-cloud calc(7s + var(--i) * 1.3s) calc(var(--i) * -2s) ease-in-out infinite alternate;
+  }
+
+  .tw-street p {
+    transition: opacity 0.3s, transform 0.6s var(--go);
+  }
+
+  .tw-street .is-on p {
+    transition-delay: 1.9s;
+  }
+
+  .is-seen .tw-van {
+    animation: tw-drive 1.9s ease-in-out both;
+  }
+
+  .is-seen .tw-van > div {
+    animation: tw-bump 0.24s ease-in-out 7 alternate;
+  }
+
+  .is-seen .tw-van img + img {
+    animation: tw-wheel 1.9s cubic-bezier(0.4, 0, 0.3, 1) both;
+  }
+
+  .tw-timer {
+    animation: hx-timer 7.5s linear forwards paused;
+  }
+
+  .is-seen .tw-timer {
+    animation-play-state: running;
+  }
+
+  .tw-box:has(.tw-cards:hover, .tw-cards :focus-visible) .tw-timer {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes tw-dawn {
+  from { opacity: 0; }
+}
+
+@keyframes tw-cloud {
+  from { translate: -14px 0; }
+  to { translate: 18px 6px; }
+}
+
+@keyframes tw-drive {
+  0% { translate: 0 0; rotate: 0deg; }
+  18% { rotate: -2.5deg; }
+  45% { translate: 34px 0; rotate: 0deg; }
+  86% { rotate: 2deg; }
+  100% { translate: 0 0; rotate: 0deg; }
+}
+
+@keyframes tw-wheel {
+  from { rotate: 0deg; }
+  to { rotate: 1440deg; }
+}
+
+@keyframes tw-bump {
+  to { translate: 0 -2px; }
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 1240px) {
+  .tw-street {
+    left: 70%;
+  }
+
+  .tw-card {
+    width: 330px;
+    padding: 20px;
+  }
+
+  .tw-stops b {
+    font-size: 13.5px;
+  }
+}
+
+/* The card stands under the street. */
+@media (max-width: 1000px) {
+  .wd .tw {
+    --stand-in: 1060px;
+  }
+
+  .tw-stage {
+    --step: 100vw;
+    --road: 84px;
+    height: auto;
+    overflow: clip;
+    background: var(--c);
+  }
+
+  .tw-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tw-head p {
+    max-width: 640px;
+  }
+
+  .tw-cards {
+    position: relative;
+    width: auto;
+    margin-top: calc(66vw + 130px);
+    padding: 0 20px 22px;
+  }
+
+  .tw-view {
+    bottom: 330px;
+  }
+
+  .tw-street {
+    left: 50%;
+  }
+
+  .tw-street img {
+    max-width: 88vw;
+    max-height: 60vw;
+  }
+
+  .tw-street p {
+    top: auto;
+    right: auto;
+    bottom: calc(100% + 5px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.6);
+  }
+
+  .tw-street .is-on p {
+    transform: translateX(-50%);
+  }
+
+  .tw-clouds img {
+    top: calc(270px + var(--y));
+    left: calc(var(--i) * 190px + 30px);
+    width: calc(64px + var(--z) * 0.7);
+  }
+
+  .tw-hills {
+    height: 110px;
+  }
+
+  .tw-van {
+    left: 8%;
+  }
+
+  .tw-card {
+    width: 100%;
+    min-height: 308px;
+  }
+
+  .tw-stops > div {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tw-stops > div > button {
+    flex: none;
+    width: 112px;
+  }
+}

@@ -443,165 +443,6 @@
   letter-spacing: -0.04em;
 }
 
-/* ---------- 5. Industries ---------- */
-
-.wd-strips {
-  position: relative;
-}
-
-.wd-strips > ul {
-  display: flex;
-  gap: 10px;
-  height: 486px;
-}
-
-.wd-strips > ul > li {
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-  overflow: hidden;
-  border-radius: 16px;
-  background: var(--ink);
-  transition: flex-grow 0.65s var(--go);
-}
-
-.wd-strips > ul > .is-on {
-  flex-grow: 7.4;
-}
-
-.wd-strips img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.55;
-  transition: opacity 0.5s, scale 0.9s var(--go);
-}
-
-.wd-strips .is-on img {
-  opacity: 1;
-  scale: 1.04;
-}
-
-.wd-strips button:not(.wd-play) {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 20px 0 24px;
-  border: 0;
-  background: none;
-  color: #fff;
-  font-size: 18px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-  cursor: pointer;
-}
-
-.wd-strips button:not(.wd-play) > svg {
-  width: 46px;
-  height: 46px;
-  padding: 12px;
-  border-radius: 12px;
-  background: var(--ink);
-}
-
-.wd-strips button > span {
-  white-space: nowrap;
-  writing-mode: vertical-rl;
-  rotate: 180deg;
-  transition: opacity 0.25s;
-}
-
-.wd-strips .is-on > button:not(.wd-play) {
-  align-items: flex-start;
-  padding-left: 20px;
-}
-
-.wd-strips .is-on > button:not(.wd-play) > svg {
-  background: var(--amber);
-  color: var(--ink);
-}
-
-.wd-strips .is-on > button > span {
-  opacity: 0;
-}
-
-.wd-strips button:focus-visible {
-  outline-offset: -5px;
-  outline-color: var(--amber);
-}
-
-.wd-strips__body {
-  position: absolute;
-  bottom: 20px;
-  left: 20px;
-  width: 350px;
-  padding: 24px 26px;
-  border-radius: 14px;
-  background: var(--ink);
-  color: var(--pale);
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s;
-}
-
-.is-on > .wd-strips__body {
-  visibility: visible;
-  opacity: 1;
-  transform: none;
-  transition: opacity 0.4s 0.3s, transform 0.5s 0.3s var(--go), visibility 0s;
-}
-
-.wd-strips__body h3 {
-  font-size: 24px;
-  color: #fff;
-}
-
-.wd-strips__body ul {
-  display: grid;
-  gap: 9px;
-  margin: 14px 0 18px;
-}
-
-.wd-strips__body li {
-  display: flex;
-  gap: 10px;
-  line-height: 1.35;
-}
-
-.wd-strips__body li svg {
-  flex: none;
-  margin-top: 3px;
-  color: #35e3a3;
-}
-
-.wd-strips__body a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 650;
-  color: var(--amber);
-}
-
-.wd-strips__body a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.wd-strips .wd-play {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  z-index: 2;
-  box-shadow: none;
-}
-
 /* ---------- 6. Live build ---------- */
 
 .wd-build {
@@ -2458,7 +2299,6 @@ a.wd-map__label:hover {
 
   /* Reading, pointing at or tabbing into the content stops the clock. */
   .wd-tabs:has(.wd-tabs__panels:hover, :focus-visible:not(.wd-play)) .wd-timer,
-  .wd-strips:has(.wd-strips__body:hover, :focus-visible:not(.wd-play)) .wd-timer,
   .wd-rail:has(ul:hover, :focus-visible:not(.wd-play)) .wd-timer {
     animation-play-state: paused;
   }
@@ -2652,46 +2492,6 @@ a.wd-map__label:hover {
 @media (max-width: 900px) {
   /* AI: inputs, chip, outputs from top to bottom. */
   /* Industries: stacked rows, one open. */
-  .wd-strips > ul {
-    flex-direction: column;
-    height: 940px;
-    gap: 8px;
-  }
-
-  .wd-strips button:not(.wd-play) {
-    flex-direction: row;
-    justify-content: flex-start;
-    gap: 14px;
-    padding: 0 14px;
-  }
-
-  .wd-strips button:not(.wd-play) > svg {
-    width: 44px;
-    height: 44px;
-  }
-
-  .wd-strips button > span {
-    writing-mode: horizontal-tb;
-    rotate: none;
-  }
-
-  .wd-strips .is-on > button:not(.wd-play) {
-    padding: 14px;
-  }
-
-  .wd-strips__body {
-    right: 14px;
-    bottom: 14px;
-    left: 14px;
-    width: auto;
-    padding: 20px;
-  }
-
-  .wd-strips .wd-play {
-    top: 14px;
-    right: 14px;
-  }
-
   /* Live build: heading, window, then the current step only. */
   .wd-build .container {
     display: flex;
@@ -3139,23 +2939,4 @@ a.wd-map__label:hover {
     display: none;
   }
 
-  .wd-strips > ul {
-    flex-wrap: wrap;
-    height: auto;
-  }
-
-  .wd-strips > ul > li {
-    flex: 1 1 400px;
-    height: 420px;
-  }
-
-  .wd-strips button {
-    display: none;
-  }
-
-  .wd-strips__body {
-    visibility: visible;
-    opacity: 1;
-    transform: none;
-  }
 }

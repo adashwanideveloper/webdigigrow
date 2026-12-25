@@ -7,6 +7,7 @@ import Automation from "@/components/home/Automation";
 import FirstPaint from "@/components/home/FirstPaint";
 import Hero from "@/components/home/Hero";
 import HomeMotion from "@/components/home/HomeMotion";
+import Industries from "@/components/home/Industries";
 import LiveBuild from "@/components/home/LiveBuild";
 import Rail from "@/components/home/Rail";
 import Services from "@/components/home/Services";
@@ -25,7 +26,6 @@ import {
   StorePhone,
   StoreScreen
 } from "@/components/home/Screens";
-import Strips from "@/components/home/Strips";
 import Tabs from "@/components/home/Tabs";
 import TechGrid from "@/components/home/TechGrid";
 import WorldMap from "@/components/home/WorldMap";
@@ -35,7 +35,7 @@ import JsonLd from "@/components/ui/JsonLd";
 import { blogPosts } from "@/data/blogPosts";
 import { business, googleMapsLink, whatsappLink } from "@/data/business";
 import { cities, cityPath } from "@/data/cities";
-import { buildOptions, challenges, chooseItems, costRows, delhiAreas, homeFaqs, industriesHome, products } from "@/data/home";
+import { buildOptions, challenges, chooseItems, costRows, delhiAreas, homeFaqs, products } from "@/data/home";
 import { INDIA_PATH, indiaCities, indiaCityPath } from "@/data/indiaCities";
 import { HUB_PATH, regionPath, regions } from "@/data/regions";
 import { tech, techGroups } from "@/data/tech";
@@ -122,23 +122,7 @@ export default function HomePage() {
       <Automation />
 
       {/* ---------- 5. Industries ---------- */}
-      <section className="wd-sec" id="industries">
-        <div className="container">
-          <Head
-            title={
-              <>
-                Websites, apps and software <em>for your industry</em>
-              </>
-            }
-          >
-            <p>
-              A steel trader, a dentist and a coaching centre need different things. We start from the questions your customers ask and
-              the work your team repeats.
-            </p>
-          </Head>
-          <Strips items={industriesHome} />
-        </div>
-      </section>
+      <Industries />
 
       {/* ---------- 6. Live build ---------- */}
       <LiveBuild />
