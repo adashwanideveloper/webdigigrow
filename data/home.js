@@ -220,12 +220,12 @@ export const challenges = [
 
 // "Live build": one project from a first message to enquiries.
 export const buildSteps = [
-  { name: "Brief", when: "Day 1", icon: "message", title: "You explain it in plain words", text: "A free call about your buyers and what the website has to do. We write it down and send it back.", log: "Call notes shared with you" },
-  { name: "Wireframe", when: "Week 1", icon: "layout", title: "We agree the structure", text: "Every page as simple boxes, so the order is right before anyone picks a colour.", log: "Wireframe version 2 approved" },
-  { name: "Design", when: "Week 2", icon: "palette", title: "You approve the look", text: "Your colours and photos, on phone and desktop. Changes are free at this stage.", log: "Home page design approved" },
-  { name: "Build", when: "Weeks 2 to 5", icon: "code", title: "You click through it every week", text: "A private preview link, updated weekly. Share it with your team and tell us what to fix.", log: "Preview link updated, week 3" },
-  { name: "Launch", when: "Launch week", icon: "rocket", title: "It goes live, ready for Google", text: "HTTPS, sitemap, Search Console and Analytics, all registered in your name.", log: "Website is live" },
-  { name: "Grow", when: "After launch", icon: "trendingUp", title: "Enquiries reach your phone", text: "Calls, forms and WhatsApp chats tracked by page, with the same team on support.", log: "3 new enquiries today" }
+  { name: "Brief", tone: "turquoise", when: "Day 1", icon: "message", title: "You explain it in plain words", text: "A free call about your buyers and what the website has to do. We write it down and send it back.", log: "Call notes shared with you" },
+  { name: "Wireframe", tone: "mint", when: "Week 1", icon: "layout", title: "We agree the structure", text: "Every page as simple boxes, so the order is right before anyone picks a colour.", log: "Wireframe version 2 approved" },
+  { name: "Design", tone: "pink", when: "Week 2", icon: "palette", title: "You approve the look", text: "Your colours and photos, on phone and desktop. Changes are free at this stage.", log: "Home page design approved" },
+  { name: "Build", tone: "orange", when: "Weeks 2 to 5", icon: "code", title: "You click through it every week", text: "A private preview link, updated weekly. Share it with your team and tell us what to fix.", log: "Preview link updated, week 3" },
+  { name: "Launch", tone: "violet", when: "Launch week", icon: "rocket", title: "It goes live, ready for Google", text: "HTTPS, sitemap, Search Console and Analytics, all registered in your name.", log: "Website is live" },
+  { name: "Grow", tone: "yellow", when: "After launch", icon: "trendingUp", title: "Enquiries reach your phone", text: "Calls, forms and WhatsApp chats tracked by page, with the same team on support.", log: "3 new enquiries today" }
 ];
 
 // Cost guide: honest drivers and timelines in weeks, no made-up prices.

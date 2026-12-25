@@ -12,7 +12,8 @@ The owner disliked the technology style too (dark blue, light blue, yellow, blue
 | 2 | "Website and application development services in Delhi" | Done, live since 25 December (Step 44) |
 | 3 | "AI and WhatsApp automation that does the busywork" | Done, live since 25 December (Step 45) |
 | 4 | "Websites, apps and software for your industry" | Done, live since 25 December (Step 46) |
-| 5 | "Watch your idea turn into a live website" | Next, still in the old style |
+| 5 | "Watch your idea turn into a live website" | Done, live since 25 December (Step 47) |
+| 6 | "CRM, apps and dashboards" (products) | Next, still in the old style |
 | after | The other home sections, footer, then inner pages, share image, PDF brochure | Old style |
 
 - **What the owner said:** the first version of step 1 (graphite, white, one vermilion accent, a calm studio photo) was "30 percent" good. They like the red and want everything bright and shining like oil pastel, high contrast, more realistic, with unique, logical, animated sections, and a logo with a less simple font.
@@ -27,8 +28,10 @@ The owner disliked the technology style too (dark blue, light blue, yellow, blue
 - **Services, the colour shelf:** nine services as bright book spines, one always open (`Services.jsx`, `ServiceShelf.jsx`, `ServiceScreens.jsx`, `styles/services.css`, photos in `public/assets/img/home/services/`). It moves on every 8 seconds on wide screens only; below 1100px the books lie on top of each other and open on a tap. Service colours: web red, app pink, store marigold, CRM turquoise, software orange, dashboards violet, AI lime, SEO green, branding mint. Photos: glossy objects on round podiums before arches, all in the service's colour.
 - **AI, the busywork machine:** one photograph of a machine on a conveyor belt (`Automation.jsx`, `BusyworkMachine.jsx`, `styles/automation.css`, pictures in `public/assets/img/home/machine/`). Things ride in on the left, the screen with eyes says what it does, results come out on the right. Four jobs of 8 seconds each (`aiJobs` in `data/home.js`); the cards below hold all the words. Everything is placed in per cent of the photo; the gears are a second cut-out in front of the belt.
 - **Industries, the miniature town:** one street with eight photographed model buildings (`Industries.jsx`, `Town.jsx`, `styles/town.css`, pictures in `public/assets/img/home/town/`). Clouds, hills, street and road slide by different distances, a van with turning wheels drives along, the sky takes the colour of the stop, a card holds the words (`industriesHome` in `data/home.js`). Models were photographed on magenta and cut out; new ones must be seen straight from the front and contain nothing pink.
+- **Build stage:** a photographed monitor stays in place while the visitor scrolls through six steps (`LiveBuild.jsx`, `styles/build.css`, pictures in `public/assets/img/home/build/`). The website of "XYZ Cakes" grows on its screen from chat to first orders, glossy things pop up around it, a rocket takes off at launch, the wall changes colour (`tone` in `buildSteps`). `ScrollScenes.jsx` writes the step. Without motion all steps are listed beside the finished website.
 - **Photographs:** glossy, vivid advertising look, sharp from front to back. No people or hands, nothing empty or blurred, no invented lettering or brands. Give a changed photo a new file name, or Next.js keeps showing the old one.
 - **Names on screens:** placeholders only (XYZ, ABC, PQR, LMN), never real-sounding ones.
+- **If a deploy fails:** the live site keeps running the previous version. Check https://api.github.com/repos/userAshwani/webdigigrow/actions/runs, build a clean copy, and if that works run the deploy again with an empty commit (happened with Step 46).
 - **Also asked for:** no border on one side of a box, and no line in the footer saying that photographs are AI-generated (remove it in the footer step).
 - **Files:** `components/home/Hero.jsx`, `HeroStage.jsx`, `HeroScreens.jsx`, `styles/hero.css`, `data/banners.js`, `lib/festivals.js`, `public/assets/img/home/hero/`.
 
