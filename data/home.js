@@ -249,12 +249,12 @@ export const costRows = [
 
 // "How to choose the best website and application development company".
 export const chooseItems = [
-  ["fileText", "Do they give a fixed, written quote?", "Yes. Scope, timeline and one price in writing before any work starts. New ideas are quoted separately, never added quietly."],
-  ["calendar", "Can you see progress while they build?", "Every week you get a preview link to click through, so problems are caught in days, not at launch."],
-  ["key", "Who owns the code, domain and accounts?", "You do, from day one. Domain, hosting, source code and store accounts are registered in your name."],
-  ["gauge", "Will it be fast and ready for Google?", "Mobile-first design, Core Web Vitals, clean structure and SEO basics are part of every build."],
-  ["headphones", "What happens after launch?", "Fixes, updates and new features come from the same team, usually with a reply the same working day."],
-  ["star", "What do their clients say?", "Check genuine reviews, not just a portfolio. We are rated 5.0 on Google by our clients."]
+  { key: "contract", tab: "Fixed quote", tone: "red", q: "Do they give a fixed, written quote?", a: "Yes. Scope, timeline and one price in writing before any work starts. New ideas are quoted separately, never added quietly." },
+  { key: "calendar", tab: "Weekly progress", tone: "yellow", q: "Can you see progress while they build?", a: "Every week you get a preview link to click through, so problems are caught in days, not at launch." },
+  { key: "key", tab: "Who owns it", tone: "turquoise", q: "Who owns the code, domain and accounts?", a: "You do, from day one. Domain, hosting, source code and store accounts are registered in your name." },
+  { key: "speed", tab: "Speed and Google", tone: "lime", q: "Will it be fast and ready for Google?", a: "Mobile-first design, Core Web Vitals, clean structure and SEO basics are part of every build." },
+  { key: "phones", tab: "Help after launch", tone: "orange", q: "What happens after launch?", a: "Fixes, updates and new features come from the same team, usually with a reply the same working day." },
+  { key: "star", tab: "Client reviews", tone: "pink", q: "What do their clients say?", a: "Check genuine reviews, not just a portfolio. We are rated 5.0 on Google by our clients." }
 ];
 
 // Delhi areas, grouped the way people describe the city.

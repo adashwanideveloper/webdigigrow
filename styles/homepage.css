@@ -183,12 +183,6 @@
   outline-color: var(--amber);
 }
 
-.wd-stars {
-  display: inline-flex;
-  gap: 2px;
-  color: var(--amber);
-}
-
 /* Pause and play. */
 .wd-play {
   display: grid;
@@ -223,113 +217,6 @@
   place-items: center;
   font-weight: 800;
   letter-spacing: -0.04em;
-}
-
-/* ---------- 11. How to choose ---------- */
-
-.wd-choose {
-  display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 2fr);
-  gap: 20px;
-}
-
-.wd-choose__photo {
-  position: relative;
-  min-height: 420px;
-  overflow: hidden;
-  border-radius: 18px;
-}
-
-.wd-choose__photo img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 26% 50%;
-}
-
-.wd-choose__photo a {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  left: 16px;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 18px 22px;
-  border-radius: 14px;
-  background: #fff;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.wd-choose__photo a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.wd-choose__photo strong {
-  font-size: 54px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.05em;
-}
-
-.wd-choose__photo a > span {
-  display: grid;
-  gap: 5px;
-}
-
-.wd-choose__photo .wd-stars {
-  color: #f0a000;
-}
-
-.wd-choose > ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.wd-choose > ul > li {
-  position: relative;
-  padding: 24px 26px 26px 86px;
-  border-radius: 18px;
-  background: var(--soft);
-  transition: background-color 0.3s, color 0.3s;
-}
-
-.wd-choose > ul > li > i {
-  position: absolute;
-  top: 24px;
-  left: 24px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--blue);
-  color: #fff;
-  transition: background-color 0.3s, color 0.3s;
-}
-
-.wd-choose h3 {
-  padding-bottom: 9px;
-  transition: color 0.3s;
-}
-
-.wd-choose > ul > li:hover {
-  background: var(--ink);
-  color: var(--pale);
-}
-
-.wd-choose > ul > li:hover h3 {
-  color: #fff;
-}
-
-.wd-choose > ul > li:hover > i {
-  background: var(--amber);
-  color: var(--ink);
 }
 
 /* ---------- 12. Cost and time ---------- */
@@ -1114,16 +1001,10 @@ a.wd-map__label:hover {
     max-width: 680px;
   }
 
-  .wd-choose,
   .wd-cost,
   .wd-faq,
   .wd-contact .container {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .wd-choose__photo {
-    min-height: 0;
-    height: 380px;
   }
 
   .wd-plan ul {
@@ -1215,22 +1096,8 @@ a.wd-map__label:hover {
     font-size: 15px;
   }
 
-  .wd-choose > ul,
   .wd-plan ul {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .wd-choose__photo {
-    height: 320px;
-  }
-
-  .wd-choose > ul > li {
-    padding: 20px 20px 22px 76px;
-  }
-
-  .wd-choose > ul > li > i {
-    top: 20px;
-    left: 18px;
   }
 
   /* Each project becomes a card. */

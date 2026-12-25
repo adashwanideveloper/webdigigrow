@@ -3,6 +3,7 @@ import Link from "next/link";
 import "@/styles/homepage.css";
 import EnquiryForm from "@/components/common/EnquiryForm";
 import Automation from "@/components/home/Automation";
+import Choose from "@/components/home/Choose";
 import FirstPaint from "@/components/home/FirstPaint";
 import FirstStep from "@/components/home/FirstStep";
 import Hero from "@/components/home/Hero";
@@ -18,9 +19,9 @@ import EnquiryFields from "@/components/site/EnquiryFields";
 import Icon from "@/components/ui/Icon";
 import JsonLd from "@/components/ui/JsonLd";
 import { blogPosts } from "@/data/blogPosts";
-import { business, googleMapsLink, whatsappLink } from "@/data/business";
+import { business, whatsappLink } from "@/data/business";
 import { cities, cityPath } from "@/data/cities";
-import { buildOptions, chooseItems, costRows, delhiAreas, homeFaqs } from "@/data/home";
+import { buildOptions, costRows, delhiAreas, homeFaqs } from "@/data/home";
 import { INDIA_PATH, indiaCities, indiaCityPath } from "@/data/indiaCities";
 import { HUB_PATH, regionPath, regions } from "@/data/regions";
 
@@ -51,16 +52,6 @@ function Head({ title, long = false, children }) {
       <h2>{title}</h2>
       <div>{children}</div>
     </div>
-  );
-}
-
-function Stars({ size = 16 }) {
-  return (
-    <span className="wd-stars" aria-hidden="true">
-      {[0, 1, 2, 3, 4].map((i) => (
-        <Icon key={i} name="star" size={size} style={{ "--i": i }} />
-      ))}
-    </span>
   );
 }
 
@@ -107,43 +98,7 @@ export default function HomePage() {
       <FirstStep />
 
       {/* ---------- 11. How to choose ---------- */}
-      <section className="wd-sec" id="how-to-choose">
-        <div className="container">
-          <Head
-            long
-            title={
-              <>
-                How to choose the <em>best website and application development company in Delhi</em>
-              </>
-            }
-          >
-            <p>Every agency says it is the best. Ask any of them these six questions, us included. Here are our answers.</p>
-          </Head>
-          <div className="wd-choose">
-            <div className="wd-choose__photo" data-reveal="left">
-              <Image src={`${PHOTO}/meeting.webp`} alt="A client and a project lead going over page sketches at a desk" width={1024} height={768} sizes="(max-width: 1080px) 92vw, 980px" />
-              <a href={googleMapsLink()} target="_blank" rel="noopener noreferrer">
-                <strong>{business.googleRating.toFixed(1)}</strong>
-                <span>
-                  <Stars size={20} />
-                  Read our Google reviews
-                </span>
-              </a>
-            </div>
-            <ul>
-              {chooseItems.map(([icon, q, a], i) => (
-                <li key={q} data-reveal style={{ "--delay": `${(i % 2) * 90}ms` }}>
-                  <i>
-                    <Icon name={icon} size={21} />
-                  </i>
-                  <h3>{q}</h3>
-                  <p>{a}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+      <Choose />
 
       {/* ---------- 12. Cost and time ---------- */}
       <section className="wd-sec is-soft" id="cost">
