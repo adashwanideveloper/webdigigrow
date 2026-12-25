@@ -4,6 +4,7 @@ import "@/styles/homepage.css";
 import EnquiryForm from "@/components/common/EnquiryForm";
 import Automation from "@/components/home/Automation";
 import FirstPaint from "@/components/home/FirstPaint";
+import FirstStep from "@/components/home/FirstStep";
 import Hero from "@/components/home/Hero";
 import HomeMotion from "@/components/home/HomeMotion";
 import Industries from "@/components/home/Industries";
@@ -63,14 +64,6 @@ function Stars({ size = 16 }) {
   );
 }
 
-function WhatsApp({ children = "WhatsApp us" }) {
-  return (
-    <a className="wd-btn is-line" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-      <Icon name="whatsapp" size={20} /> {children}
-    </a>
-  );
-}
-
 function Go({ href, children }) {
   return (
     <Link href={href} className="wd-go">
@@ -111,35 +104,7 @@ export default function HomePage() {
       <Technology />
 
       {/* ---------- 10. Banner ---------- */}
-      <section className="wd-ask" data-live>
-        <div className="container">
-          <div data-reveal>
-            <h2>Not sure what to build first? Tell us the problem.</h2>
-            <p>
-              Describe what slows you down or where customers drop off. We reply with the simplest thing that fixes it, what it costs and
-              how long it takes.
-            </p>
-            <div className="wd-actions">
-              <a className="wd-btn is-ink-fill" href={`tel:${business.phone}`}>
-                <Icon name="phone" size={19} /> {business.phoneDisplay}
-              </a>
-              <WhatsApp>Chat on WhatsApp</WhatsApp>
-            </div>
-          </div>
-          <div className="wd-ask__art" aria-hidden="true">
-            <Image src={`${PHOTO}/cta-person.webp`} alt="" width={688} height={969} sizes="(max-width: 700px) 70vw, 380px" />
-            {[
-              ["phone", "Free first call"],
-              ["fileText", "Plan in writing"],
-              ["shield", "No obligation"]
-            ].map(([icon, t], i) => (
-              <span key={t} style={{ "--i": i }}>
-                <Icon name={icon} size={18} /> {t}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FirstStep />
 
       {/* ---------- 11. How to choose ---------- */}
       <section className="wd-sec" id="how-to-choose">

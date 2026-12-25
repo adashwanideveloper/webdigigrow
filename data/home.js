@@ -209,6 +209,16 @@ export const products = [
   { key: "flow", tone: "green", icon: "whatsapp", name: "WhatsApp automation", title: "Replies in seconds, handed over when it matters", text: "Flows on the official WhatsApp Business API answer, book and remind. Anything unusual goes to a person, with the full chat.", points: ["Chatbot flows", "Shared team inbox", "Order and payment updates", "Every chat in your CRM"], href: "/whatsapp-business-api-automation", cta: "See WhatsApp automation" }
 ];
 
+// The signpost: five ways to start. say is an example problem, words are
+// what the visitor may type to be pointed that way.
+export const firstSteps = [
+  { key: "website", sign: "Website", tone: "red", say: "People visit my website, but nobody calls.", title: "Start with your website", text: "A clear offer with one-tap Call and WhatsApp, built to be found on Google.", href: "/website-development", cta: "Website development", words: ["website", "site", "google", "seo", "visit", "rank", "enquir", "traffic", "landing", "domain"] },
+  { key: "store", sign: "Online store", tone: "orange", say: "I want to sell my products all over India.", title: "Start with an online store", text: "Products, UPI and card payments, and shipping in one place you can run yourself.", href: "/ecommerce-website-development", cta: "Online store development", words: ["sell", "shop", "store", "product", "cart", "cod", "ecommerce", "catalog", "shopify", "courier"] },
+  { key: "app", sign: "Mobile app", tone: "pink", say: "My customers want to book from their phones.", title: "Start with a mobile app", text: "A first version for Android and iPhone with only the screens your customers need.", href: "/app-development", cta: "Mobile app development", words: ["app ", "apps", "android", "iphone", "ios", "play store", "mobile", "book ", "booking", "notification"] },
+  { key: "crm", sign: "CRM software", tone: "turquoise", say: "Leads come from five places and get lost.", title: "Start with a simple CRM", text: "Leads, quotes, bills and follow-ups in one place, with a reminder before anything is missed.", href: "/crm-development", cta: "CRM development", words: ["lead", "crm", "follow", "sales team", "stock", "bill", "invoice", "excel", "tally", "register", "staff", "report", "inventory", "software"] },
+  { key: "bot", sign: "WhatsApp bot", tone: "green", say: "We answer the same questions all day.", title: "Start with WhatsApp automation", text: "Prices, timings and order status answered at once, and the rest passed to your team.", href: "/whatsapp-business-api-automation", cta: "WhatsApp automation", words: ["whatsapp", "question", "answer", "repl", "chat", "repeat", "message", "bot ", "same", "ask"] }
+];
+
 // Problem and fix cards.
 export const challenges = [
   { key: "bucket", tones: ["yellow", "turquoise"], problem: "Visitors come, enquiries don't", pain: "People open the site, scroll once and leave without calling.", fix: "A clear offer and one-tap Call and WhatsApp on every screen, with tracking that shows which page brings business.", href: "/website-development", cta: "Website development" },

@@ -1,0 +1,466 @@
+/* ==========================================================================
+   "Not sure what to build first?" on the home page (components/home/
+   FirstStep.jsx, Signpost.jsx). fs-. One photographed white arrow in five
+   colours hangs on a photographed pole; the lettering is live text.
+   ========================================================================== */
+
+.fs {
+  --ink: #17181d;
+  --text: #45474f;
+  --go: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --b: #17181d;
+  --bt: #fff;
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  background: #ffc800 url("/assets/img/home/signpost/wall.webp") 50% 0 / cover;
+  color: var(--ink);
+  font-family: var(--font-brand), system-ui, "Segoe UI", sans-serif;
+}
+
+/* A glossy floor for the signpost to stand on. */
+.fs::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: var(--floor);
+  background:
+    radial-gradient(46% 120% at 76% 0, rgb(255 255 255 / 0.55), transparent 70%),
+    linear-gradient(#ffe066, #ffc400 45%, #f2ae00);
+}
+
+.fs i {
+  font-style: normal;
+}
+
+.wd.is-fresh .fs {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--stand-in);
+}
+
+.wd .fs {
+  --floor: 128px;
+  --stand-in: 690px;
+}
+
+.fs-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 20px 56px;
+  align-items: center;
+  width: min(1280px, 100% - 40px);
+  min-height: clamp(560px, 100svh - 124px, 700px);
+  margin: 0 auto;
+  padding: 30px 0 12px;
+}
+
+.wd .fs h2 {
+  max-width: 660px;
+  font-size: clamp(31px, 3.4vw, 52px);
+  line-height: 1.03;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+  color: inherit;
+}
+
+.fs-lead {
+  max-width: 620px;
+  padding: 12px 0 20px;
+  font-size: 17px;
+  font-weight: 550;
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+
+/* ---------- The message ---------- */
+
+.fs-card {
+  position: relative;
+  max-width: 640px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 22px 40px rgb(140 92 0 / 0.34), inset 0 -3px 0 rgb(0 0 0 / 0.06);
+}
+
+.fs-card label {
+  display: block;
+  padding: 16px 24px 0;
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.fs-card textarea {
+  display: block;
+  width: 100%;
+  min-height: 78px;
+  padding: 5px 24px 14px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 23px;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  resize: none;
+}
+
+.wd .fs-card textarea:focus-visible {
+  outline: 0;
+  box-shadow: none;
+}
+
+.fs-card:has(textarea:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.fs-card textarea::placeholder {
+  color: #5b5d66;
+  opacity: 1;
+}
+
+.fs-timer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #e81818;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.fs-steps {
+  display: grid;
+}
+
+.fs-steps > div {
+  display: flex;
+  grid-area: 1 / 1;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 18px 16px 24px;
+  background: var(--c);
+  color: var(--on);
+  visibility: hidden;
+  opacity: 0;
+}
+
+.fs-steps > .is-on {
+  visibility: visible;
+  opacity: 1;
+}
+
+.fs-steps > div > span {
+  flex: 1;
+}
+
+.wd .fs h3,
+.fs-steps b {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: inherit;
+}
+
+.fs-steps p {
+  padding-top: 3px;
+  font-size: 15.5px;
+  font-weight: 550;
+  line-height: 1.38;
+}
+
+.fs-steps a {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  transition: transform 0.25s var(--go);
+}
+
+.fs-steps a:hover {
+  transform: translateX(4px);
+}
+
+.fs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.fs .fs-call {
+  border-color: #1a73e8;
+  background: #1a73e8;
+  color: #fff;
+}
+
+.fs .wd-play {
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+.fs-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 30px;
+  width: min(1280px, 100% - 40px);
+  margin: 0 auto;
+  padding: 0 0 26px;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.fs-points li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.fs-points svg {
+  width: 23px;
+  height: 23px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ---------- The signpost: everything in parts of its height ---------- */
+
+.fs-scene {
+  --h: clamp(520px, 100svh - 130px, 660px);
+  position: relative;
+  align-self: end;
+  justify-self: center;
+  width: calc(var(--h) * 0.92);
+  height: var(--h);
+  margin-bottom: -34px;
+}
+
+.fs-scene > img {
+  position: absolute;
+  height: auto;
+}
+
+.fs .fs-pole {
+  bottom: 0;
+  left: 50%;
+  width: auto;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+.fs-scene::before {
+  content: "";
+  position: absolute;
+  inset: auto -4% -3%;
+  height: 13%;
+  background: radial-gradient(closest-side, rgb(110 66 0 / 0.55), transparent);
+}
+
+.fs-prop.is-blocks { bottom: -2%; left: -9%; width: 25%; }
+.fs-prop.is-rocket { right: 1%; bottom: -1%; width: 27%; }
+
+.fs-signs {
+  position: absolute;
+  inset: 11% 0 auto;
+  perspective: 1100px;
+}
+
+.fs-signs button {
+  position: relative;
+  display: block;
+  width: 50%;
+  margin: 0 0 calc(var(--h) * -0.034) 41.5%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--on);
+  font: inherit;
+  cursor: pointer;
+  transform: rotateY(-13deg);
+  transform-origin: 17% 50%;
+  filter: drop-shadow(0 9px 8px rgb(110 66 0 / 0.4));
+}
+
+.fs-signs .is-left {
+  margin-left: 8.5%;
+  transform: rotateY(13deg);
+  transform-origin: 83% 50%;
+}
+
+.fs-signs img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fs-signs .is-left img {
+  scale: -1 1;
+}
+
+.fs-signs b {
+  position: absolute;
+  inset: 0 11% 1% 23%;
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--h) * 0.0385);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.fs-signs .is-left b {
+  inset: 0 23% 1% 11%;
+}
+
+.fs-signs [aria-pressed="true"] {
+  z-index: 2;
+  scale: 1.14;
+  filter: brightness(1.06) drop-shadow(0 18px 14px rgb(110 66 0 / 0.55));
+}
+
+.fs-signs button:not([aria-pressed="true"]):hover {
+  scale: 1.05;
+}
+
+.wd .fs :is(a, button):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .fs-signs button {
+    transition: scale 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), filter 0.3s;
+  }
+
+  /* The chosen sign swings round and settles. */
+  .is-seen .fs-signs [aria-pressed="true"] {
+    animation: fs-swing 1.1s var(--go);
+  }
+
+  .is-seen .fs-signs .is-left[aria-pressed="true"] {
+    animation-name: fs-swing-left;
+  }
+
+  .fs-steps > div {
+    transition: opacity 0.25s, visibility 0s 0.25s;
+  }
+
+  .fs-steps > .is-on {
+    transition: opacity 0.25s;
+  }
+
+  .fs-timer {
+    animation: hx-timer 5.5s linear forwards paused;
+  }
+
+  .is-seen .fs-timer {
+    animation-play-state: running;
+  }
+
+  .fs-box:has(.fs-card:hover, .fs-card :focus-visible) .fs-timer {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes fs-swing {
+  0% { transform: rotateY(-88deg); }
+  45% { transform: rotateY(14deg); }
+  72% { transform: rotateY(-22deg); }
+}
+
+@keyframes fs-swing-left {
+  0% { transform: rotateY(88deg); }
+  45% { transform: rotateY(-14deg); }
+  72% { transform: rotateY(22deg); }
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 1240px) {
+  .fs-box {
+    gap: 20px 30px;
+  }
+
+  .fs-scene {
+    width: calc(var(--h) * 0.8);
+  }
+}
+
+/* Words first, the signpost below them. */
+@media (max-width: 1000px) {
+  .wd .fs {
+    --floor: 190px;
+    --stand-in: 1150px;
+  }
+
+  .fs-box {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 48px;
+  }
+
+  .fs-scene {
+    --h: min(540px, 116vw);
+    width: min(calc(var(--h) * 0.92), 100%);
+    margin: 14px 0 0;
+  }
+
+  .fs-prop.is-blocks {
+    left: 0;
+    width: 22%;
+  }
+
+  .fs-points {
+    justify-content: center;
+    padding: 34px 0 30px;
+  }
+
+  .fs-card {
+    max-width: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .fs-box,
+  .fs-points {
+    width: calc(100% - 28px);
+  }
+
+  .fs-card label {
+    padding-inline: 18px;
+  }
+
+  .fs-card textarea {
+    padding-inline: 18px;
+    font-size: 21px;
+  }
+
+  .fs-steps > div {
+    padding: 14px 14px 15px 18px;
+    gap: 12px;
+  }
+
+  .fs-actions .hx-btn {
+    flex: 1 1 100%;
+  }
+
+  .fs-actions .wd-play {
+    display: none;
+  }
+}
