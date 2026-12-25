@@ -1,0 +1,394 @@
+/* ==========================================================================
+   Questions on the home page (components/home/Faqs.jsx, GumballMachine.jsx).
+   fq-. Sizes inside the machine are parts of its width, --m.
+   ========================================================================== */
+
+.fq {
+  --ink: #17181d;
+  --go: cubic-bezier(0.2, 0.7, 0.2, 1);
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  background: #14dbe4 url("/assets/img/home/faqs/wall.webp") 50% 0 / cover;
+  color: var(--ink);
+  font-family: var(--font-brand), system-ui, "Segoe UI", sans-serif;
+}
+
+/* A glossy floor for the machine. */
+.fq::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 118px;
+  background:
+    radial-gradient(40% 130% at 38% 0, rgb(255 255 255 / 0.6), transparent 70%),
+    linear-gradient(#7df0f5, #1bd3dc 55%, #0fbac3);
+}
+
+.fq i {
+  font-style: normal;
+}
+
+.wd.is-fresh .fq {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--stand-in);
+}
+
+.wd .fq {
+  --stand-in: 690px;
+}
+
+.fq-box {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) auto minmax(0, 1.75fr);
+  gap: 24px 30px;
+  width: min(1280px, 100% - 40px);
+  min-height: clamp(664px, 100svh - 62px, 760px);
+  margin: 0 auto;
+  padding: 18px 0 20px;
+}
+
+.fq-words {
+  align-self: center;
+}
+
+.wd .fq h2 {
+  font-size: clamp(30px, 2.9vw, 44px);
+  line-height: 1.04;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+  color: inherit;
+}
+
+.fq-words > p {
+  padding: 13px 0 20px;
+  font-size: 17px;
+  font-weight: 550;
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+
+.fq-ask {
+  display: grid;
+  justify-items: start;
+  gap: 11px;
+}
+
+.fq-ask .hx-btn {
+  min-width: 232px;
+}
+
+.fq .fq-call {
+  border-color: #1a73e8;
+  background: #1a73e8;
+  color: #fff;
+}
+
+.fq .fq-hours {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 0 0;
+  font-size: 15.5px;
+  font-weight: 650;
+}
+
+/* ---------- Machine ---------- */
+
+.fq-machine {
+  --m: 318px;
+  --kx: 42.23%;
+  --ky: 61.58%;
+  --kw: 17.20%;
+  --cx: 41.33%;
+  --cy: 17.26%;
+  position: relative;
+  align-self: end;
+  width: var(--m);
+}
+
+.fq-machine::before {
+  content: "";
+  position: absolute;
+  inset: auto -6% -2.5%;
+  height: 9%;
+  background: radial-gradient(closest-side, rgb(0 70 80 / 0.6), transparent);
+}
+
+.fq-machine img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fq .fq-machine .fq-knob {
+  position: absolute;
+  top: var(--ky);
+  left: var(--kx);
+  width: var(--kw);
+}
+
+.fq .fq-machine .fq-ball {
+  position: absolute;
+  bottom: -1.5%;
+  left: 84%;
+  z-index: 2;
+  width: 19%;
+  filter: drop-shadow(0 7px 5px rgb(0 60 70 / 0.5));
+}
+
+/* ---------- Questions ---------- */
+
+.fq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-self: center;
+  interpolate-size: allow-keywords;
+}
+
+.fq-list details {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 10px rgb(0 90 100 / 0.2), inset 0 -2px 0 rgb(0 0 0 / 0.07);
+}
+
+.fq-list details[open] {
+  background: var(--c);
+  color: var(--on);
+}
+
+.fq-list summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 43px;
+  padding: 5px 16px 5px 11px;
+  font-size: 16.5px;
+  font-weight: 650;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  list-style: none;
+  cursor: pointer;
+}
+
+.fq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.fq-list summary span {
+  flex: 1;
+}
+
+.fq-list summary img {
+  flex: none;
+  width: 31px;
+  height: 31px;
+  filter: drop-shadow(0 3px 2px rgb(0 0 0 / 0.28));
+}
+
+.fq-list summary svg {
+  flex: none;
+  transition: rotate 0.3s var(--go);
+}
+
+.fq-list [open] summary {
+  padding-top: 11px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.fq-list [open] summary svg {
+  rotate: 135deg;
+}
+
+.fq-list details:not([open]) summary:hover {
+  background: #e9fdfe;
+}
+
+.fq-list details > p {
+  padding: 0 24px 14px 54px;
+  font-size: 16px;
+  font-weight: 550;
+  line-height: 1.43;
+  text-wrap: pretty;
+}
+
+.fq-timer {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--on);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* Hours and the pause button. */
+.fq .wd-play {
+  margin-left: 8px;
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+.wd .fq :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.wd .fq summary:focus-visible {
+  border-radius: 14px;
+  outline-offset: -4px;
+  box-shadow: none;
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .fq-knob {
+    transition: rotate 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .is-seen .fq-machine > img:first-child {
+    animation: fq-shake-0 0.55s;
+  }
+
+  .is-seen .fq-machine.is-turn-1 > img:first-child {
+    animation-name: fq-shake-1;
+  }
+
+  .is-seen .fq-ball {
+    animation: fq-drop 1.25s 0.2s backwards;
+  }
+
+  .fq-list details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.4s var(--go), content-visibility 0.4s allow-discrete;
+  }
+
+  .fq-list details[open]::details-content {
+    height: auto;
+  }
+
+  .is-seen .fq-list [open] summary img {
+    animation: hx-pop 0.5s 0.85s var(--go) backwards;
+  }
+}
+
+@media (max-width: 1000px) {
+  .fq .wd-play {
+    display: none;
+  }
+}
+
+/* It moves on by itself only where nothing can jump under a thumb. */
+@media (min-width: 1001px) {
+  /* The page must not move when an answer above closes. */
+  .fq-list {
+    overflow-anchor: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 1001px) {
+  .fq-timer {
+    animation: hx-timer 8s linear forwards paused;
+  }
+
+  .is-seen .fq-timer {
+    animation-play-state: running;
+  }
+
+  .fq-box:has(.fq-list:hover, .fq-list :focus-visible) .fq-timer {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes fq-shake-0 {
+  20%, 60% { transform: rotate(-1.1deg); }
+  40%, 80% { transform: rotate(1.1deg); }
+}
+
+@keyframes fq-shake-1 {
+  20%, 60% { transform: rotate(-1.1deg); }
+  40%, 80% { transform: rotate(1.1deg); }
+}
+
+/* Out of the chute, two bounces, then a roll to the right. */
+@keyframes fq-drop {
+  0% { left: var(--cx); bottom: var(--cy); rotate: 0deg; scale: 0.5; opacity: 0; animation-timing-function: ease-out; }
+  12% { left: var(--cx); bottom: var(--cy); rotate: 30deg; scale: 0.9; opacity: 1; animation-timing-function: ease-in; }
+  32% { bottom: -1.5%; scale: 1; animation-timing-function: ease-out; }
+  46% { bottom: 6%; animation-timing-function: ease-in; }
+  60% { bottom: -1.5%; animation-timing-function: ease-out; }
+  67% { bottom: 1%; animation-timing-function: ease-in; }
+  74% { bottom: -1.5%; animation-timing-function: ease-out; }
+  100% { left: 84%; bottom: -1.5%; rotate: 400deg; }
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 1240px) {
+  .fq-box {
+    grid-template-columns: 250px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .fq-words {
+    grid-column: 1 / -1;
+  }
+
+  .fq-machine {
+    --m: 250px;
+  }
+
+  .fq-ask {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .wd .fq {
+    --stand-in: 960px;
+  }
+}
+
+@media (max-width: 800px) {
+  .fq-box {
+    grid-template-columns: minmax(0, 1fr);
+    width: calc(100% - 28px);
+    padding: 46px 0 40px;
+  }
+
+  .fq-machine {
+    --m: 200px;
+    justify-self: center;
+    margin-bottom: 12px;
+  }
+
+  .fq-ask .hx-btn {
+    flex: 1 1 100%;
+  }
+
+  .fq::before {
+    display: none;
+  }
+
+  .fq-list summary {
+    min-height: 54px;
+  }
+
+  .fq-list details > p {
+    padding: 0 18px 18px 20px;
+  }
+
+  .wd .fq {
+    --stand-in: 1500px;
+  }
+}

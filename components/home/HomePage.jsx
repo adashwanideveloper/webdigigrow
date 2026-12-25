@@ -4,6 +4,7 @@ import EnquiryForm from "@/components/common/EnquiryForm";
 import Automation from "@/components/home/Automation";
 import Choose from "@/components/home/Choose";
 import Cost from "@/components/home/Cost";
+import Faqs from "@/components/home/Faqs";
 import FirstPaint from "@/components/home/FirstPaint";
 import FirstStep from "@/components/home/FirstStep";
 import Guides from "@/components/home/Guides";
@@ -18,9 +19,7 @@ import Systems from "@/components/home/Systems";
 import Technology from "@/components/home/Technology";
 import EnquiryFields from "@/components/site/EnquiryFields";
 import Icon from "@/components/ui/Icon";
-import JsonLd from "@/components/ui/JsonLd";
 import { business, whatsappLink } from "@/data/business";
-import { homeFaqs } from "@/data/home";
 
 // The home page. Text and links: data/home.js. Styles: styles/homepage.css
 // (wd-).
@@ -28,25 +27,6 @@ import { homeFaqs } from "@/data/home";
 // imported above; everything is readable without any of them.
 
 const PHOTO = "/assets/img/home/tech";
-
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: homeFaqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } }))
-};
-
-/* ---------- Small shared pieces ---------- */
-
-function Head({ title, long = false, children }) {
-  return (
-    <div className={`wd-head${long ? " is-long" : ""}`} data-reveal>
-      <h2>{title}</h2>
-      <div>{children}</div>
-    </div>
-  );
-}
-
-/* ---------- Page ---------- */
 
 export default function HomePage() {
   return (
@@ -93,44 +73,7 @@ export default function HomePage() {
       <Guides />
 
       {/* ---------- 15. Questions ---------- */}
-      <section className="wd-sec is-soft" id="faqs">
-        <JsonLd data={faqSchema} />
-        <div className="container">
-          <Head
-            title={
-              <>
-                Questions about <em>website and app development</em>
-              </>
-            }
-          >
-            <p>Can&apos;t find yours? Ask on a call or WhatsApp. We usually reply the same working day.</p>
-          </Head>
-          <div className="wd-faq">
-            <div className="wd-faq__photo" data-reveal="left">
-              <Image src={`${PHOTO}/support.webp`} alt="A support specialist with a headset answering a client at a desk" width={1024} height={768} sizes="(max-width: 1080px) 92vw, 800px" />
-              <p>
-                <Icon name="clock" size={18} /> {business.hoursLabel}
-              </p>
-              <a href={`tel:${business.phone}`}>
-                <Icon name="phone" size={20} /> {business.phoneDisplay}
-              </a>
-              <a href={whatsappLink("Hello WebDigiGrow, I have a question.")} target="_blank" rel="noopener noreferrer">
-                <Icon name="whatsapp" size={20} /> Ask on WhatsApp
-              </a>
-            </div>
-            <div data-reveal>
-              {homeFaqs.map(([q, a], i) => (
-                <details key={q} name="home-faq" open={i === 0}>
-                  <summary>
-                    {q} <Icon name="plus" size={20} />
-                  </summary>
-                  <p>{a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <Faqs />
 
       {/* ---------- 16. Enquiry ---------- */}
       <section className="wd-contact" id="contact">
