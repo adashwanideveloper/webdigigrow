@@ -1,0 +1,1361 @@
+/* ==========================================================================
+   Top of the home page (components/home/Hero.jsx, HeroStage.jsx): hx- is the
+   layout, hs- the software on monitors, hp- the software on phones.
+   Bright colours with a job: red websites, marigold stores, turquoise CRM,
+   pink apps. Everything else is ink on white.
+   ========================================================================== */
+
+:is(.hx, .hx-numbers, .hx-tools) {
+  --ink: #17181d;
+  --text: #45474f;
+  --soft: #f4f3f1;
+  --go: cubic-bezier(0.2, 0.7, 0.2, 1);
+  font-family: var(--font-brand), system-ui, "Segoe UI", sans-serif;
+  color: var(--ink);
+}
+
+/* --c the colour, --on what is written on it, --b and --bt the main button. */
+.tone-red { --c: #e81818; --on: #fff; --b: #fff; --bt: #17181d; }
+.tone-yellow { --c: #ffc800; --on: #17181d; --b: #17181d; --bt: #fff; }
+.tone-turquoise { --c: #14dbe4; --on: #17181d; --b: #17181d; --bt: #fff; }
+.tone-pink { --c: #de0a76; --on: #fff; --b: #fff; --bt: #17181d; }
+.tone-green { --c: #08703c; --on: #fff; --b: #ffc800; --bt: #17181d; }
+.tone-violet { --c: #4a1fb8; --on: #fff; --b: #ffc800; --bt: #17181d; }
+.tone-mint { --c: #dff5ea; --on: #17181d; }
+
+:is(.hx, .hx-numbers, .hx-tools) :is(i, em) {
+  font-style: normal;
+}
+
+/* ---------- Stage ---------- */
+
+.hx-stage {
+  position: relative;
+  height: clamp(500px, 100svh - 190px, min(880px, 43vw));
+  overflow: hidden;
+  container-type: size;
+  isolation: isolate;
+  background: var(--c);
+}
+
+.hx-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  visibility: hidden;
+  overflow: hidden;
+  background: var(--c);
+}
+
+.hx-scene.is-was {
+  z-index: 1;
+  visibility: visible;
+}
+
+.hx-scene.is-on {
+  z-index: 2;
+  visibility: visible;
+}
+
+/* The photograph covers the stage and keeps its right side, where the devices
+   are; the plain wall on the left carries the text. */
+.hx-shot {
+  --w: max(100cqw, 100cqh * 2048 / 896);
+  position: absolute;
+  right: 0;
+  bottom: calc((100cqh - var(--w) * 896 / 2048) * 0.45);
+  width: var(--w);
+}
+
+.hx-shot > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hx-screen {
+  position: absolute;
+  overflow: hidden;
+  container-type: inline-size;
+  background: #fff;
+  color: var(--ink);
+}
+
+.hx-screen.is-phone {
+  border-radius: 9% / 4.6%;
+}
+
+.hx-screen.is-phone::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 23%;
+  width: 54%;
+  height: 4.4%;
+  border-radius: 0 0 10cqw 10cqw;
+  background: #0b0b0d;
+}
+
+/* Two phones stand a little turned, their right side nearer to the camera. */
+.hx-screen.is-turned {
+  transform: perspective(calc(var(--w) * 0.67)) rotateY(-10deg);
+  transform-origin: 50% 0;
+}
+
+/* Glossy things in the air; each drifts, and follows the mouse by its depth. */
+.hx-float {
+  position: absolute;
+  translate: calc(var(--mx, 0) * var(--depth) * 1px) calc(var(--my, 0) * var(--depth) * 0.6px);
+  transition: translate 0.5s ease-out;
+  filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.28));
+}
+
+.hx-float img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Snow and confetti */
+.hx-falling {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hx-falling i {
+  position: absolute;
+  top: calc(var(--t) * 100%);
+  left: calc(46% + var(--x) * 54%);
+  width: calc(5px + var(--s) * 8px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.hx-falling.is-confetti i {
+  width: calc(6px + var(--s) * 6px);
+  aspect-ratio: 0.55;
+  border-radius: 2px;
+  background: #ffc800;
+}
+
+.hx-falling.is-confetti i:nth-child(4n) { background: #ff3d8f; }
+.hx-falling.is-confetti i:nth-child(4n + 1) { background: #14dbe4; }
+.hx-falling.is-confetti i:nth-child(4n + 2) { background: #fff; }
+
+/* ---------- Words ---------- */
+
+.hx-front {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  width: min(1280px, 100% - 40px);
+  height: 100%;
+  margin-inline: auto;
+  color: var(--on);
+  pointer-events: none;
+}
+
+.hx-front > * {
+  max-width: 565px;
+  pointer-events: auto;
+}
+
+.wd .hx-chip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 15px;
+  border-radius: 99px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+
+.wd a.hx-chip:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.hx-stars {
+  display: inline-flex;
+  gap: 2px;
+  color: #f5a700;
+}
+
+.wd .hx .hx-title {
+  margin: 16px 0 0;
+  font-size: clamp(34px, 3.3vw, 52px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  color: inherit;
+}
+
+/* The wish has its own line and its own colour. */
+.hx-title > span {
+  display: block;
+  color: #ffc800;
+}
+
+.hx-lead {
+  text-wrap: pretty;
+  padding-top: 14px;
+  font-size: 17.5px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.hx :is(.hx-lead, .hx-points) {
+  max-width: 455px;
+}
+
+.hx-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 0;
+  padding: 14px 0 0;
+  font-size: 15.5px;
+  font-weight: 650;
+}
+
+.hx-points li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hx-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 22px;
+}
+
+.hx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 8px 26px;
+  border: 2px solid var(--b);
+  border-radius: 10px;
+  background: var(--b);
+  color: var(--bt);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.35s, border-color 0.35s, color 0.35s, transform 0.25s var(--go);
+}
+
+.hx-btn svg {
+  transition: transform 0.3s var(--go);
+}
+
+.hx-btn:hover {
+  transform: translateY(-3px);
+}
+
+.hx-btn:hover svg:last-child:not(:first-child) {
+  transform: translateX(4px);
+}
+
+.hx-btn.is-line {
+  border-color: var(--on);
+  background: var(--c);
+  color: var(--on);
+}
+
+.wd :is(.hx, .hx-numbers) :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+
+/* WhatsApp in its own green */
+.hx-btn.is-wa {
+  border-color: #25d366;
+  background: #25d366;
+  color: var(--ink);
+}
+
+/* ---------- The four buttons under the stage ---------- */
+
+.hx-tabs {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(1280px, 100% - 40px);
+  margin: 0 auto;
+  padding: 12px 0;
+}
+
+.hx-tabs > div {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  gap: 10px;
+}
+
+.hx-tabs > div > button {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 1px;
+  min-height: 54px;
+  padding: 6px 18px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+.hx-tabs b {
+  font-size: 15.5px;
+  font-weight: 650;
+}
+
+.hx-tabs small {
+  font-size: 13.5px;
+  color: var(--text);
+  transition: color 0.4s;
+}
+
+.hx-tabs > div > button:hover {
+  background: #e6e4e0;
+}
+
+.hx-tabs > div > [aria-pressed="true"] {
+  background: var(--c);
+  color: var(--on);
+}
+
+.hx-tabs [aria-pressed="true"] small {
+  color: inherit;
+}
+
+.hx-timer {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--on);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.hx-tabs .wd-play {
+  border-radius: 50%;
+}
+
+/* ---------- Software: shared ---------- */
+
+.hs,
+.hp {
+  height: 100%;
+  background: #fff;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+:is(.hs, .hp) :is(b, strong) {
+  font-weight: 700;
+}
+
+:is(.hs, .hp) p {
+  margin: 0;
+}
+
+:is(.hs, .hp) small {
+  font-size: 0.94em;
+  color: var(--text);
+}
+
+:is(.hs, .hp) em {
+  border-radius: 0.5em;
+  background: var(--c);
+  color: var(--on);
+  font-weight: 650;
+  text-align: center;
+  white-space: nowrap;
+}
+
+:is(.hs, .hp) img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* ---------- Software on the monitor and laptop ---------- */
+
+.hs {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  font-size: 2.1cqw;
+}
+
+.hs-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1.6em;
+  padding: 0.8em 1.4em;
+  background: #fff;
+}
+
+.hs-bar b {
+  margin-right: auto;
+  font-size: 1.25em;
+  letter-spacing: -0.03em;
+}
+
+.hs-bar em {
+  padding: 0.5em 1em;
+  background: var(--ink);
+  color: #fff;
+}
+
+.hs-web__page {
+  overflow: hidden;
+}
+
+.hs-web__top {
+  position: relative;
+}
+
+.hs-web__top > div {
+  position: absolute;
+  bottom: 9%;
+  left: 1.4em;
+  width: 19em;
+  padding: 1.3em 1.4em 1.4em;
+  border-radius: 0.8em;
+  background: #fff;
+}
+
+.hs-web strong {
+  display: block;
+  font-size: 2.1em;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.hs-web p {
+  padding: 0.6em 0 0.9em;
+  color: var(--text);
+}
+
+.hs-web div > span {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  white-space: nowrap;
+}
+
+.hs-web div > span em {
+  padding: 0.6em 1em;
+}
+
+.hs-web .hs-web__cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2em;
+  padding: 1.4em;
+}
+
+.hs-web .hs-web__cards > span {
+  display: grid;
+  gap: 0.25em;
+}
+
+.hs-web__cards img {
+  margin-bottom: 0.4em;
+  border-radius: 0.8em;
+}
+
+.hs-web__cards b {
+  font-size: 1.3em;
+}
+
+.hs-store > div:last-child {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.8em;
+  padding: 0 1.4em 1.4em;
+}
+
+.hs-store > div:last-child > * {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 0.8em;
+}
+
+.hs-store img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.hs-store > div > div > b {
+  position: absolute;
+  bottom: 0.6em;
+  left: 0.6em;
+  padding: 0.3em 0.7em;
+  border-radius: 9em;
+  background: #fff;
+}
+
+.hs-store > div:last-child > .hs-store__main {
+  grid-row: 1 / 3;
+}
+
+.hs-store__main strong {
+  position: absolute;
+  top: 0.45em;
+  left: 0.5em;
+  font-size: 2.6em;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.hs-store .hs-store__main b {
+  bottom: 0.9em;
+  left: 0.9em;
+  padding: 0.55em 0.9em;
+}
+
+.hs-store__main em {
+  position: absolute;
+  right: 0.9em;
+  bottom: 0.9em;
+  padding: 0.55em 1em;
+  border-radius: 9em;
+  background: var(--ink);
+  color: #fff;
+}
+
+.hs-store > div > p {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1em;
+  background: #e81818;
+  color: #fff;
+}
+
+.hs-store p strong {
+  font-size: 1.6em;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.hs-crm {
+  background: var(--soft);
+}
+
+.hs-crm > div:last-child {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1em;
+  padding: 1.2em 1.4em 1.4em;
+}
+
+.hs-crm section {
+  --k: #ffc800;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7em;
+}
+
+.hs-crm section:nth-child(2) { --k: #ff4d97; }
+.hs-crm section:nth-child(3) { --k: #14dbe4; }
+
+.hs-crm section > p {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5em 1em;
+  border-radius: 0.6em;
+  background: var(--k);
+}
+
+.hs-crm section > p small {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hs-crm section > span {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  gap: 0.2em;
+  padding: 0.5em 1em;
+  border-radius: 0.6em;
+  background: #fff;
+}
+
+.hs-crm section > span b {
+  font-size: 1.15em;
+}
+
+.hs-crm section > .is-gap {
+  background: #e4e2de;
+}
+
+.hs-crm section > .is-moving {
+  position: relative;
+  z-index: 1;
+  background: #e81818;
+  color: #fff;
+}
+
+.is-moving small {
+  color: #fff;
+}
+
+/* Festive screens */
+.hs-wish > div:last-child {
+  display: grid;
+  grid-template-columns: 0.85fr 1fr;
+  gap: 2em;
+  align-items: center;
+  min-height: 0;
+  background: #ffe9e6;
+}
+
+.hs-wish img {
+  height: 100%;
+  min-height: 0;
+  object-position: 50% 30%;
+}
+
+.hs-wish svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.hs-wish strong {
+  display: block;
+  font-size: 3em;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.hs-wish p {
+  padding: 0.7em 0 1em;
+  color: var(--text);
+}
+
+.hs-wish em {
+  display: inline-block;
+  padding: 0.7em 1.3em;
+  background: #e81818;
+  color: #fff;
+}
+
+.hs-wish.is-new-year {
+  position: relative;
+  display: block;
+  background: #1d0b57;
+  color: #fff;
+}
+
+.is-new-year > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+}
+
+.is-new-year b {
+  font-size: 2em;
+  letter-spacing: -0.03em;
+}
+
+.is-new-year strong {
+  font-size: 10em;
+  line-height: 0.92;
+  color: #ffc800;
+}
+
+.is-new-year em {
+  margin-top: 0.6em;
+}
+
+/* ---------- Software on the phones ---------- */
+
+.hp {
+  display: flex;
+  flex-direction: column;
+  padding: 2.5em 0.85em 1em;
+  font-size: 8.6cqw;
+}
+
+.hp em {
+  display: block;
+  padding: 0.7em;
+}
+
+.hp strong {
+  font-size: 1.6em;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.hp-chat {
+  gap: 0.55em;
+  background: #f3efe9;
+}
+
+.hp-chat p {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding-bottom: 0.4em;
+  white-space: nowrap;
+}
+
+.hp-chat p i {
+  display: grid;
+  place-items: center;
+  width: 1.8em;
+  height: 1.8em;
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  font-weight: 700;
+}
+
+.hp-chat > span {
+  align-self: flex-start;
+  max-width: 88%;
+  padding: 0.5em 0.75em;
+  border-radius: 0.9em;
+  background: #fff;
+}
+
+.hp-chat > .is-us {
+  align-self: flex-end;
+  background: #ffd24d;
+}
+
+.hp-paid {
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  background: var(--c);
+  text-align: center;
+}
+
+.hp-paid i {
+  display: grid;
+  place-items: center;
+  width: 5em;
+  height: 5em;
+  margin-bottom: 0.4em;
+  border-radius: 50%;
+  background: #fff;
+  color: #e81818;
+}
+
+.hp-paid small {
+  color: var(--ink);
+}
+
+.hp-paid em {
+  width: 100%;
+  margin-top: 0.8em;
+  background: var(--ink);
+  color: #fff;
+}
+
+.hp-food,
+.hp-rider {
+  padding: 0;
+}
+
+.hp-food > div,
+.hp-rider > div {
+  display: grid;
+  gap: 0.25em;
+  padding: 1em 0.95em;
+}
+
+.hp-food img {
+  flex: 1;
+  min-height: 0;
+}
+
+.hp-food em,
+.hp-rider em {
+  margin-top: 0.6em;
+}
+
+.hp-rider svg {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  background: #e9f7f0;
+  fill: none;
+}
+
+.hp-rider .is-park { fill: #b7ecd0; }
+.hp-rider .is-road { stroke: #fff; stroke-width: 17; }
+.hp-rider .is-way { stroke: #e81818; stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; }
+.hp-rider .is-from { fill: #fff; stroke: var(--ink); stroke-width: 6; }
+.hp-rider .is-to { fill: #e81818; stroke: #fff; stroke-width: 6; }
+.hp-rider .is-rider { fill: #ffc800; stroke: var(--ink); stroke-width: 5; offset-path: path("M34 282H100V196H208V122"); offset-distance: 60%; }
+
+/* ---------- Five numbers ---------- */
+
+.hx-numbers {
+  width: min(1280px, 100% - 40px);
+  margin: 0 auto;
+  padding: clamp(40px, 4vw, 64px) 0 clamp(36px, 3.4vw, 54px);
+}
+
+.wd .hx-numbers h2 {
+  font-size: clamp(28px, 2.7vw, 42px);
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.hx-numbers ul {
+  display: flex;
+  gap: 14px;
+  height: 400px;
+  margin: 26px 0 0;
+  padding: 0;
+}
+
+.hx-numbers li {
+  flex: 1 1 0;
+  min-width: 0;
+  transition: flex-grow 0.6s var(--go);
+}
+
+.hx-numbers li:is(:hover, :focus-within) {
+  flex-grow: 1.45;
+}
+
+.hx-numbers a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: 24px 22px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 18px;
+  background: var(--c);
+  color: var(--on);
+}
+
+.hx-numbers img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: -1;
+  width: auto;
+  min-width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  translate: -50% 0;
+  transition: scale 0.8s var(--go);
+  transform-origin: 50% 80%;
+}
+
+.hx-numbers a:is(:hover, :focus-visible) img {
+  scale: 1.06;
+}
+
+.hx-numbers a > span {
+  max-width: 200px;
+  padding-top: 8px;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.hx-numbers em {
+  display: grid;
+  grid-template-columns: 0fr auto;
+  align-items: center;
+  margin-top: auto;
+  padding: 0 12px;
+  height: 44px;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15.5px;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: grid-template-columns 0.5s var(--go), padding 0.5s var(--go);
+}
+
+.hx-numbers .tone-mint em {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* The round arrow opens into a labelled button. */
+.hx-numbers em > span {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.hx-numbers a:is(:hover, :focus-visible) em {
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  padding: 0 14px 0 18px;
+}
+
+.hx-roll {
+  font-size: clamp(52px, 5vw, 74px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.hx-roll > span[aria-hidden] {
+  display: flex;
+}
+
+.hx-roll s {
+  text-decoration: none;
+}
+
+/* One strip of ten digits, moved up to the right one. */
+.hx-roll i {
+  height: 1em;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+.hx-roll i::before {
+  content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
+  display: block;
+  white-space: pre;
+  transform: translateY(calc(var(--d) * -1em));
+}
+
+/* ---------- Technology strip ---------- */
+
+.hx-tools {
+  display: grid;
+  gap: 12px;
+  overflow: hidden;
+  padding: 4px 0 clamp(40px, 4vw, 60px);
+}
+
+.hx-tools > div {
+  display: flex;
+  width: max-content;
+}
+
+.hx-tools ul {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0 12px 0 0;
+}
+
+.hx-tools li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 99px;
+  background: var(--soft);
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hx-tools svg {
+  color: var(--c);
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-on .hx-front > * {
+    animation: hx-lift 0.8s calc(var(--k, 0) * 0.07s) var(--go) backwards;
+  }
+
+  .hx-front > :nth-child(2) { --k: 1; }
+  .hx-front > :nth-child(3) { --k: 2; }
+  .hx-front > :nth-child(4) { --k: 3; }
+  .hx-front > :nth-child(5) { --k: 4; }
+
+  .is-on .hx-float {
+    animation: hx-arrive 0.9s calc(0.35s + var(--i) * 0.12s) var(--go) backwards;
+  }
+
+  .hx-float img {
+    animation: hx-drift calc(4.6s + var(--i) * 0.9s) calc(var(--i) * -1.7s) ease-in-out infinite alternate;
+  }
+
+  .is-on .hx-falling i {
+    animation: hx-snow calc(7s + var(--s) * 7s) calc(var(--t) * -14s) linear infinite;
+  }
+
+  .is-on .hx-falling.is-confetti i {
+    animation-name: hx-confetti;
+  }
+
+  /* The new scene opens from the devices like a drop of paint. */
+  .hx-scene.is-was ~ .hx-scene.is-on,
+  .hx-scene.is-on:has(~ .is-was) {
+    animation: hx-open 1.25s cubic-bezier(0.5, 0, 0.15, 1) backwards;
+  }
+
+  .hx-scene.is-on .hx-shot {
+    animation: hx-near 9s linear both;
+  }
+
+  .hx-timer {
+    animation: hx-timer 7.5s linear forwards paused;
+  }
+
+  .hx.is-seen .hx-timer {
+    animation-play-state: running;
+  }
+
+  .hx:has(.hx-front :focus-visible, .hx-tabs button:not(.wd-play):is(:hover, :focus-visible)) .hx-timer {
+    animation-play-state: paused;
+  }
+
+  /* Software */
+  .is-on .hs-web__page > div {
+    animation: hs-scroll 7s 0.9s ease-in-out both;
+  }
+
+  .is-on .hs-store > div:last-child > * {
+    animation: hx-in 0.6s calc(0.4s + var(--i, 0) * 0.12s) var(--go) backwards;
+  }
+
+  .is-on .hs-crm .is-moving {
+    animation: hs-move 4.5s 1s var(--go) both;
+  }
+
+  .is-on .hp-chat > span {
+    animation: hx-in 0.5s calc(0.8s + var(--i) * 0.9s) var(--go) backwards;
+  }
+
+  .is-on .hp-paid i {
+    animation: hx-pop 0.7s 1.2s var(--go) backwards;
+  }
+
+  .is-on .hp-food em {
+    animation: hx-press 2.4s 1.6s ease-in-out 2;
+  }
+
+  .is-on .is-way {
+    stroke-dasharray: 1;
+    animation: hx-way 5s 0.6s linear both;
+  }
+
+  .is-on .is-rider {
+    animation: hx-ride 5s 0.6s linear both;
+  }
+
+  .is-on .is-new-year g g {
+    animation: hx-burst 2.8s calc(var(--i) * 0.55s) ease-out infinite both;
+  }
+
+  /* Numbers */
+  .hx-numbers.is-live li {
+    animation: hx-card 0.8s calc(var(--i) * 0.09s) var(--go) backwards;
+  }
+
+  .hx-numbers.is-live .hx-roll i::before {
+    animation: hx-roll 1.6s calc(0.2s + var(--i) * 0.14s) var(--go) backwards;
+  }
+
+  .hx-tools > div {
+    animation: hx-slide 70s linear infinite paused;
+  }
+
+  .hx-tools > div:nth-child(2) {
+    animation-direction: reverse;
+  }
+
+  .hx-tools.is-live > div {
+    animation-play-state: running;
+  }
+
+  .hx-tools:hover > div {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes hx-lift {
+  from { transform: translateY(18px); }
+}
+
+@keyframes hx-arrive {
+  from { opacity: 0; transform: translateY(40px) scale(0.5); }
+}
+
+@keyframes hx-drift {
+  from { transform: translateY(-6%) rotate(-5deg); }
+  to { transform: translateY(7%) rotate(6deg); }
+}
+
+@keyframes hx-snow {
+  from { top: -4%; transform: none; }
+  50% { transform: translateX(26px); }
+  to { top: 104%; transform: translateX(-10px); }
+}
+
+@keyframes hx-confetti {
+  from { top: -4%; transform: rotate(0) rotateX(0); }
+  to { top: 104%; transform: translateX(50px) rotate(400deg) rotateX(900deg); }
+}
+
+@keyframes hx-burst {
+  0% { opacity: 0; transform: scale(0.1); }
+  15% { opacity: 1; }
+  60%, 100% { opacity: 0; transform: scale(1.9); }
+}
+
+@keyframes hx-open {
+  from { clip-path: circle(0 at 70% 55%); }
+  to { clip-path: circle(130% at 70% 55%); }
+}
+
+@keyframes hx-near {
+  to { transform: scale(1.03); transform-origin: 75% 60%; }
+  from { transform: none; transform-origin: 75% 60%; }
+}
+
+@keyframes hx-timer {
+  to { transform: none; }
+}
+
+@keyframes hs-scroll {
+  0%, 18% { transform: none; }
+  50%, 72% { transform: translateY(-44%); }
+  100% { transform: none; }
+}
+
+@keyframes hs-move {
+  0%, 25% { transform: none; }
+  40% { transform: translate(8%, -12%) rotate(-3deg); }
+  70%, 100% { transform: translateX(calc(100% + 1.1em)); }
+}
+
+@keyframes hx-in {
+  from { opacity: 0; transform: translateY(1.2em); }
+}
+
+@keyframes hx-pop {
+  from { transform: scale(0) rotate(-40deg); }
+}
+
+@keyframes hx-press {
+  0%, 60%, 100% { transform: none; }
+  75% { transform: scale(0.93); }
+}
+
+@keyframes hx-way {
+  from { stroke-dashoffset: 1; }
+}
+
+@keyframes hx-ride {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+
+@keyframes hx-card {
+  from { transform: translateY(50px); }
+}
+
+@keyframes hx-roll {
+  from { transform: none; }
+}
+
+@keyframes hx-slide {
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 1240px) {
+  .hx-front {
+    align-content: start;
+    padding-top: 26px;
+  }
+
+  .hx-front > * {
+    max-width: 440px;
+  }
+
+  .hx-btn {
+    padding: 8px 18px;
+    font-size: 16px;
+  }
+
+  .hx .hx-lead {
+    max-width: 420px;
+    font-size: 16.5px;
+  }
+
+  .hx-numbers ul {
+    gap: 10px;
+    height: 360px;
+  }
+
+  .hx-numbers a {
+    padding: 20px 16px;
+  }
+}
+
+/* Text on the plain colour, the devices below it. */
+@media (max-width: 1000px) {
+  .hx-stage {
+    display: grid;
+    height: auto;
+    container-type: inline-size;
+  }
+
+  .hx-scene {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  /* The sculpted wall goes on behind the text. */
+  .hx-scene.is-on,
+  .hx-scene.is-was {
+    background: var(--c) var(--wall) 50% 0 / cover;
+  }
+
+  .hx-shot > img {
+    mask-image: linear-gradient(transparent, #000 14%);
+  }
+
+  .hx-falling {
+    top: auto;
+    height: 76cqw;
+  }
+
+  .hx-falling i {
+    left: calc(var(--x) * 100%);
+  }
+
+  .hx-front {
+    align-content: start;
+    padding: 28px 0 74cqw;
+  }
+
+  .hx-front > * {
+    max-width: 640px;
+  }
+
+  .hx-shot {
+    --w: 172cqw;
+    right: auto;
+    bottom: 0;
+    left: clamp(100cqw - var(--w), 50cqw - var(--w) * var(--focus), 0px);
+  }
+
+  .hx-tabs > div {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .hx-tabs > div > button {
+    flex: none;
+    min-width: 200px;
+  }
+
+  .hx-numbers {
+    width: auto;
+    padding-inline: 0;
+  }
+
+  .wd .hx-numbers h2 {
+    padding-inline: 20px;
+  }
+
+  .hx-numbers ul {
+    overflow-x: auto;
+    padding: 0 20px 4px;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 20px;
+    scrollbar-width: none;
+  }
+
+  .hx-numbers li {
+    flex: none;
+    width: 240px;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 700px) {
+  .wd .hx-chip {
+    gap: 6px;
+    padding: 8px 12px;
+    font-size: 14.5px;
+  }
+
+  .wd h1.hx-chip {
+    font-size: 12.7px;
+    letter-spacing: -0.02em;
+  }
+
+  .hx-actions {
+    align-self: stretch;
+    width: 100%;
+  }
+
+  .hx-btn {
+    flex: 1 1 100%;
+  }
+
+  .hx-tabs {
+    width: 100%;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+
+/* Leaves the pause button clear of the floating WhatsApp button. */
+@media (min-width: 701px) and (max-width: 1440px) {
+  .hx-tabs {
+    padding-right: 72px;
+  }
+}

@@ -2,6 +2,30 @@
 
 This file is the memory of one long Claude chat (23 and 24 December 2026) about redesigning the WebDigiGrow website. If you are Claude in a new chat, read all of it before any design, layout or content work, then carry on from section 9. `README.md` explains the project itself; this file explains the redesign.
 
+## 0. Newest direction (25 December): this overrides everything below
+
+The owner disliked the technology style too (dark blue, light blue, yellow, blue and green together: "randomly stupid colors") and undid a later navy version. The home page is now redone **step by step, from the top, one part at a time**. Wait for approval of each part. **Never commit or push until the owner says "commit and push".**
+
+| Step | Part | State |
+| --- | --- | --- |
+| 1 | Top strip, header, menu, phone drawer, quote dialog, phone dock, logo colours, hero, figures, technology strip | Done, committed as Step 43 |
+| 2 | "Website and application development services in Delhi" | Next, still in the old style |
+| after | The other home sections, footer, then inner pages, share image, PDF brochure | Old style |
+
+- **What the owner said:** the first version of step 1 (graphite, white, one vermilion accent, a calm studio photo) was "30 percent" good. They like the red and want everything bright and shining like oil pastel, high contrast, more realistic, with unique, logical, animated sections, and a logo with a less simple font.
+- **Colours with a job:** red `#e81818` websites, marigold `#ffc800` stores, turquoise `#14dbe4` CRM, pink `#de0a76` apps, plus ink `#17181d` and white. White text on red and pink, ink text on marigold and turquoise. In CSS: `.tone-red` and so on, with `--c` (colour), `--on` (text on it), `--b` and `--bt` (main button). Do not use `is-pink`: `home-screens.css` already has it.
+- **Font:** Instrument Sans (`--font-brand`), headings 700, tight.
+- **Logo:** mark shape unchanged, now red with a marigold arrow. Wordmark drawn from Unbounded, "WebDigi" ink and "Grow" red, i dots marigold and turquoise. All files in `public/brand/`, plus `app/icon.png` and `app/apple-icon.png`.
+- **Hero banners:** one per service, each with its own words written around that service's searches (`data/banners.js`), its own colour, photograph, moving software on the screens and two floating glossy objects that follow the mouse. They change every 7.5 seconds with a circular wipe; buttons below choose one, and there is a pause button. The owner wants no plain walls: every wall is a sculpted relief (arches, waves, tiles, discs) lit in the page colour. Walls, props and devices were photographed separately and put together, so devices stay clean. On phones the wall goes on behind the text (`wall-*.webp`).
+- **Festive banners:** Christmas (15 to 26 December, green, snow) and New Year (27 December to 10 January, violet, confetti) come first during their dates and switch themselves on and off, every year, by the date in India (`lib/festivals.js`). The page rebuilds itself hourly and the browser checks the date too. To see one early: `/?festive=christmas` or `/?festive=new-year`. No invented offers or discounts. To add a festival (Diwali, Holi): a date line in `lib/festivals.js`, words in `festiveBanners`, a look in `Hero.jsx`, a photo.
+- **Call and WhatsApp in their own colours** everywhere: call blue `#1a73e8` (`--call`), WhatsApp green `#25d366` with ink text, `#1ca950` with a white icon (`--wa-bright`, `--wa`). A call button floats above the WhatsApp one.
+- **One H1:** "Website & Application Development Company in Delhi". It is the title of the first service banner, or the small line above the wishes while a festival is on.
+- **Five numbers:** glossy objects on bright backgrounds, one per figure; a card grows and its round arrow opens on hover.
+- **Photographs:** glossy, vivid advertising look, sharp from front to back. No people or hands, nothing empty or blurred, no invented lettering or brands. Give a changed photo a new file name, or Next.js keeps showing the old one.
+- **Names on screens:** placeholders only (XYZ, ABC, PQR, LMN), never real-sounding ones.
+- **Also asked for:** no border on one side of a box, and no line in the footer saying that photographs are AI-generated (remove it in the footer step).
+- **Files:** `components/home/Hero.jsx`, `HeroStage.jsx`, `HeroScreens.jsx`, `styles/hero.css`, `data/banners.js`, `lib/festivals.js`, `public/assets/img/home/hero/`.
+
 ## 1. Where things stand
 
 | Part | State |

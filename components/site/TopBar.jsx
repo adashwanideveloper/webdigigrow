@@ -1,9 +1,9 @@
 import Icon from "@/components/ui/Icon";
-import { business } from "@/data/business";
+import { business, whatsappLink } from "@/data/business";
 
 // Blue strip above the header on every page. On the left, a few short
 // messages take turns (CSS only); every message is in the HTML, so screen
-// readers and search engines read them all. On the right, phone and email.
+// readers and search engines read them all. On the right, phone, WhatsApp and email.
 const messages = [
   "Website & App Development Company in Delhi",
   "Free consultation and a fixed, written quote",
@@ -28,10 +28,16 @@ export default function TopBar() {
 
         <p className="topbar__contact">
           <a href={`tel:${business.phone}`}>
-            <span className="topbar__icon">
-              <Icon name="phone" size={13} />
+            <span className="topbar__icon is-call">
+              <Icon name="phone" size={14} />
             </span>
-            <span className="topbar__label">Call / WhatsApp</span> {business.phoneDisplay}
+            <span className="topbar__label">Call</span> {business.phoneDisplay}
+          </a>
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+            <span className="topbar__icon is-wa">
+              <Icon name="whatsapp" size={16} />
+            </span>
+            WhatsApp
           </a>
           <a className="topbar__mail" href={`mailto:${business.email}`}>
             <span className="topbar__icon">

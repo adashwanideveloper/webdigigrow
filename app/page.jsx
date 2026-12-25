@@ -22,6 +22,10 @@ export const metadata = pageMetadata({
   ]
 });
 
+// The page is built again at most once an hour, so the festive banners at the
+// top come and go by their dates without a new release (lib/festivals.js).
+export const revalidate = 3600;
+
 export default function Home() {
   return (
     <PageShell>

@@ -36,6 +36,9 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
 
+  // 90 keeps the large photograph at the top of the home page crisp.
+  images: { qualities: [75, 90] },
+
   // Files in /public have no content hash, so Next.js sends max-age=0 for them.
   // Give them sensible browser caching; stale-while-revalidate lets a visitor
   // see the cached copy instantly while a fresh one is fetched in the background.

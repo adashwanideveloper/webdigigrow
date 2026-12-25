@@ -1,15 +1,36 @@
 /* Site chrome: logo, header, navigation, drawer, footer, floating buttons,
    contact dock, quote dialog and inner-page hero. */
 
-/* The chrome's own colours: deep ink, cobalt and amber on white. */
+/* The chrome's own colours: ink, white and the bright red of the logo. */
 .topbar,
 .site-header,
 .drawer,
-.site-footer,
 .dock,
 .wa-float,
 .quote-dialog,
 .consent {
+  --ink: #17181d;
+  --ink-2: #3a3d45;
+  --muted: #55585f;
+  --card: #f5f4f2;
+  --surface: #f5f4f2;
+  --surface-2: #eceae7;
+  --line: #e3e2e0;
+  --line-2: #e3e2e0;
+  --blue: #c41212;
+  --blue-dark: #c41212;
+  --blue-tint: #ffe9e6;
+  --amber: #e81818;
+  --on-amber: #fff;
+  --wa: #1ca950;
+  --wa-bright: #25d366;
+  --call: #1a73e8;
+  --shadow-lg: 0 30px 60px -28px rgba(28, 30, 36, 0.45);
+  font-family: var(--font-brand), system-ui, "Segoe UI", sans-serif;
+}
+
+/* The footer keeps its earlier colours until its own turn. */
+.site-footer {
   --ink: #0b1138;
   --ink-2: #2c3563;
   --muted: #475180;
@@ -118,7 +139,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-weight: 600;
+  font-weight: 550;
   color: #fff;
   transition: opacity 0.2s;
 }
@@ -130,11 +151,15 @@
 .topbar__icon {
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  background: var(--amber);
-  color: var(--ink);
+  color: #ffc800;
+}
+
+.topbar__icon.is-call {
+  color: #6db1ff;
+}
+
+.topbar__icon.is-wa {
+  color: var(--wa-bright);
 }
 
 .topbar__label {
@@ -177,7 +202,7 @@
 }
 
 .site-header.is-scrolled {
-  box-shadow: 0 14px 34px -24px rgba(11, 17, 56, 0.6);
+  box-shadow: 0 14px 34px -24px rgba(28, 30, 36, 0.5);
 }
 
 /* How far down the page the visitor is. */
@@ -403,23 +428,13 @@
   color: var(--blue);
 }
 
-/* A different colour for each service in the menu. */
-.mega__link:nth-child(4n + 1) { --m: #1f4fff; }
-.mega__link:nth-child(4n + 2) { --m: #ffb91a; --mi: var(--ink); }
-.mega__link:nth-child(4n + 3) { --m: #0a7f56; }
-.mega__link:nth-child(4n) { --m: #ff4f7b; --mi: var(--ink); }
-
-.mega__link .mega__icon {
-  background: var(--m);
-  color: var(--mi, #fff);
-}
-
 .mega__icon {
-  transition: transform 0.25s var(--ease);
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .mega__link:hover .mega__icon {
-  transform: scale(1.08) rotate(-4deg);
+  background: var(--amber);
+  color: #fff;
 }
 
 /* "Not sure what you need?" card across the bottom of the menu. */
@@ -429,21 +444,21 @@
   align-items: center;
   gap: 18px;
   padding: 18px 18px 18px 24px;
-  border-radius: 16px;
-  background: var(--amber);
+  border-radius: 12px;
+  background: var(--ink);
 }
 
 .mega__promo strong {
   display: block;
   font-size: 15.5px;
   font-weight: 600;
-  color: var(--ink);
+  color: #fff;
 }
 
 .mega__promo small {
   display: block;
   font-size: 14px;
-  color: var(--ink-2);
+  color: #c9cacf;
 }
 
 .mega__promo-go {
@@ -453,10 +468,10 @@
   flex: none;
   margin-left: auto;
   padding: 13px 20px;
-  border-radius: 12px;
-  background: var(--ink);
+  border-radius: 8px;
+  background: var(--amber);
   color: #fff;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .mega__link strong {
@@ -479,13 +494,13 @@
 
 .header-actions .btn {
   min-height: 46px;
-  border-radius: 11px;
-  font-weight: 650;
+  border-radius: 8px;
+  font-weight: 600;
 }
 
 .header-quote {
   background: var(--amber);
-  color: var(--ink);
+  color: var(--on-amber);
 }
 
 .header-quote:hover {
@@ -516,8 +531,8 @@
 }
 
 .header-icon--call {
-  background: var(--card);
-  color: var(--ink);
+  background: var(--call);
+  color: #fff;
 }
 
 .header-icon--wa {
@@ -602,7 +617,7 @@
   position: absolute;
   inset: 0;
   border: 0;
-  background: rgba(11, 17, 56, 0.55);
+  background: rgba(28, 30, 36, 0.55);
   opacity: 0;
   transition: opacity 0.25s;
 }
@@ -1039,8 +1054,7 @@
 }
 
 .wa-float:hover {
-  background: #178a45;
-  transform: scale(1.06);
+  transform: scale(1.08);
 }
 
 /* Soft pulsing ring so the WhatsApp button is noticed. */
@@ -1052,6 +1066,17 @@
   border: 2px solid var(--wa);
   animation: wa-pulse 2.4s ease-out infinite;
   pointer-events: none;
+}
+
+/* The call button stands above the WhatsApp one. */
+.wa-float.is-call {
+  bottom: 92px;
+  background: var(--call);
+}
+
+.wa-float.is-call::after {
+  border-color: var(--call);
+  animation-delay: 1.2s;
 }
 
 @keyframes wa-pulse {
@@ -1085,7 +1110,7 @@
     background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 -10px 30px -20px rgba(11, 60, 150, 0.4);
+    box-shadow: 0 -10px 30px -20px rgba(28, 30, 36, 0.4);
   }
 
   .dock a,
@@ -1103,8 +1128,8 @@
   }
 
   .dock__call {
-    background: var(--card);
-    color: var(--ink);
+    background: var(--call);
+    color: #fff;
   }
 
   .dock__wa {
@@ -1114,17 +1139,37 @@
 
   .dock__quote {
     background: var(--amber);
-    color: var(--ink);
+    color: var(--on-amber);
   }
 
   .dock__wa {
-    background: var(--wa);
-    color: #fff;
+    background: var(--wa-bright);
+    color: var(--ink);
   }
 
   body {
     padding-bottom: calc(66px + env(safe-area-inset-bottom));
   }
+}
+
+/* One main button colour everywhere in the chrome. */
+:is(.drawer, .quote-dialog) :is(.btn--grad, [type="submit"]) {
+  background: var(--amber);
+  border-radius: 8px;
+}
+
+:is(.drawer, .quote-dialog) :is(.btn--grad, [type="submit"]):hover {
+  background: var(--ink);
+}
+
+/* WhatsApp in its own green. */
+.drawer .btn--wa {
+  background: var(--wa-bright);
+  color: var(--ink);
+}
+
+.drawer .btn {
+  border-radius: 8px;
 }
 
 /* ---------- Quote dialog ---------- */
@@ -1142,7 +1187,7 @@
 }
 
 .quote-dialog::backdrop {
-  background: rgba(11, 17, 56, 0.6);
+  background: rgba(28, 30, 36, 0.6);
 }
 
 .quote-dialog[open] {
@@ -1204,8 +1249,8 @@
   gap: 6px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: var(--green-tint);
-  color: var(--green-dark);
+  background: var(--blue-tint);
+  color: var(--blue-dark);
   font-size: 14px;
   font-weight: 500;
 }
@@ -1341,7 +1386,7 @@
 }
 
 .header-wa {
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--wa);
   background: #fff;
   color: var(--ink);
 }
@@ -1351,18 +1396,12 @@
 }
 
 .header-wa:hover {
-  background: var(--ink);
-  color: #fff;
+  border-color: var(--wa-bright);
+  background: var(--wa-bright);
+  color: var(--ink);
 }
 
 .header-wa:hover svg {
-  color: #35e3a3;
+  color: var(--ink);
 }
 
-.wa-float {
-  border-radius: 18px;
-}
-
-.wa-float::after {
-  border-radius: 18px;
-}

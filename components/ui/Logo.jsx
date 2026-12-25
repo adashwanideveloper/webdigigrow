@@ -1,11 +1,12 @@
-// WebDigiGrow logo: the original red and blue "W" with circuit nodes and a
-// grey growth arrow, plus the serif wordmark and tagline. The artwork lives in
-// public/brand/*.svg as cached image files, so it is not repeated in every
-// page's HTML. The gaps in the mark are transparent, so it sits on any
-// background; use tone="light" on dark backgrounds.
+// WebDigiGrow logo: the red "W" with circuit nodes, the marigold growth arrow
+// and a wordmark drawn from the Unbounded typeface, with round coloured i dots
+// that repeat the nodes. The artwork lives in public/brand/*.svg as cached
+// image files, so it is not repeated in every page's HTML. The gaps in the
+// mark are transparent, so it sits on any background; use tone="light" on dark
+// backgrounds.
 
-// Horizontal lockup: viewBox 3407 x 670.
-const LOCKUP_RATIO = 3407 / 670;
+// Horizontal lockup: viewBox 3586 x 670.
+const LOCKUP_RATIO = 3586 / 670;
 
 export default function Logo({ tone = "dark", height = 46, priority = false }) {
   return (

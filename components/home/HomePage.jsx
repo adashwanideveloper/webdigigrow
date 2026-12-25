@@ -4,6 +4,7 @@ import "@/styles/home-screens.css";
 import "@/styles/homepage.css";
 import EnquiryForm from "@/components/common/EnquiryForm";
 import FirstPaint from "@/components/home/FirstPaint";
+import Hero from "@/components/home/Hero";
 import HomeMotion from "@/components/home/HomeMotion";
 import LiveBuild from "@/components/home/LiveBuild";
 import Rail from "@/components/home/Rail";
@@ -11,7 +12,6 @@ import {
   ChatPhone,
   ClinicPhone,
   ClinicScreen,
-  CodeCard,
   CrmPhone,
   CrmScreen,
   DashPhone,
@@ -63,14 +63,6 @@ const screens = {
   flow: [FlowScreen, ChatPhone]
 };
 
-const stats = [
-  [`${business.googleRating.toFixed(1)}`, "rated by clients on Google"],
-  [`${business.yearsInBusiness}+`, "years building websites and apps"],
-  [`${services.length + solutions.length}`, "services from one team"],
-  [`${regions.length + 1}`, "countries we work with"],
-  [`${blogPosts.length}`, "free guides for businesses"]
-];
-
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -95,26 +87,6 @@ function Stars({ size = 16 }) {
         <Icon key={i} name="star" size={size} style={{ "--i": i }} />
       ))}
     </span>
-  );
-}
-
-// A figure whose digits roll into place. Screen readers get the plain text.
-function Roll({ value }) {
-  return (
-    <b className="wd-roll">
-      <span className="sr-only">{value}</span>
-      <span aria-hidden="true">
-        {[...value].map((c, i) => (/\d/.test(c) ? <i key={i} style={{ "--d": c, "--i": i }} /> : <s key={i}>{c}</s>))}
-      </span>
-    </b>
-  );
-}
-
-function Quote({ children = "Get a free quote" }) {
-  return (
-    <button type="button" className="wd-btn" data-quote>
-      {children} <Icon name="arrowRight" size={19} />
-    </button>
   );
 }
 
@@ -151,111 +123,8 @@ export default function HomePage() {
     <div className="wd" suppressHydrationWarning>
       <FirstPaint />
 
-      {/* ---------- 1. Hero ---------- */}
-      <section className="wd-hero" data-live>
-        <Image className="wd-hero__bg" src={`${PHOTO}/hero-office.webp`} alt="" width={1536} height={864} preload decoding="sync" sizes="100vw" />
-        <div className="container wd-hero__grid">
-          <div className="wd-hero__copy">
-            <a className="wd-rate" href={googleMapsLink()} target="_blank" rel="noopener noreferrer">
-              <Icon name="google" size={16} /> <b>{business.googleRating.toFixed(1)}</b> <Stars size={15} /> rated by clients on Google
-            </a>
-            <h1>
-              Website &amp; Application Development Company <em>in Delhi</em>
-            </h1>
-            <p className="wd-hero__lead">
-              We design, build and look after the systems a growing business runs on, from the website a customer finds first to the
-              software that handles the order.
-            </p>
-            <p className="wd-build-line">
-              We build{" "}
-              <span>
-                <span>
-                  {["business websites", "Android and iOS apps", "CRM and ERP software", "online stores", "WhatsApp automation"].map((t) => (
-                    <b key={t}>{t}</b>
-                  ))}
-                  <b aria-hidden="true">business websites</b>
-                </span>
-              </span>
-            </p>
-            <div className="wd-actions">
-              <Quote />
-              <WhatsApp />
-            </div>
-            <ul className="wd-ticks">
-              {["Fixed, written quote", "Weekly preview link", "You own the code"].map((t) => (
-                <li key={t}>
-                  <Icon name="check" size={16} /> {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="wd-cluster" aria-hidden="true" data-tilt>
-            <div className="wd-cluster__scene">
-              <div className="wd-cluster__win">
-                <div className="dv-screen">
-                  <DashScreen />
-                </div>
-              </div>
-              <div className="wd-cluster__code">
-                <CodeCard />
-              </div>
-              <div className="wd-cluster__phone">
-                <ChatPhone />
-              </div>
-              <ul className="wd-toasts">
-                {[
-                  ["google", "New enquiry", "From your website, just now", "blue"],
-                  ["check", "Payment received", "Rs 5,298 by UPI", "green"],
-                  ["truck", "Order dispatched", "Tracking sent on WhatsApp", "amber"]
-                ].map(([icon, a, b, tone], i) => (
-                  <li key={a} className={`is-${tone}`} style={{ "--i": i }}>
-                    <i>
-                      <Icon name={icon} size={17} />
-                    </i>
-                    <span>
-                      <b>{a}</b>
-                      <small>{b}</small>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              {["react", "nextdotjs", "flutter", "nodedotjs", "whatsapp"].map((id, i) => (
-                <span key={id} className="wd-orb" style={{ "--i": i, "--c": techById[id].color }}>
-                  <TechMark t={techById[id]} size={26} />
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-        <div className="container">
-          <ul className="wd-stats">
-            {stats.map(([value, label]) => (
-              <li key={label}>
-                <Roll value={value} />
-                <span>{label}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ---------- 2. Technology strip ---------- */}
-      <div className="wd-logos" aria-hidden="true" data-live>
-        <div>
-          {[0, 1].map((n) => (
-            <ul key={n}>
-              {tech
-                .filter((t) => t.logo)
-                .map((t) => (
-                  <li key={t.id} style={{ "--c": t.color }}>
-                    <TechMark t={t} size={24} /> {t.label}
-                  </li>
-                ))}
-            </ul>
-          ))}
-        </div>
-      </div>
+      {/* ---------- 1 and 2. Hero, figures, technology strip ---------- */}
+      <Hero />
 
       {/* ---------- 3. Services ---------- */}
       <section className="wd-sec is-soft" id="services">

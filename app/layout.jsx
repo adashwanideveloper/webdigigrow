@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Sans } from "next/font/google";
 import Analytics from "@/components/common/Analytics";
 import { business, SITE_URL } from "@/data/business";
 import "./globals.css";
@@ -15,6 +15,14 @@ import "@/styles/service.css";
 const geist = Geist({
   subsets: ["latin"],
   variable: "--font-body",
+  display: "swap",
+  fallback: ["system-ui", "Segoe UI", "Roboto", "Arial", "sans-serif"]
+});
+
+// The new look, step by step: the header and the top of the home page use it.
+const brand = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-brand",
   display: "swap",
   fallback: ["system-ui", "Segoe UI", "Roboto", "Arial", "sans-serif"]
 });
@@ -63,7 +71,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${geist.variable} ${brand.variable} ${geistMono.variable}`}>
       {/* Browser extensions such as ColorZilla add attributes to <body> before
           React starts; this stops the harmless warning. It covers <body> only. */}
       <body suppressHydrationWarning>

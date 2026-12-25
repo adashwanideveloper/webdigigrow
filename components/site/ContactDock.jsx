@@ -1,8 +1,9 @@
 import Icon from "@/components/ui/Icon";
 import { business, whatsappLink } from "@/data/business";
 
-// Always-visible ways to get in touch: a bottom bar on phones and a
-// floating WhatsApp button on larger screens.
+// Always-visible ways to get in touch: a bottom bar on phones, floating call
+// and WhatsApp buttons on larger screens. Call is blue and WhatsApp its own
+// green everywhere (--call, --wa in styles/site.css).
 export default function ContactDock() {
   return (
     <>
@@ -18,8 +19,11 @@ export default function ContactDock() {
         </button>
       </div>
 
+      <a className="wa-float is-call" href={`tel:${business.phone}`} aria-label={`Call WebDigiGrow on ${business.phoneDisplay}`}>
+        <Icon name="phone" size={25} />
+      </a>
       <a className="wa-float" href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat with WebDigiGrow on WhatsApp">
-        <Icon name="whatsapp" size={28} />
+        <Icon name="whatsapp" size={30} />
       </a>
     </>
   );
