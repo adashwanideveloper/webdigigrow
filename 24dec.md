@@ -15,7 +15,8 @@ The owner disliked the technology style too (dark blue, light blue, yellow, blue
 | 5 | "Watch your idea turn into a live website" | Done, live since 25 December (Step 47) |
 | 6 | "CRM, apps and dashboards your team will open every day" | Done, live since 25 December (Step 48) |
 | 7 | "Problems we hear every week" | Done, live since 25 December (Step 49) |
-| 8 | "The technology behind our websites and apps" | Next, still in the old style |
+| 8 | "The technology behind our websites and apps" | Done, live since 25 December (Step 50) |
+| 9 | Banner "Not sure what to build first? Tell us the problem." (shows a person, must go) | Next, still in the old style |
 | after | The other home sections, footer, then inner pages, share image, PDF brochure | Old style |
 
 - **What the owner said:** the first version of step 1 (graphite, white, one vermilion accent, a calm studio photo) was "30 percent" good. They like the red and want everything bright and shining like oil pastel, high contrast, more realistic, with unique, logical, animated sections, and a logo with a less simple font.
@@ -34,9 +35,10 @@ The owner disliked the technology style too (dark blue, light blue, yellow, blue
 - **Build stage:** a photographed monitor stays in place while the visitor scrolls through six steps (`LiveBuild.jsx`, `styles/build.css`, pictures in `public/assets/img/home/build/`). The website of "XYZ Cakes" grows on its screen from chat to first orders, glossy things pop up around it, a rocket takes off at launch, the wall changes colour (`tone` in `buildSteps`). `ScrollScenes.jsx` writes the step. Without motion all steps are listed beside the finished website.
 - **Software, the turntable:** six photographed laptop-and-phone sets go round in 3D (`Systems.jsx`, `Turntable.jsx`, `SystemScreens.jsx`, `styles/turntable.css`, pictures in `public/assets/img/home/systems/`). One photo of the set (`stand.webp`) serves all six; the systems are live HTML. A click on a neighbour, a swipe or a tab turns the table. The old `Screens.jsx`, `Tabs.jsx`, `Strips.jsx` and `home-screens.css` are gone.
 - **Problems, before and after:** one stage with a handle (`Problems.jsx`, `BeforeAfter.jsx`, `styles/problems.css`, pictures in `public/assets/img/home/problems/`). Left of the handle is the mess, right of it the fix: leaking and full bucket, tangled phones and sorted chats, paper towers and a billing screen, snail and racing car, heap of pins and a city model, pile of telephones and a robot. The handle uncovers the problem, waits, then wipes it away; it is a range input, so visitors can drag it. Each problem has two colours (`tones` in `challenges`, `data/home.js`). `Rail.jsx` and the `pb-*` photos of people are gone.
+- **Technology, the keyboard:** a glossy keyboard on a turquoise desk (`Technology.jsx`, `Keyboard.jsx`, `styles/keyboard.css`, pictures in `public/assets/img/home/keyboard/`). One key for each of the 43 tools, coloured by group (`techGroups` and `tech` in `data/tech.js`, each tool with a one-line `use`). A group lights its keys, the small screen explains it, a photographed knob turns; the space bar and Enter are buttons. One photographed white keycap, tinted in ten colours, is stretched to every size with `border-image`. On phones the chosen group's keys move to the top.
 - **Photographs:** glossy, vivid advertising look, sharp from front to back. No people or hands, nothing empty or blurred, no invented lettering or brands. Give a changed photo a new file name, or Next.js keeps showing the old one.
 - **Names on screens:** placeholders only (XYZ, ABC, PQR, LMN), never real-sounding ones.
-- **If a deploy fails:** the live site keeps running the previous version. Check https://api.github.com/repos/userAshwani/webdigigrow/actions/runs, build a clean copy, and if that works run the deploy again with an empty commit (happened with Step 46).
+- **If a deploy fails:** the live site keeps running the previous version. Check https://api.github.com/repos/userAshwani/webdigigrow/actions/runs, build a clean copy, and if that works run the deploy again with an empty commit (happened with Steps 46 and 49; both times the server stopped after about 90 seconds and the second run worked).
 - **Also asked for:** no border on one side of a box, and no line in the footer saying that photographs are AI-generated (remove it in the footer step).
 - **Files:** `components/home/Hero.jsx`, `HeroStage.jsx`, `HeroScreens.jsx`, `styles/hero.css`, `data/banners.js`, `lib/festivals.js`, `public/assets/img/home/hero/`.
 
@@ -176,7 +178,7 @@ The finished state is plain CSS. Motion only plays on top of it, inside `@media 
 
 `FirstPaint.jsx` adds the class `is-fresh` on a new visit only. It lets the browser lay out sections below the screen later, which halved the first paint on slow phones. It is left off for Back, reload and `#links`, because rough heights sent visitors to the wrong section. Do not make that rule permanent again.
 
-Two traps: a script must not measure elements when the page loads, because that forces the layout it was meant to skip. And if React controls an element's `className`, it wipes `.is-live`, so use a data attribute for changing state (see `TechGrid.jsx`).
+Two traps: a script must not measure elements when the page loads, because that forces the layout it was meant to skip. And if React controls an element's `className`, it wipes `.is-live`, so keep `data-live` on an element whose `className` never changes.
 
 ## 7. Files that belong to the redesign
 

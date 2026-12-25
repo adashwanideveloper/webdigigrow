@@ -11,7 +11,7 @@ import LiveBuild from "@/components/home/LiveBuild";
 import Services from "@/components/home/Services";
 import Problems from "@/components/home/Problems";
 import Systems from "@/components/home/Systems";
-import TechGrid from "@/components/home/TechGrid";
+import Technology from "@/components/home/Technology";
 import WorldMap from "@/components/home/WorldMap";
 import EnquiryFields from "@/components/site/EnquiryFields";
 import Icon from "@/components/ui/Icon";
@@ -22,7 +22,6 @@ import { cities, cityPath } from "@/data/cities";
 import { buildOptions, chooseItems, costRows, delhiAreas, homeFaqs } from "@/data/home";
 import { INDIA_PATH, indiaCities, indiaCityPath } from "@/data/indiaCities";
 import { HUB_PATH, regionPath, regions } from "@/data/regions";
-import { tech, techGroups } from "@/data/tech";
 
 // The home page. Text and links: data/home.js. Styles: styles/homepage.css
 // (wd-).
@@ -109,26 +108,7 @@ export default function HomePage() {
       <Problems />
 
       {/* ---------- 9. Technology ---------- */}
-      <section className="wd-sec is-soft" id="technology">
-        <div className="container">
-          <Head
-            title={
-              <>
-                The technology <em>behind our websites and apps</em>
-              </>
-            }
-          >
-            <p>Proven, widely used tools, so any good developer can take your project forward. Pick a group to see what we use where.</p>
-          </Head>
-          <TechGrid groups={techGroups} items={tech}>
-            <li className="wd-tech__more">
-              <Link href="/custom-software-development">
-                Something else in use? We connect to it <Icon name="arrowRight" size={18} />
-              </Link>
-            </li>
-          </TechGrid>
-        </div>
-      </section>
+      <Technology />
 
       {/* ---------- 10. Banner ---------- */}
       <section className="wd-ask" data-live>
