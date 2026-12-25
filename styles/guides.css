@@ -5,6 +5,7 @@
    ========================================================================== */
 
 .gd {
+  --wait: 6.5s;
   --ink: #17181d;
   --go: cubic-bezier(0.2, 0.7, 0.2, 1);
   --turn: 0.85s cubic-bezier(0.5, 0, 0.15, 1);
@@ -201,15 +202,6 @@
   font-size: 16px;
 }
 
-.gd-timer {
-  position: absolute;
-  inset: auto 0 0;
-  height: 5px;
-  background: var(--c);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-}
-
 .gd-cover {
   position: absolute;
   inset: 0;
@@ -334,19 +326,11 @@
     transition: transform var(--turn);
   }
 
-  .is-seen .is-on :is(.gd-page > *:not(.gd-timer), .gd-back > *) {
+  .is-seen .is-on :is(.gd-page > *, .gd-back > *) {
     animation: hx-in 0.45s 0.5s var(--go) backwards;
   }
 
-  .gd-timer {
-    animation: hx-timer 6.5s linear forwards paused;
-  }
-
-  .is-seen .gd-timer {
-    animation-play-state: running;
-  }
-
-  .gd-box:has(.gd-shelf :is(.gd-page, .gd-back):hover, .gd-shelf :focus-visible) .gd-timer {
+  .gd-box:has(.gd-shelf :is(.gd-page, .gd-back):hover, .gd-shelf :focus-visible) .wd-ring {
     animation-play-state: paused;
   }
 }

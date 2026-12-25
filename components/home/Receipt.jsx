@@ -41,10 +41,9 @@ export default function Receipt({ children }) {
             {costRows.map((r, i) => (
               <button key={r.key} type="button" aria-pressed={i === on} onClick={() => (i === on ? setPlay(false) : change(() => pick(i)))}>
                 <Icon name={r.icon} size={19} /> {r.type}
-                {i === on && play ? <i key={on} className="ct-timer" onAnimationEnd={() => change(next)} /> : null}
               </button>
             ))}
-            <PlayButton play={play} setPlay={setPlay} what="the projects" />
+            <PlayButton play={play} setPlay={setPlay} what="the projects" turn={on} onEnd={() => change(next)} />
           </div>
         </div>
         <div className="ct-tape" style={{ "--from": row.from / WEEKS, "--to": row.to / WEEKS }} aria-hidden="true">

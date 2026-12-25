@@ -17,7 +17,7 @@ export default function Faqs() {
   return (
     <section className="fq" id="faqs">
       <JsonLd data={schema} />
-      <GumballMachine items={homeFaqs} hours={business.hoursLabel}>
+      <GumballMachine items={homeFaqs}>
         <h2>Questions about website and app development</h2>
         <p>Can&apos;t find yours? Ask on a call or WhatsApp. We usually reply the same working day.</p>
         <div className="fq-ask">

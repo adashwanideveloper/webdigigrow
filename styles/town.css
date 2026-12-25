@@ -6,6 +6,7 @@
    ========================================================================== */
 
 .tw {
+  --wait: 5.25s;
   --ink: #17181d;
   --soft: #f4f3f1;
   --go: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -343,15 +344,6 @@
   color: var(--ink);
 }
 
-.tw-timer {
-  position: absolute;
-  inset: auto 0 0;
-  height: 4px;
-  background: var(--on);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-}
-
 .tw .wd-play {
   border-radius: 50%;
 }
@@ -404,15 +396,7 @@
     animation: tw-wheel 1.33s cubic-bezier(0.4, 0, 0.3, 1) both;
   }
 
-  .tw-timer {
-    animation: hx-timer 5.25s linear forwards paused;
-  }
-
-  .is-seen .tw-timer {
-    animation-play-state: running;
-  }
-
-  .tw-box:has(.tw-cards:hover, .tw-cards :focus-visible) .tw-timer {
+  .tw-box:has(.tw-cards:hover, .tw-cards :focus-visible) .wd-ring {
     animation-play-state: paused;
   }
 }

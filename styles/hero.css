@@ -29,6 +29,10 @@
 
 /* ---------- Stage ---------- */
 
+.hx {
+  --wait: 5.25s;
+}
+
 .hx-stage {
   position: relative;
   height: clamp(500px, 100svh - 190px, min(880px, 43vw));
@@ -352,15 +356,6 @@
 
 .hx-tabs [aria-pressed="true"] small {
   color: inherit;
-}
-
-.hx-timer {
-  position: absolute;
-  inset: auto 0 0;
-  height: 4px;
-  background: var(--on);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
 }
 
 .hx-tabs .wd-play {
@@ -1042,15 +1037,7 @@
     animation: hx-near 6.3s linear both;
   }
 
-  .hx-timer {
-    animation: hx-timer 5.25s linear forwards paused;
-  }
-
-  .hx.is-seen .hx-timer {
-    animation-play-state: running;
-  }
-
-  .hx:has(.hx-front :focus-visible, .hx-tabs button:not(.wd-play):is(:hover, :focus-visible)) .hx-timer {
+  .hx:has(.hx-front :focus-visible, .hx-tabs button:not(.wd-play):is(:hover, :focus-visible)) .wd-ring {
     animation-play-state: paused;
   }
 
@@ -1156,10 +1143,6 @@
 @keyframes hx-near {
   to { transform: scale(1.03); transform-origin: 75% 60%; }
   from { transform: none; transform-origin: 75% 60%; }
-}
-
-@keyframes hx-timer {
-  to { transform: none; }
 }
 
 @keyframes hs-scroll {

@@ -43,7 +43,7 @@ export default function BeforeAfter({ items }) {
 
   return (
     <div ref={box} className={`pb-box${seen ? " is-seen" : ""}`}>
-      <div className={`pb-stage is-turn-${turn % 2}${held === null ? "" : " is-held"}`} style={held === null ? { "--from": from } : { "--x": held }}>
+      <div className={`pb-stage is-turn-${turn % 2}${held === null ? "" : " is-held"}`} style={held === null ? { "--from": from } : { "--pb-x": held }}>
         <div className="pb-view" aria-hidden="true">
           {items.map((p, i) =>
             ["b", "a"].map((side, n) => (
@@ -81,11 +81,10 @@ export default function BeforeAfter({ items }) {
             <button key={p.key} type="button" className={`tone-${p.tones[1]}`} aria-pressed={i === on} onClick={() => change(() => pick(i))}>
               <Image src={`${PIC}/${p.key}-${i === on ? "after" : "before"}.webp`} alt="" width={120} height={90} sizes="96px" />
               <b>{p.name}</b>
-              {i === on && play ? <i key={turn} className="pb-timer" onAnimationEnd={() => change(next)} /> : null}
             </button>
           ))}
         </div>
-        <PlayButton play={play} setPlay={resume} what="the problems and fixes" />
+        <PlayButton play={play} setPlay={resume} what="the problems and fixes" turn={turn} onEnd={() => change(next)} />
       </div>
     </div>
   );

@@ -40,7 +40,6 @@ export default function ServiceShelf({ items }) {
             <div id={`service-${s.key}`} role="region" aria-labelledby={`service-${s.key}-name`} className="sv-open" inert={i !== on}>
               <div className="sv-inner">{s.panel}</div>
             </div>
-            {i === on && play ? <i key={on} className="sv-timer" onAnimationEnd={next} /> : null}
           </li>
         ))}
       </ul>
@@ -48,7 +47,7 @@ export default function ServiceShelf({ items }) {
         <p>
           <b>{String(on + 1)}</b> of {items.length}
         </p>
-        <PlayButton play={play} setPlay={setPlay} what="the services" />
+        <PlayButton play={play} setPlay={setPlay} what="the services" turn={on} onEnd={next} />
         <button type="button" className="sv-step" aria-label="Previous service" onClick={() => pick(on - 1)}>
           <Icon name="arrowRight" size={20} />
         </button>

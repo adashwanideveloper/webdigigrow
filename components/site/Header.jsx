@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -27,6 +28,8 @@ export default function Header() {
   // it out of every page's initial HTML.
   const [mounted, setMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // The van waits behind the left edge; its pictures load at the first scroll.
+  const [van, setVan] = useState(false);
   const toggleRef = useRef(null);
   const navRef = useRef(null);
   // A soft pill slides under whichever menu link the mouse is over.
@@ -43,7 +46,10 @@ export default function Header() {
 
   // A thin border appears under the header once the page is scrolled.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 4);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 4);
+      if (window.scrollY > 4) setVan(true);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -77,13 +83,13 @@ export default function Header() {
       <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
         <div className="container site-header__inner">
           <Link href="/" className="site-header__brand" aria-label="WebDigiGrow home">
-            <Logo height={48} priority />
+            <Logo height={42} priority />
           </Link>
 
           <nav className="nav" aria-label="Main" ref={navRef} onMouseOver={movePill} onMouseLeave={() => setPill(null)}>
             <span
               className={`nav__pill${pill ? " is-on" : ""}`}
-              style={pill ? { "--x": `${pill.x}px`, "--w": `${pill.w}px` } : undefined}
+              style={pill ? { "--pill-x": `${pill.x}px`, "--pill-w": `${pill.w}px` } : undefined}
               aria-hidden="true"
             />
             <div className="nav__item">
@@ -107,6 +113,15 @@ export default function Header() {
                       </span>
                     </Link>
                   ))}
+                  <Link href="/services" className="mega__link">
+                    <span className="mega__icon is-all">
+                      <Icon name="arrowRight" size={20} />
+                    </span>
+                    <span>
+                      <strong>All services</strong>
+                      <small>See everything on one page</small>
+                    </span>
+                  </Link>
                 </div>
                 <div className="mega__side">
                   <p className="mega__label">Solutions</p>
@@ -169,6 +184,15 @@ export default function Header() {
             </button>
           </div>
         </div>
+        {/* It drives along the header and shows how far down the page one is. */}
+        {van ? (
+          <span className="header-van" aria-hidden="true">
+            <Image src="/assets/img/home/town/van.webp" alt="" width={420} height={225} sizes="48px" />
+            {[15.5, 83.8].map((x) => (
+              <Image key={x} src="/assets/img/home/town/wheel.webp" alt="" width={160} height={160} sizes="16px" style={{ left: `${x}%` }} />
+            ))}
+          </span>
+        ) : null}
       </header>
 
       <div id="site-drawer" className={`drawer${open ? " is-open" : ""}`} aria-hidden={!open} inert={!open}>
@@ -177,7 +201,7 @@ export default function Header() {
         <div className="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="drawer__head">
             <Link href="/" aria-label="WebDigiGrow home">
-              <Logo height={38} />
+              <Logo height={36} />
             </Link>
             <button type="button" className="menu-toggle" style={{ display: "grid" }} aria-label="Close menu" onClick={() => setOpen(false)}>
               <Icon name="close" size={22} />
@@ -224,7 +248,7 @@ export default function Header() {
             <button type="button" className="btn btn--grad btn--block" data-quote onClick={() => setOpen(false)}>
               Get a free quote
             </button>
-            <a className="btn btn--ghost btn--block" href={`tel:${business.phone}`}>
+            <a className="btn btn--block drawer__call" href={`tel:${business.phone}`}>
               <Icon name="phone" size={18} /> {business.phoneDisplay}
             </a>
             <a className="btn btn--wa btn--block" href={whatsappLink()} target="_blank" rel="noopener noreferrer">

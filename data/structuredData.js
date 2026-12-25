@@ -49,12 +49,6 @@ export const structuredData = {
   },
   "areaServed": areaServedSchema(),
   "hasMap": googleMapsLink(),
-  "openingHoursSpecification": business.hours.map((h) => ({
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": h.day,
-    "opens": h.opens,
-    "closes": h.closes
-  })),
   "priceRange": "₹₹",
   "sameAs": sameAs,
   "hasOfferCatalog": {

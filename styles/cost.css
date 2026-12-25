@@ -4,6 +4,7 @@
    ========================================================================== */
 
 .ct {
+  --wait: 5.5s;
   --ink: #17181d;
   --go: cubic-bezier(0.2, 0.7, 0.2, 1);
   --b: #17181d;
@@ -94,15 +95,6 @@
 .ct-types [aria-pressed="true"] {
   background: var(--ink) !important;
   color: #fff !important;
-}
-
-.ct-timer {
-  position: absolute;
-  inset: auto 0 0;
-  height: 4px;
-  background: #ffc800;
-  transform: scaleX(0);
-  transform-origin: 0 50%;
 }
 
 .ct .wd-play {
@@ -391,15 +383,7 @@
     animation: ct-hum 0.11s 10 alternate;
   }
 
-  .ct-timer {
-    animation: hx-timer 5.5s linear forwards paused;
-  }
-
-  .is-seen .ct-timer {
-    animation-play-state: running;
-  }
-
-  .ct-box:has(.ct-till:hover, .ct-till :focus-visible) .ct-timer {
+  .ct-box:has(.ct-till:hover, .ct-till :focus-visible) .wd-ring {
     animation-play-state: paused;
   }
 }

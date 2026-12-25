@@ -69,11 +69,10 @@ export default function DepartureBoard({ groups }) {
           {groups.map((g, i) => (
             <button key={g.key} type="button" aria-pressed={i === on} onClick={() => pick(i)}>
               {g.name}
-              {i === on && play ? <b key={on} className="dp-timer" onAnimationEnd={next} /> : null}
             </button>
           ))}
         </div>
-        <PlayButton play={play} setPlay={setPlay} what="the board" />
+        <PlayButton play={play} setPlay={setPlay} what="the board" turn={on} onEnd={next} />
       </div>
       <div className="dp-lists">
         {groups.map((g, i) => (

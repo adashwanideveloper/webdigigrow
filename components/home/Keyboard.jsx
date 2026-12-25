@@ -70,7 +70,6 @@ export default function Keyboard() {
             <span>
               {g.label} <small>{g.id === "all" ? tech.length : tech.filter((t) => t.group === g.id).length}</small>
             </span>
-            {i === on && play ? <i key={on} className="kb-timer" onAnimationEnd={next} /> : null}
           </button>
         ))}
       </div>
@@ -125,7 +124,7 @@ export default function Keyboard() {
         </button>
         <div className="kb-last">
           <div className="kb-cap" style={cap("white")}>
-            <PlayButton play={play} setPlay={setPlay} what="the keyboard" />
+            <PlayButton play={play} setPlay={setPlay} what="the keyboard" turn={on} onEnd={next} />
           </div>
           <Link className="kb-cap kb-space" style={cap("white")} href="/custom-software-development">
             <span>

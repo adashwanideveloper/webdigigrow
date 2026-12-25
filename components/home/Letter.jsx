@@ -39,8 +39,8 @@ export default function Letter({ children }) {
       <div className="lt-post" aria-hidden="true">
         <Image className="lt-pillar" src={`${PIC}/post-box.webp`} alt="" width={540} height={1031} sizes="(max-width: 1000px) 170px, 250px" />
         <p className="lt-plate">
-          <b>Mon to Sat</b>
-          <span>10 am – 7 pm</span>
+          <b>Your ideas</b>
+          <span>go in here</span>
         </p>
         <Image className="lt-envelope" src={`${PIC}/envelope.webp`} alt="" width={480} height={306} sizes="190px" />
       </div>

@@ -2,7 +2,7 @@
 // target country, each with its own time-zone fit, compliance needs, typical
 // projects and questions.
 //
-// Our working hours are 10:00–19:00 IST (UTC+5:30, no daylight saving).
+// India time is UTC+5:30, without daylight saving.
 
 export const HUB_PATH = "/offshore-development-india";
 export const regionPath = (slug) => `/web-app-development-${slug}`;

@@ -34,6 +34,7 @@
 
 /* Pause and play. */
 .wd-play {
+  position: relative;
   display: grid;
   place-items: center;
   flex: none;
@@ -50,6 +51,45 @@
 .wd-play:hover {
   background: var(--ink);
   color: #fff;
+}
+
+/* The loading circle round the button: --wait is how long it takes. */
+@property --wd-turn {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.wd .wd-play > .wd-ring {
+  position: absolute;
+  inset: 3px;
+  display: block;
+  width: auto;
+  height: auto;
+  border-radius: 50%;
+  background: conic-gradient(#e81818 var(--wd-turn), rgb(23 24 29 / 0.17) 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4.5px), #000 calc(100% - 3.9px));
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wd-ring {
+    animation: wd-turn var(--wait, 5.5s) linear forwards paused;
+  }
+
+  .is-seen .wd-ring {
+    animation-play-state: running;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wd .wd-play > .wd-ring {
+    display: none;
+  }
+}
+
+@keyframes wd-turn {
+  to { --wd-turn: 100%; }
 }
 
 /* Letters for a tool without a logo (TechMark.jsx). */

@@ -88,7 +88,7 @@ This rhythm works for websites, apps and long-running products alike.
 
 ## How WebDigiGrow works with clients abroad
 
-WebDigiGrow Website & App Development works Monday to Saturday, 10 am to 7 pm IST, and agrees a regular call window with every client abroad. You get a daily written update, a weekly preview link and one named contact for the project. See the shared hours for your city on our pages for the [USA](/web-app-development-usa), the [UK](/web-app-development-uk), [Germany](/web-app-development-germany), [Canada](/web-app-development-canada), [Australia](/web-app-development-australia) and the [UAE](/web-app-development-uae).
+WebDigiGrow Website & App Development agrees a regular call window with every client abroad. You get a daily written update, a weekly preview link and one named contact for the project. See the shared hours for your city on our pages for the [USA](/web-app-development-usa), the [UK](/web-app-development-uk), [Germany](/web-app-development-germany), [Canada](/web-app-development-canada), [Australia](/web-app-development-australia) and the [UAE](/web-app-development-uae).
 
 If you are still deciding whether to work with a remote team, start with our guide to [outsourcing website and app development to India](/blog/outsource-web-app-development-india).
 

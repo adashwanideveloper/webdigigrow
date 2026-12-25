@@ -184,11 +184,10 @@ export default function HeroStage({ banners, festival: fromServer }) {
             <button key={b.key} type="button" className={`tone-${b.tone}`} aria-pressed={i === on} onClick={() => change(() => pick(i))}>
               <b>{b.tab}</b>
               <small>{b.note}</small>
-              {i === on && play ? <i key={b.key} className="hx-timer" onAnimationEnd={() => change(next)} /> : null}
             </button>
           ))}
         </div>
-        <PlayButton play={play} setPlay={setPlay} what="the banners" />
+        <PlayButton play={play} setPlay={setPlay} what="the banners" turn={shown[on].key} onEnd={() => change(next)} />
       </div>
     </section>
   );

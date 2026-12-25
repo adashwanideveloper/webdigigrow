@@ -7,6 +7,7 @@
 .tone-white { --c: #f7f7f5; --on: #17181d; }
 
 .kb {
+  --wait: 5.5s;
   --ink: #17181d;
   --go: cubic-bezier(0.2, 0.7, 0.2, 1);
   --row: clamp(74px, (100svh - 432px) / 3.5, 100px);
@@ -293,16 +294,6 @@ i.kb-cap::before {
   font-weight: 600;
 }
 
-.kb-timer {
-  position: absolute;
-  inset: auto 14px 12px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--on);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-}
-
 .kb-plate {
   display: grid;
   grid-template-columns: repeat(15, minmax(0, 1fr));
@@ -386,6 +377,14 @@ i.kb-cap::before {
   color: var(--ink);
 }
 
+/* The key is wide; the circle on it stays round. */
+.wd .kb .wd-play > .wd-ring {
+  inset: 50% auto auto 50%;
+  width: 34px;
+  height: 34px;
+  margin: -17px;
+}
+
 .wd .kb :focus-visible {
   z-index: 2;
   outline: 3px solid #fff;
@@ -409,15 +408,7 @@ i.kb-cap::before {
     animation: hx-in 0.4s var(--go);
   }
 
-  .kb-timer {
-    animation: hx-timer 5.5s linear forwards paused;
-  }
-
-  .is-seen .kb-timer {
-    animation-play-state: running;
-  }
-
-  .kb-board:has(.kb-plate li:hover, .kb-screen:hover, .kb-plate :focus-visible) .kb-timer {
+  .kb-board:has(.kb-plate li:hover, .kb-screen:hover, .kb-plate :focus-visible) .wd-ring {
     animation-play-state: paused;
   }
 

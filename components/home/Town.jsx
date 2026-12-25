@@ -99,11 +99,10 @@ export default function Town({ stops, children }) {
                 <Icon name={s.icon} size={20} />
               </i>
               <b>{s.short}</b>
-              {i === on && play ? <i key={on} className="tw-timer" onAnimationEnd={() => go(next)} /> : null}
             </button>
           ))}
         </div>
-        <PlayButton play={play} setPlay={setPlay} what="the street" />
+        <PlayButton play={play} setPlay={setPlay} what="the street" turn={on} onEnd={() => go(next)} />
       </div>
     </div>
   );

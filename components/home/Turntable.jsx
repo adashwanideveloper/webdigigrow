@@ -53,11 +53,10 @@ export default function Turntable({ items, children }) {
           {items.map((p, i) => (
             <button key={p.key} type="button" aria-pressed={i === on} onClick={() => pick(i)}>
               <Icon name={p.icon} size={19} /> {p.name}
-              {i === on && play ? <i key={on} className="tt-timer" onAnimationEnd={next} /> : null}
             </button>
           ))}
         </div>
-        <PlayButton play={play} setPlay={setPlay} what="the turntable" />
+        <PlayButton play={play} setPlay={setPlay} what="the turntable" turn={on} onEnd={next} />
       </div>
 
       <div className="tt-table" aria-hidden="true" {...swipe}>

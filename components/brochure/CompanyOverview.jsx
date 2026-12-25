@@ -393,7 +393,7 @@ export default function CompanyOverview() {
               <Icon name="mapPin" size={16} /> {business.serviceAreaLabel}
             </span>
             <span>
-              <Icon name="clock" size={16} /> Monday to Saturday, 10 am to 7 pm
+              <Icon name="clock" size={16} /> Usually a reply the same working day
             </span>
             <span>
               <Icon name="star" size={16} /> {business.googleRating.toFixed(1)} rating on Google

@@ -6,6 +6,7 @@
    ========================================================================== */
 
 .tt {
+  --wait: 5.6s;
   --ink: #17181d;
   --text: #45474f;
   --soft: #f4f3f1;
@@ -122,15 +123,6 @@
 .tt-tabs > div > [aria-pressed="true"] {
   background: var(--ink);
   color: #fff;
-}
-
-.tt-timer {
-  position: absolute;
-  inset: auto 0 0;
-  height: 4px;
-  background: var(--c);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
 }
 
 .tt .wd-play {
@@ -675,15 +667,7 @@
     transition: transform 0.6s cubic-bezier(0.45, 0, 0.15, 1), opacity 0.35s;
   }
 
-  .tt-timer {
-    animation: hx-timer 5.6s linear forwards paused;
-  }
-
-  .is-seen .tt-timer {
-    animation-play-state: running;
-  }
-
-  .tt-box:has(.tt-cards:hover, .tt-set.is-on:hover, .tt-cards :focus-visible) .tt-timer {
+  .tt-box:has(.tt-cards:hover, .tt-set.is-on:hover, .tt-cards :focus-visible) .wd-ring {
     animation-play-state: paused;
   }
 

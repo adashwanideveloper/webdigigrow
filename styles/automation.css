@@ -5,6 +5,7 @@
    ========================================================================== */
 
 .am {
+  --wait: 5.6s;
   --ink: #17181d;
   --floor: #b9d532;
   --go: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -265,7 +266,7 @@
 }
 
 .am-label i,
-.am-jobs button i:not(.am-timer) {
+.am-jobs button i {
   display: grid;
   place-items: center;
   flex: none;
@@ -369,15 +370,6 @@
   color: #d3d4d9;
 }
 
-.am-timer {
-  position: absolute;
-  inset: auto 0 0;
-  height: 5px;
-  background: #b4ea00;
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-}
-
 .am .wd-play {
   position: absolute;
   top: -58px;
@@ -405,14 +397,6 @@
 /* ---------- Motion: one job takes 5.6 seconds ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  .am-timer {
-    animation: hx-timer 5.6s linear forwards paused;
-  }
-
-  .is-seen .am-timer {
-    animation-play-state: running;
-  }
-
   .is-seen .am-belt {
     animation: am-roll 1.12s linear infinite;
   }

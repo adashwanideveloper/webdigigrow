@@ -5,6 +5,7 @@
    ========================================================================== */
 
 .fs {
+  --wait: 5.5s;
   --ink: #17181d;
   --text: #45474f;
   --go: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -121,17 +122,6 @@
 .fs-card textarea::placeholder {
   color: #5b5d66;
   opacity: 1;
-}
-
-.fs-timer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background: #e81818;
-  transform: scaleX(0);
-  transform-origin: 0 50%;
 }
 
 .fs-steps {
@@ -366,15 +356,7 @@
     transition: opacity 0.25s;
   }
 
-  .fs-timer {
-    animation: hx-timer 5.5s linear forwards paused;
-  }
-
-  .is-seen .fs-timer {
-    animation-play-state: running;
-  }
-
-  .fs-box:has(.fs-card:hover, .fs-card :focus-visible) .fs-timer {
+  .fs-box:has(.fs-card:hover, .fs-card :focus-visible) .wd-ring {
     animation-play-state: paused;
   }
 }
@@ -461,6 +443,6 @@
   }
 
   .fs-actions .wd-play {
-    display: none;
+    margin: 0 auto;
   }
 }

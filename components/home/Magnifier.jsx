@@ -68,13 +68,12 @@ export default function Magnifier({ children, reviews }) {
             <article key={c.key} className={`tone-${c.tone}${i === on ? " is-on" : ""}`}>
               <h3>{c.q}</h3>
               <p>{c.a}</p>
-              {i === on && play ? <i key={on} className="ch-timer" onAnimationEnd={next} /> : null}
             </article>
           ))}
         </div>
         <div className="ch-actions">
           {reviews}
-          <PlayButton play={play} setPlay={setPlay} what="the questions" />
+          <PlayButton play={play} setPlay={setPlay} what="the questions" turn={on} onEnd={next} />
         </div>
       </div>
 

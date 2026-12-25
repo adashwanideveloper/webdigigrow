@@ -178,34 +178,63 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: #fff;
+  background: linear-gradient(#ee2020, #dc1313 46%, #cf0f0f);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
+  color: #fff;
   transition: box-shadow 0.2s;
 }
 
 .site-header.is-scrolled {
-  box-shadow: 0 14px 34px -24px rgba(28, 30, 36, 0.5);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 12px 26px -14px rgb(60 0 0 / 0.6);
 }
 
-/* How far down the page the visitor is. */
+/* The van shows how far down the page one is; its wheels turn with the page. */
+.header-van {
+  display: none;
+}
+
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .site-header::after {
-      content: "";
+    .header-van {
       position: absolute;
-      inset: auto 0 0;
-      height: 3px;
-      background: var(--amber);
-      transform: scaleX(0);
-      transform-origin: 0 50%;
-      animation: page-progress linear both;
+      bottom: 0;
+      left: 0;
+      display: block;
+      width: 38px;
+      pointer-events: none;
+      animation: van-ride linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .header-van img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .header-van img + img {
+      position: absolute;
+      top: 84.5%;
+      width: 16.1%;
+      translate: -50% -50%;
+      animation: van-wheel linear both;
       animation-timeline: scroll(root);
     }
   }
 }
 
-@keyframes page-progress {
+@keyframes van-ride {
+  from {
+    transform: translateX(-46px);
+  }
   to {
-    transform: none;
+    transform: translateX(calc(100vw - 58px));
+  }
+}
+
+@keyframes van-wheel {
+  to {
+    rotate: 9000deg;
   }
 }
 
@@ -220,12 +249,25 @@
 }
 
 /* The header tightens a little once the page scrolls. */
+.site-header :is(.nav__link, .site-header__brand, .header-actions > *):focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
 .site-header.is-scrolled .site-header__inner {
   height: calc(var(--header-h) - 8px);
 }
 
+/* The logo stands on a white plate, as in the footer. */
 .site-header__brand {
+  position: relative;
+  z-index: 1;
   flex: none;
+  padding: 6px 13px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 12px rgb(90 0 0 / 0.3), inset 0 -2px 0 rgb(0 0 0 / 0.08);
   transition: transform 0.3s var(--ease);
 }
 
@@ -249,19 +291,19 @@
   top: 50%;
   left: 0;
   z-index: 0;
-  width: var(--w, 0);
+  width: var(--pill-w, 0px);
   height: 40px;
   border-radius: 10px;
-  background: var(--blue-tint);
+  background: #ffc800;
   opacity: 0;
-  transform: translate(var(--x, 0), -50%) scale(0.9);
+  transform: translate(var(--pill-x, 0px), -50%) scale(0.9);
   transition: transform 0.35s var(--ease), width 0.35s var(--ease), opacity 0.2s;
   pointer-events: none;
 }
 
 .nav__pill.is-on {
   opacity: 1;
-  transform: translate(var(--x, 0), -50%) scale(1);
+  transform: translate(var(--pill-x, 0px), -50%) scale(1);
 }
 
 /* Links sit above the pill. The nav and its items stay unpositioned so the
@@ -284,13 +326,19 @@
   padding: 8px 12px;
   border-radius: 10px;
   font-size: 16px;
-  font-weight: 550;
-  color: var(--ink);
+  font-weight: 600;
+  color: #fff;
   transition: background-color 0.2s, color 0.2s;
 }
 
 .nav__link:hover {
-  color: var(--blue-dark);
+  color: var(--ink);
+}
+
+/* While its menu is open, Services stays marked. */
+.nav__item:is(:hover, :focus-within) > .nav__link {
+  background: #ffc800;
+  color: var(--ink);
 }
 
 .nav__link svg {
@@ -304,8 +352,13 @@
 
 .nav__link[aria-current="page"],
 .nav__link.is-active {
-  background: var(--card);
+  background: #fff;
   color: var(--ink);
+}
+
+.nav__link[aria-current="page"]:hover,
+.nav__link.is-active:hover {
+  background: #ffc800;
 }
 
 /* Services menu. */
@@ -318,10 +371,11 @@
   display: grid;
   grid-template-columns: 1fr 300px;
   gap: 10px;
+  z-index: 2;
   background: #fff;
-  border: 1px solid var(--line-2);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-lg);
+  border-radius: 20px;
+  box-shadow: 0 30px 60px -20px rgb(60 0 0 / 0.55);
+  color: var(--ink);
   opacity: 0;
   visibility: hidden;
   transform: translate(-50%, 6px);
@@ -345,8 +399,9 @@
 .mega__main {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  align-content: start;
+  align-content: space-between;
   gap: 2px;
+  padding: 6px 2px;
 }
 
 .mega__side {
@@ -355,7 +410,7 @@
   gap: 1px;
   padding: 12px 10px;
   border-radius: var(--r-md);
-  background: var(--surface);
+  background: #fff3c4;
 }
 
 .mega__label {
@@ -383,11 +438,12 @@
 
 .mega__mini:hover {
   background: #fff;
-  color: var(--blue);
+  color: var(--ink);
 }
 
 .mega__link {
   display: flex;
+  align-items: center;
   gap: 14px;
   padding: 12px;
   border-radius: var(--r-md);
@@ -404,19 +460,30 @@
   width: 40px;
   height: 40px;
   flex: none;
-  border-radius: 12px;
-  background: var(--blue-tint);
-  color: var(--blue);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 24%, rgb(255 255 255 / 0.6), transparent 44%), var(--c, #e81818);
+  box-shadow: 0 5px 8px rgb(0 0 0 / 0.2), inset 0 -4px 5px rgb(0 0 0 / 0.18);
+  color: var(--on, #fff);
+  transition: transform 0.25s var(--ease);
 }
 
-.mega__icon {
-  transition: background-color 0.2s, color 0.2s;
+.mega__icon.is-all {
+  --c: #17181d;
+  --on: #fff;
 }
 
 .mega__link:hover .mega__icon {
-  background: var(--amber);
-  color: #fff;
+  transform: scale(1.1);
 }
+
+/* Service colours, in the order of data/services.js: the same as on the page. */
+:is(.mega__link, .drawer__sub a):nth-child(7n + 1) { --c: #e81818; --on: #fff; }
+:is(.mega__link, .drawer__sub a):nth-child(7n + 2) { --c: #de0a76; --on: #fff; }
+:is(.mega__link, .drawer__sub a):nth-child(7n + 3) { --c: #14dbe4; --on: #17181d; }
+:is(.mega__link, .drawer__sub a):nth-child(7n + 4) { --c: #ff7a00; --on: #17181d; }
+:is(.mega__link, .drawer__sub a):nth-child(7n + 5) { --c: #aee300; --on: #17181d; }
+:is(.mega__link, .drawer__sub a):nth-child(7n + 6) { --c: #08703c; --on: #fff; }
+:is(.mega__link, .drawer__sub a):nth-child(7n) { --c: #4a1fb8; --on: #fff; }
 
 /* "Not sure what you need?" card across the bottom of the menu. */
 .mega__promo {
@@ -425,8 +492,8 @@
   align-items: center;
   gap: 18px;
   padding: 18px 18px 18px 24px;
-  border-radius: 12px;
-  background: var(--ink);
+  border-radius: 14px;
+  background: linear-gradient(#ee2020, #cf0f0f);
 }
 
 .mega__promo strong {
@@ -439,7 +506,7 @@
 .mega__promo small {
   display: block;
   font-size: 14px;
-  color: #c9cacf;
+  color: #fff;
 }
 
 .mega__promo-go {
@@ -449,17 +516,17 @@
   flex: none;
   margin-left: auto;
   padding: 13px 20px;
-  border-radius: 8px;
-  background: var(--amber);
-  color: #fff;
-  font-weight: 600;
+  border-radius: 10px;
+  background: #ffc800;
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .mega__link strong {
   display: block;
-  font-weight: 500;
+  font-weight: 650;
   color: var(--ink);
-  font-size: 15px;
+  font-size: 15.5px;
 }
 
 .mega__link small {
@@ -473,20 +540,36 @@
   gap: 6px;
 }
 
+.header-actions {
+  position: relative;
+  z-index: 1;
+}
+
 .header-actions .btn {
   min-height: 46px;
-  border-radius: 8px;
-  font-weight: 600;
+  border: 0;
+  border-radius: 11px;
+  font-weight: 700;
 }
 
-.header-quote {
-  background: var(--amber);
-  color: var(--on-amber);
+.header-actions .header-wa,
+.header-actions .header-wa:hover {
+  background: #25d366;
+  color: var(--ink);
 }
 
-.header-quote:hover {
-  background: var(--ink);
-  color: #fff;
+.header-actions .header-wa svg {
+  color: inherit;
+}
+
+.header-actions .header-quote {
+  background: #ffc800;
+  color: var(--ink);
+}
+
+.header-actions .header-quote:hover {
+  background: #fff;
+  color: var(--ink);
 }
 
 .header-quote svg {
@@ -527,14 +610,14 @@
   width: 44px;
   height: 44px;
   border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--ink-2);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
   cursor: pointer;
 }
 
 .menu-toggle:hover {
-  background: var(--surface-2);
+  background: #ffc800;
 }
 
 /* The number is in the strip above, so the header keeps two clear actions. */
@@ -550,7 +633,7 @@
 
 @media (max-width: 400px) {
   .site-header__brand .logo {
-    height: 34px !important;
+    height: 29px !important;
   }
 }
 
@@ -576,8 +659,28 @@
     gap: 6px;
   }
 
+  .site-header__brand {
+    padding: 6px 10px;
+    border-radius: 10px;
+  }
+
   .site-header__brand .logo {
+    height: 33px;
+  }
+}
+
+@media (max-width: 345px) {
+  .site-header__brand .logo {
+    height: 24px !important;
+  }
+
+  .site-header :is(.header-icon, .menu-toggle) {
+    width: 37px;
     height: 40px;
+  }
+
+  .header-actions {
+    gap: 4px;
   }
 }
 
@@ -627,7 +730,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px 12px 20px;
+  padding: 12px 16px;
+  background: linear-gradient(#ee2020, #cf0f0f);
+}
+
+.drawer__head > a {
+  padding: 7px 12px;
+  border-radius: 11px;
+  background: #fff;
 }
 
 .drawer__nav {
@@ -642,8 +752,8 @@
   justify-content: space-between;
   padding: 14px 12px;
   border-radius: var(--r-sm);
-  font-size: 17px;
-  font-weight: 500;
+  font-size: 18px;
+  font-weight: 650;
   color: var(--ink);
   cursor: pointer;
   list-style: none;
@@ -654,8 +764,7 @@
 }
 
 .drawer__nav > a[aria-current="page"] {
-  background: var(--blue-tint);
-  color: var(--blue);
+  background: #ffc800;
 }
 
 .drawer__nav details[open] summary svg {
@@ -677,7 +786,13 @@
 }
 
 .drawer__sub a svg {
-  color: var(--blue);
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 24%, rgb(255 255 255 / 0.6), transparent 44%), var(--c);
+  color: var(--on);
 }
 
 .drawer__sub a[aria-current="page"],
@@ -881,6 +996,11 @@
 }
 
 /* WhatsApp in its own green. */
+.drawer .drawer__call {
+  background: var(--call);
+  color: #fff;
+}
+
 .drawer .btn--wa {
   background: var(--wa-bright);
   color: var(--ink);

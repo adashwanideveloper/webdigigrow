@@ -13,7 +13,7 @@ const tones = ["red", "yellow", "violet", "orange", "pink", "green", "turquoise"
 // answer. The list is plain <details>, so it also works without JavaScript. It
 // moves on by itself on wide screens only (styles/faqs.css): on a phone the
 // text would jump while somebody reads.
-export default function GumballMachine({ items, hours, children }) {
+export default function GumballMachine({ items, children }) {
   const { box, on, play, seen, setPlay, next, pick } = useAuto(items.length);
   const [turns, setTurns] = useState(0);
   const open = (move) => {
@@ -25,9 +25,9 @@ export default function GumballMachine({ items, hours, children }) {
     <div ref={box} className={`fq-box${seen ? " is-seen" : ""}`}>
       <div className="fq-words">
         {children}
-        <p className="fq-hours">
-          <Icon name="clock" size={18} /> {hours} <PlayButton play={play} setPlay={setPlay} what="the questions" />
-        </p>
+        <div className="fq-play">
+          <PlayButton play={play} setPlay={setPlay} what="the questions" turn={on} onEnd={() => open(next)} />
+        </div>
       </div>
 
       <div className={`fq-machine is-turn-${turns % 2}`} aria-hidden="true">
@@ -51,7 +51,6 @@ export default function GumballMachine({ items, hours, children }) {
               <Icon name="plus" size={20} />
             </summary>
             <p>{a}</p>
-            {i === on && play ? <i key={on} className="fq-timer" onAnimationEnd={() => open(next)} /> : null}
           </details>
         ))}
       </div>

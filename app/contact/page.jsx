@@ -55,7 +55,7 @@ function ContactCard() {
       </ul>
       <div className="ct-card__meta">
         <span>
-          <Icon name="clock" size={16} /> {business.hoursLabel}
+          <Icon name="clock" size={16} /> We usually reply the same working day
         </span>
         <span>
           <Icon name="mapPin" size={16} /> {business.serviceAreaLabel}
@@ -120,7 +120,7 @@ export default function ContactPage() {
       </section>
 
       <Faq faqs={generalFaqs.slice(1, 7)} schema={false} soft />
-      <CtaBand title="Prefer to talk it through?" text="Call or WhatsApp us during working hours. A quick chat is often the fastest way to a clear plan." tone="green" />
+      <CtaBand title="Prefer to talk it through?" text="Call or WhatsApp us. A quick chat is often the fastest way to a clear plan." tone="green" />
     </PageShell>
   );
 }

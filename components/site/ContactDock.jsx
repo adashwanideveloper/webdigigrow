@@ -6,8 +6,8 @@ import { business, whatsappLink } from "@/data/business";
 // green everywhere (--call, --wa in styles/site.css).
 export default function ContactDock() {
   return (
-    <>
-      <div className="dock" aria-label="Quick contact">
+    <aside aria-label="Call, WhatsApp or quote">
+      <div className="dock">
         <a className="dock__call" href={`tel:${business.phone}`}>
           <Icon name="phone" size={18} /> Call
         </a>
@@ -25,6 +25,6 @@ export default function ContactDock() {
       <a className="wa-float" href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat with WebDigiGrow on WhatsApp">
         <Icon name="whatsapp" size={30} />
       </a>
-    </>
+    </aside>
   );
 }

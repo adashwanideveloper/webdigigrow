@@ -39,7 +39,7 @@ export default function ContactBlock({ id = "contact", heading = "Let's talk abo
           </ul>
           <ul className="contact__meta">
             <li>
-              <Icon name="clock" size={18} /> Mon–Sat, 10am–7pm
+              <Icon name="clock" size={18} /> We usually reply the same working day
             </li>
             <li>
               <Icon name="mapPin" size={18} /> {business.serviceAreaLabel}

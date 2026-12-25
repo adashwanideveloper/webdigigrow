@@ -70,7 +70,6 @@ export default function Signpost({ children }) {
               setText(e.target.value);
             }}
           />
-          {play ? <i key={on} className="fs-timer" onAnimationEnd={next} /> : null}
           <div className="fs-steps" aria-live={own ? "polite" : "off"}>
             {firstSteps.map((s, i) => (
               <div key={s.key} className={`tone-${s.tone}${i === active ? " is-on" : ""}`} inert={i !== active}>
@@ -100,7 +99,7 @@ export default function Signpost({ children }) {
           <a className="hx-btn fs-call" href={`tel:${business.phone}`}>
             <Icon name="phone" size={19} /> {business.phoneDisplay}
           </a>
-          <PlayButton play={play} setPlay={setPlay} what="the examples" />
+          <PlayButton play={play} setPlay={setPlay} what="the examples" turn={on} onEnd={next} />
         </div>
       </div>
 

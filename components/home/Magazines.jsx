@@ -15,7 +15,7 @@ export default function Magazines({ items, children }) {
     <div ref={box} className={`gd-box${seen ? " is-seen" : ""}`}>
       <div className="gd-head">
         {children}
-        <PlayButton play={play} setPlay={setPlay} what="the magazines" />
+        <PlayButton play={play} setPlay={setPlay} what="the magazines" turn={on} onEnd={next} />
       </div>
       <div className="gd-shelf">
         {items.map((g, i) => (
@@ -34,7 +34,6 @@ export default function Magazines({ items, children }) {
               <Link className="hx-btn" href={`/blog/${g.slug}`} aria-label={`Read the guide: ${g.title}`}>
                 Read the guide <Icon name="arrowRight" size={18} />
               </Link>
-              {i === on && play ? <i key={on} className="gd-timer" onAnimationEnd={next} /> : null}
             </div>
             <div className="gd-cover">
               <div className="gd-back" inert={i !== on}>

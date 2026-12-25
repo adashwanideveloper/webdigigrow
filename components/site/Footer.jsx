@@ -93,9 +93,6 @@ export default function Footer() {
           <a className="ft-btn" href={`mailto:${business.email}`}>
             <Icon name="mail" size={20} /> {business.email}
           </a>
-          <p>
-            <Icon name="clock" size={17} /> {business.hoursLabel}
-          </p>
           <a className="ft-review" href={googleMapsLink()} target="_blank" rel="noopener noreferrer">
             <Icon name="google" size={17} />
             <span aria-hidden="true">

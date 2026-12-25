@@ -24,7 +24,8 @@ The owner disliked the technology style too (dark blue, light blue, yellow, blue
 | 14 | "Questions about website and app development" (FAQ) | Done, live since 25 December (Step 56) |
 | 15 | "Have a website or app in mind?" (contact form) | Done, live since 25 December (Step 57) |
 | 16 | Footer of every page | Done, live since 25 December (Step 58) |
-| 17 | Inner pages: services, solutions, cities, countries, about, contact, blog and the rest | Next, still in the old style |
+| 17 | Header, services menu and phone menu in the style of the footer; loading circles; no opening times | Done, live since 26 December (Step 59) |
+| 18 | Inner pages: services, solutions, cities, countries, about, contact, blog and the rest | Next, still in the old style |
 | after | The other home sections, footer, then inner pages, share image, PDF brochure | Old style |
 
 - **What the owner said:** the first version of step 1 (graphite, white, one vermilion accent, a calm studio photo) was "30 percent" good. They like the red and want everything bright and shining like oil pastel, high contrast, more realistic, with unique, logical, animated sections, and a logo with a less simple font.
@@ -53,10 +54,13 @@ The owner disliked the technology style too (dark blue, light blue, yellow, blue
 - **Questions, the gumball machine:** ten questions, each with its own ball (`Faqs.jsx`, `GumballMachine.jsx`, `styles/faqs.css`, pictures in `public/assets/img/home/faqs/`). Opening one turns the knob, shakes the machine and rolls its ball out. The list is plain `<details>` with the FAQ data for Google. It moves on by itself only above 1000px, so text never jumps on a phone. One photographed white ball, tinted in eight colours; the glass of the machine is really see-through.
 - **Contact, the letter:** the enquiry form is an airmail letter beside a red post box (`Contact.jsx`, `Letter.jsx`, `styles/letter.css`, pictures in `public/assets/img/home/contact/`). The stamp shows a picture of the chosen service. After a real send (`onSent` of `EnquiryForm`) the letter flies into the slot. Test the form only with the request blocked, so no fake enquiry reaches the inbox.
 - **Footer, the glossy sign:** bright red on every page (`components/site/Footer.jsx`, `FooterSign.jsx`, `styles/footer.css`, `public/assets/img/footer/wordmark.webp`). The big letters are the logo's own outlines, lit and given depth in Python; a light runs over them and the van of the town drives past. Phone, WhatsApp and email appear once. The yellow band on top hides itself on pages that have their own contact section (`main:has(...)`): add the class there when a new one is made. The line about AI photographs is gone.
+- **Header:** glossy red like the footer, logo on a white plate, yellow for the link under the mouse and the quote button (`Header.jsx`, `styles/site.css`). The van drives along the header and shows how far down the page one is (scroll-driven CSS; hidden where the browser cannot do it or motion is reduced). Menu icons use the service colours.
+- **No running lines, no opening times (26 December):** the owner does not want a line that runs along one side of anything. The clock of every section is a circle that fills up round its pause button (`PlayButton.jsx` with `turn` and `onEnd`, `.wd-ring` in `styles/homepage.css`, `--wait` in the section's own file). Never mention days or hours of work, also not in the data for Google; say "We usually reply the same working day".
+- **Names of CSS variables:** `@property` registers a name for the whole page. `--x` was registered as a number for one section and broke the header's highlight. Give registered variables their own prefix (`--pb-x`).
 - **All home sections are new.** `styles/homepage.css` holds only shared rules; the old photo folder `home/tech/` is gone.
 - **Photographs:** glossy, vivid advertising look, sharp from front to back. No people or hands, nothing empty or blurred, no invented lettering or brands. Give a changed photo a new file name, or Next.js keeps showing the old one.
 - **Names on screens:** placeholders only (XYZ, ABC, PQR, LMN), never real-sounding ones.
-- **If a deploy fails:** the live site keeps running the previous version. Check https://api.github.com/repos/userAshwani/webdigigrow/actions/runs, build a clean copy, and if that works run the deploy again with an empty commit (happened with Steps 46 and 49; both times the server stopped after about 90 seconds and the second run worked).
+- **If a deploy fails:** the live site keeps running the previous version. Check https://api.github.com/repos/userAshwani/webdigigrow/actions/runs, build a clean copy, and if that works run the deploy again with an empty commit (happened with Steps 46, 49 and 58). Cause found on 26 December: `timeout: 90s` in `.github/workflows/` is the limit for connecting over SSH, and the server sometimes does not answer in time. Good runs take about 40 seconds, failed ones stop at 91; nothing has run on the server then. Suggested to the owner: a second attempt inside the workflow.
 - **Also asked for:** no border on one side of a box, and no line in the footer saying that photographs are AI-generated (removed in Step 58).
 - **Files:** `components/home/Hero.jsx`, `HeroStage.jsx`, `HeroScreens.jsx`, `styles/hero.css`, `data/banners.js`, `lib/festivals.js`, `public/assets/img/home/hero/`.
 
@@ -191,7 +195,7 @@ The finished state is plain CSS. Motion only plays on top of it, inside `@media 
 | Play while on screen, rest when off screen | Add `data-live`; style with `.is-live` | `HomeMotion.jsx` (home page only) |
 | Fade in on arrival | Add `data-reveal` (`left`, `right`, `scale` or empty) and `--delay` | `components/site/RevealObserver.jsx` (all pages) |
 | Tie to scroll | `data-scene="pin"` or `"read"`, with `data-steps` if needed; use `--p` and `data-step` | `components/site/ScrollScenes.jsx` (all pages) |
-| Advance by itself, with pause | `useAuto()` plus a timer line, for example `<i className="tt-timer" onAnimationEnd={next} />` | `components/home/useAuto.js` |
+| Advance by itself, with pause | `useAuto()` plus `<PlayButton turn={on} onEnd={next} />` | `components/home/useAuto.js` |
 | Tilt with the mouse | `data-tilt`; use `--rx` and `--ry` | `HomeMotion.jsx` |
 
 `FirstPaint.jsx` adds the class `is-fresh` on a new visit only. It lets the browser lay out sections below the screen later, which halved the first paint on slow phones. It is left off for Back, reload and `#links`, because rough heights sent visitors to the wrong section. Do not make that rule permanent again.

@@ -27,8 +27,6 @@ export const business = {
 
   // Shown wherever a street address used to be.
   serviceAreaLabel: "Serving India & clients worldwide",
-  // Short form of the hours below, for the top contact strip.
-  hoursLabel: "Mon–Sat, 10 am – 7 pm IST",
   address: {
     locality: "New Delhi",
     region: "Delhi",
@@ -56,15 +54,6 @@ export const business = {
   // Shown on the site as a trust badge. Update when the profile changes.
   googleRating: 5.0,
   yearsInBusiness: 4,
-
-  hours: [
-    { day: "Monday", opens: "10:00", closes: "19:00" },
-    { day: "Tuesday", opens: "10:00", closes: "19:00" },
-    { day: "Wednesday", opens: "10:00", closes: "19:00" },
-    { day: "Thursday", opens: "10:00", closes: "19:00" },
-    { day: "Friday", opens: "10:00", closes: "19:00" },
-    { day: "Saturday", opens: "10:00", closes: "19:00" }
-  ],
 
   social: {
     facebook: "https://www.facebook.com/webdigigrow",

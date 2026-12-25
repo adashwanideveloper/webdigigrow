@@ -327,7 +327,7 @@ export default function LocationPage({ page, hub = false }) {
               </a>
             </div>
             <p className="hm-hero__call">
-              Prefer to talk? Call <a href={`tel:${business.phone}`}>{business.phoneDisplay}</a> · {business.hoursLabel}
+              Prefer to talk? Call <a href={`tel:${business.phone}`}>{business.phoneDisplay}</a>
             </p>
             <ul className="hm-hero__trust">
               <li>

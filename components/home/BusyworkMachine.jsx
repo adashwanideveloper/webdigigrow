@@ -105,11 +105,10 @@ export default function BusyworkMachine({ jobs, children }) {
                   </span>
                 </span>
               ))}
-              {i === on && play ? <i key={on} className="am-timer" onAnimationEnd={next} /> : null}
             </button>
           ))}
         </div>
-        <PlayButton play={play} setPlay={setPlay} what="the machine" />
+        <PlayButton play={play} setPlay={setPlay} what="the machine" turn={on} onEnd={next} />
       </div>
     </div>
   );

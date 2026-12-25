@@ -106,7 +106,7 @@ Costs and timelines depend on the number of pages, design depth, features and in
 
 ## Working with WebDigiGrow
 
-WebDigiGrow builds fast, SEO-ready business websites for companies across Delhi, New Delhi, Noida, Gurugram, Ghaziabad and Faridabad, and for clients across India. We start by understanding your business, plan structure and content with you, design and build on modern technology, and hand over full ownership of the domain, hosting and code. We are available by phone and WhatsApp, Monday to Saturday, and meet online or in person when a project needs it. Learn more on our [website development page](/website-development) or [contact us](/contact).
+WebDigiGrow builds fast, SEO-ready business websites for companies across Delhi, New Delhi, Noida, Gurugram, Ghaziabad and Faridabad, and for clients across India. We start by understanding your business, plan structure and content with you, design and build on modern technology, and hand over full ownership of the domain, hosting and code. We are available by phone and WhatsApp, and meet online or in person when a project needs it. Learn more on our [website development page](/website-development) or [contact us](/contact).
 
 ## Frequently asked questions
 

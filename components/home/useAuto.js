@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 // Shared by the tabs, strips and carousel on the home page. `seen` is true
 // while the element crosses the middle of the screen; `play` is the visitor's
-// choice. The clock is a CSS animation on a small line in the chosen button, so
+// choice. The clock is a circle round the pause button (PlayButton.jsx), so
 // hover and keyboard focus pause it in CSS, and its end calls next(). With
 // reduced motion the animation never runs, so nothing moves by itself.
 export default function useAuto(count) {

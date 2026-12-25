@@ -49,7 +49,7 @@ export default function NcrMap({ focus = "Delhi" }) {
         ))}
       </svg>
       <p>
-        <Icon name="clock" size={18} /> Open {business.hoursLabel}. Replies the same working day.
+        <Icon name="clock" size={18} /> We usually reply the same working day.
       </p>
     </div>
   );

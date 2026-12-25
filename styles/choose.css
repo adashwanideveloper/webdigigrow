@@ -5,6 +5,7 @@
    ========================================================================== */
 
 .ch {
+  --wait: 5.5s;
   --ink: #17181d;
   --go: cubic-bezier(0.2, 0.7, 0.2, 1);
   --b: #fff;
@@ -98,15 +99,6 @@
   font-weight: 550;
   line-height: 1.45;
   text-wrap: pretty;
-}
-
-.ch-timer {
-  position: absolute;
-  inset: auto 0 0;
-  height: 5px;
-  background: var(--on);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
 }
 
 .ch-actions {
@@ -261,19 +253,11 @@
     transition: opacity 0.25s 0.1s, visibility 0s;
   }
 
-  .is-seen .ch-answers .is-on > :not(.ch-timer) {
+  .is-seen .ch-answers .is-on > * {
     animation: hx-in 0.45s 0.18s var(--go) backwards;
   }
 
-  .ch-timer {
-    animation: hx-timer 5.5s linear forwards paused;
-  }
-
-  .is-seen .ch-timer {
-    animation-play-state: running;
-  }
-
-  .ch-box:has(.ch-answers:hover, .ch-place:hover, .ch-board :focus-visible) .ch-timer {
+  .ch-box:has(.ch-answers:hover, .ch-place:hover, .ch-board :focus-visible) .wd-ring {
     animation-play-state: paused;
   }
 }

@@ -88,7 +88,7 @@ export default function TimeZones({ zones, title = "Working hours, side by side"
       <div className="tz__head">
         <strong>{title}</strong>
         <span className="tz__india">
-          <i aria-hidden="true" /> Our team in India: {indiaNow === null ? "10:00–19:00 IST" : `${fmtHour(indiaNow)} IST now`}
+          <i aria-hidden="true" /> {indiaNow === null ? "Our team in India" : `Our team in India: ${fmtHour(indiaNow)} now`}
         </span>
       </div>
       <ul className="tz__legend" aria-hidden="true">

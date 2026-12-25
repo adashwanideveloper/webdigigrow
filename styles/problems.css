@@ -1,16 +1,17 @@
 /* ==========================================================================
    Problems and fixes on the home page (components/home/Problems.jsx,
-   BeforeAfter.jsx). pb-. --x is the handle: 1 shows the problem, 0 the fix.
+   BeforeAfter.jsx). pb-. --pb-x is the handle: 1 shows the problem, 0 the fix.
    It travels between the two columns of words, from --lo over --span.
    ========================================================================== */
 
-@property --x {
+@property --pb-x {
   syntax: "<number>";
   inherits: true;
   initial-value: 0.5;
 }
 
 .pb {
+  --wait: 6s;
   --ink: #17181d;
   --text: #45474f;
   --soft: #f4f3f1;
@@ -62,7 +63,7 @@
 .pb-stage {
   --lo: 27.5%;
   --span: 45%;
-  --at: calc(var(--lo) + var(--x) * var(--span));
+  --at: calc(var(--lo) + var(--pb-x) * var(--span));
   position: relative;
   display: grid;
   grid-template-columns: 27.5% minmax(0, 1fr) 27.5%;
@@ -332,15 +333,6 @@
   text-wrap: balance;
 }
 
-.pb-timer {
-  position: absolute;
-  inset: auto 0 0;
-  height: 4px;
-  background: var(--on);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-}
-
 .pb .wd-play {
   border-radius: 50%;
 }
@@ -395,30 +387,22 @@
     animation: hx-pop 0.5s 2.9s var(--go);
   }
 
-  .pb-timer {
-    animation: hx-timer 6s linear forwards paused;
-  }
-
-  .is-seen .pb-timer {
-    animation-play-state: running;
-  }
-
   /* Reading or tabbing into the words stops the clock. */
-  .pb-box:has(.pb-words:hover, .pb-stage :focus-visible) .pb-timer {
+  .pb-box:has(.pb-words:hover, .pb-stage :focus-visible) .wd-ring {
     animation-play-state: paused;
   }
 }
 
 @keyframes pb-sweep-0 {
-  0% { --x: var(--from); animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1); }
-  11%, 36% { --x: 1; animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
-  52%, 100% { --x: 0; }
+  0% { --pb-x: var(--from); animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1); }
+  11%, 36% { --pb-x: 1; animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+  52%, 100% { --pb-x: 0; }
 }
 
 @keyframes pb-sweep-1 {
-  0% { --x: var(--from); animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1); }
-  11%, 36% { --x: 1; animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
-  52%, 100% { --x: 0; }
+  0% { --pb-x: var(--from); animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1); }
+  11%, 36% { --pb-x: 1; animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+  52%, 100% { --pb-x: 0; }
 }
 
 @keyframes pb-fade {
