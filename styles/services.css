@@ -91,7 +91,7 @@
   border-radius: 18px;
   background: var(--c) var(--wall) var(--at) 50% / auto 100%;
   color: var(--on);
-  transition: flex-basis 0.8s var(--go);
+  transition: flex-basis 0.5s var(--go);
 }
 
 .sv-shelf > ul > .is-open {
@@ -192,7 +192,7 @@
   height: 100%;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.25s, visibility 0s 0.25s, content-visibility 0.8s allow-discrete;
+  transition: opacity 0.25s, visibility 0s 0.25s, content-visibility 0.5s allow-discrete;
 }
 
 /* A closed service is not laid out at all, which keeps phones fast. Its text
@@ -204,7 +204,7 @@ li:not(.is-open) > .sv-open {
 .is-open > .sv-open {
   opacity: 1;
   visibility: visible;
-  transition: opacity 0.5s 0.25s, visibility 0s;
+  transition: opacity 0.35s 0.15s, visibility 0s;
 }
 
 /* Always as wide as when open, so nothing moves while it slides. */
@@ -625,7 +625,7 @@ li:not(.is-open) > .sv-open {
 
 @media (prefers-reduced-motion: no-preference) {
   .sv-timer {
-    animation: hx-timer 8s linear forwards paused;
+    animation: hx-timer 5.6s linear forwards paused;
   }
 
   .is-seen .sv-timer {
@@ -638,51 +638,51 @@ li:not(.is-open) > .sv-open {
   }
 
   .is-seen .is-open .sv-copy > * {
-    animation: hx-in 0.6s 0.3s var(--go) backwards;
+    animation: hx-in 0.42s 0.21s var(--go) backwards;
   }
 
-  .is-seen .is-open .sv-copy > :nth-child(2) { animation-delay: 0.36s; }
-  .is-seen .is-open .sv-copy > :nth-child(4) { animation-delay: 0.8s; }
+  .is-seen .is-open .sv-copy > :nth-child(2) { animation-delay: 0.25s; }
+  .is-seen .is-open .sv-copy > :nth-child(4) { animation-delay: 0.56s; }
 
   .is-seen .is-open .sv-points {
     animation: none;
   }
 
   .is-seen .is-open .sv-points li {
-    animation: hx-in 0.5s calc(0.42s + var(--i) * 0.07s) var(--go) backwards;
+    animation: hx-in 0.35s calc(0.29s + var(--i) * 0.05s) var(--go) backwards;
   }
 
   .is-seen .is-open .sv-photo > div {
-    animation: sv-near 9s var(--go) backwards;
+    animation: sv-near 6.3s var(--go) backwards;
   }
 
   .is-seen .is-open .sv-time {
-    animation: hx-in 0.6s 0.7s var(--go) backwards;
+    animation: hx-in 0.42s 0.49s var(--go) backwards;
   }
 
   .is-seen .is-open .sv-tools li {
-    animation: hx-pop 0.5s calc(0.8s + var(--i) * 0.08s) var(--go) backwards;
+    animation: hx-pop 0.35s calc(0.56s + var(--i) * 0.06s) var(--go) backwards;
   }
 
   /* Software */
   .is-seen .is-open .hp-chat > span {
-    animation: hx-in 0.5s calc(1s + var(--i) * 0.9s) var(--go) backwards;
+    animation: hx-in 0.35s calc(0.7s + var(--i) * 0.63s) var(--go) backwards;
   }
 
   .is-seen .is-open .ss-fit .is-done {
-    animation: sv-ring 1.8s 0.9s var(--go) backwards;
+    animation: sv-ring 1.26s 0.63s var(--go) backwards;
   }
 
   .is-seen .is-open .ss-list span i {
-    animation: hx-pop 0.5s calc(1.1s + var(--i) * 0.8s) var(--go) backwards;
+    animation: hx-pop 0.35s calc(0.77s + var(--i) * 0.56s) var(--go) backwards;
   }
 
   .is-seen .is-open .ss-stock i::before {
-    animation: sv-level 1.1s calc(0.8s + var(--i) * 0.14s) var(--go) backwards;
+    animation: sv-level 0.77s calc(0.56s + var(--i) * 0.1s) var(--go) backwards;
   }
 
   .is-seen .is-open .ss-board > div > div > i {
-    animation: sv-rise 0.9s calc(0.8s + var(--i) * 0.12s) var(--go) backwards;
+    animation: sv-rise 0.63s calc(0.56s + var(--i) * 0.08s) var(--go) backwards;
   }
 }
 
@@ -786,12 +786,12 @@ li:not(.is-open) > .sv-open {
     display: grid;
     grid-template-rows: 0fr;
     height: auto;
-    transition: grid-template-rows 0.6s var(--go), opacity 0.3s, visibility 0s 0.6s, content-visibility 0.6s allow-discrete;
+    transition: grid-template-rows 0.4s var(--go), opacity 0.3s, visibility 0s 0.4s, content-visibility 0.4s allow-discrete;
   }
 
   .is-open > .sv-open {
     grid-template-rows: 1fr;
-    transition: grid-template-rows 0.6s var(--go), opacity 0.4s 0.1s, visibility 0s;
+    transition: grid-template-rows 0.4s var(--go), opacity 0.4s 0.1s, visibility 0s;
   }
 
   .sv-inner {

@@ -27,12 +27,12 @@ Pushing to `main` deploys to the VPS through `.github/workflows/deploy.yml`, and
 | `data/seo.js` | `pageMetadata()`: title, description, canonical, Open Graph and Twitter tags for a page. |
 | `data/structuredData.js` | Business JSON-LD. |
 | `components/site/` | Header, footer, contact dock, quote dialog, page shell. |
-| `components/home/` | The home page. `Hero.jsx` and `HeroStage.jsx` are the banners at the top (words in `data/banners.js`, dates of the Christmas and New Year banners in `lib/festivals.js`, styles in `styles/hero.css`). `Screens.jsx` draws the devices and software, `useAuto.js` is the clock behind the tabs, strips and carousel, `HomeMotion.jsx` starts and stops motion as sections enter and leave the screen, `FirstPaint.jsx` speeds up the first paint of a new visit. |
+| `components/home/` | The home page. `Hero.jsx` and `HeroStage.jsx` are the banners at the top (words in `data/banners.js`, dates of the Christmas and New Year banners in `lib/festivals.js`, styles in `styles/hero.css`). `useAuto.js` is the clock behind everything that moves on by itself, `HomeMotion.jsx` starts and stops motion as sections enter and leave the screen, `FirstPaint.jsx` speeds up the first paint of a new visit. |
 | `components/blocks/` | Reusable page sections. |
 | `components/site/ScrollScenes.jsx` | Scroll motion: writes `--p` (0 to 1) and `data-step` to elements marked `data-scene`; the CSS draws. |
 | `components/ui/` | Logo, icons, JSON-LD and small helpers. |
 | `app/actions/enquiry.js` | Server action that saves and emails enquiries. |
-| `styles/`, `app/globals.css` | Design tokens and section styles. `styles/homepage.css` (`wd-`) and `styles/home-screens.css` (`dv-`, `ui-`) load on the home page only. `styles/pastel.css` holds the colour fields of the inner pages (`tx tx--cobalt` and so on). |
+| `styles/`, `app/globals.css` | Design tokens and section styles. `styles/homepage.css` (`wd-`) and one file for each new section (`hero.css`, `services.css`, `automation.css`, `town.css`, `build.css`, `turntable.css`) load on the home page only. `styles/pastel.css` holds the colour fields of the inner pages (`tx tx--cobalt` and so on). |
 | `public/assets/img/home/tech/` | AI-generated photographs of the home page. |
 | `public/assets/img/tech/logos.svg` | Technology logos (Simple Icons, CC0), one symbol per logo. |
 | `public/assets/img/pastel/` | AI-generated photographs and texture tiles of the inner pages. |

@@ -327,7 +327,7 @@
   line-height: 1.25;
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.4s, color 0.4s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .hx-tabs b {
@@ -338,10 +338,10 @@
 .hx-tabs small {
   font-size: 13.5px;
   color: var(--text);
-  transition: color 0.4s;
+  transition: color 0.2s;
 }
 
-.hx-tabs > div > button:hover {
+.hx-tabs > div > button:not([aria-pressed="true"]):hover {
   background: #e6e4e0;
 }
 
@@ -1008,7 +1008,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .is-on .hx-front > * {
-    animation: hx-lift 0.8s calc(var(--k, 0) * 0.07s) var(--go) backwards;
+    animation: hx-lift 0.56s calc(var(--k, 0) * 0.05s) var(--go) backwards;
   }
 
   .hx-front > :nth-child(2) { --k: 1; }
@@ -1017,7 +1017,7 @@
   .hx-front > :nth-child(5) { --k: 4; }
 
   .is-on .hx-float {
-    animation: hx-arrive 0.9s calc(0.35s + var(--i) * 0.12s) var(--go) backwards;
+    animation: hx-arrive 0.63s calc(0.24s + var(--i) * 0.08s) var(--go) backwards;
   }
 
   .hx-float img {
@@ -1035,15 +1035,15 @@
   /* The new scene opens from the devices like a drop of paint. */
   .hx-scene.is-was ~ .hx-scene.is-on,
   .hx-scene.is-on:has(~ .is-was) {
-    animation: hx-open 1.25s cubic-bezier(0.5, 0, 0.15, 1) backwards;
+    animation: hx-open 0.75s cubic-bezier(0.5, 0, 0.15, 1) backwards;
   }
 
   .hx-scene.is-on .hx-shot {
-    animation: hx-near 9s linear both;
+    animation: hx-near 6.3s linear both;
   }
 
   .hx-timer {
-    animation: hx-timer 7.5s linear forwards paused;
+    animation: hx-timer 5.25s linear forwards paused;
   }
 
   .hx.is-seen .hx-timer {
@@ -1056,36 +1056,36 @@
 
   /* Software */
   .is-on .hs-web__page > div {
-    animation: hs-scroll 7s 0.9s ease-in-out both;
+    animation: hs-scroll 4.9s 0.63s ease-in-out both;
   }
 
   .is-on .hs-store > div:last-child > * {
-    animation: hx-in 0.6s calc(0.4s + var(--i, 0) * 0.12s) var(--go) backwards;
+    animation: hx-in 0.42s calc(0.28s + var(--i, 0) * 0.08s) var(--go) backwards;
   }
 
   .is-on .hs-crm .is-moving {
-    animation: hs-move 4.5s 1s var(--go) both;
+    animation: hs-move 3.15s 0.7s var(--go) both;
   }
 
   .is-on .hp-chat > span {
-    animation: hx-in 0.5s calc(0.8s + var(--i) * 0.9s) var(--go) backwards;
+    animation: hx-in 0.35s calc(0.56s + var(--i) * 0.63s) var(--go) backwards;
   }
 
   .is-on .hp-paid i {
-    animation: hx-pop 0.7s 1.2s var(--go) backwards;
+    animation: hx-pop 0.49s 0.84s var(--go) backwards;
   }
 
   .is-on .hp-food em {
-    animation: hx-press 2.4s 1.6s ease-in-out 2;
+    animation: hx-press 1.68s 1.12s ease-in-out 2;
   }
 
   .is-on .is-way {
     stroke-dasharray: 1;
-    animation: hx-way 5s 0.6s linear both;
+    animation: hx-way 3.5s 0.42s linear both;
   }
 
   .is-on .is-rider {
-    animation: hx-ride 5s 0.6s linear both;
+    animation: hx-ride 3.5s 0.42s linear both;
   }
 
   .is-on .is-new-year g g {

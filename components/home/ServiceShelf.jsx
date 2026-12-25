@@ -19,7 +19,7 @@ export default function ServiceShelf({ items }) {
       setTimeout(() => {
         const { top } = name.getBoundingClientRect();
         if (top < 70 || top > window.innerHeight * 0.6) name.scrollIntoView({ block: "start", behavior: "smooth" });
-      }, 620);
+      }, 420);
     }
   };
 

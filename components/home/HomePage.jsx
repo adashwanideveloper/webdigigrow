@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import "@/styles/home-screens.css";
 import "@/styles/homepage.css";
 import EnquiryForm from "@/components/common/EnquiryForm";
 import Automation from "@/components/home/Automation";
@@ -11,22 +10,7 @@ import Industries from "@/components/home/Industries";
 import LiveBuild from "@/components/home/LiveBuild";
 import Rail from "@/components/home/Rail";
 import Services from "@/components/home/Services";
-import {
-  ChatPhone,
-  ClinicPhone,
-  ClinicScreen,
-  CrmPhone,
-  CrmScreen,
-  DashPhone,
-  DashScreen,
-  FieldPhone,
-  FieldScreen,
-  FlowScreen,
-  Laptop,
-  StorePhone,
-  StoreScreen
-} from "@/components/home/Screens";
-import Tabs from "@/components/home/Tabs";
+import Systems from "@/components/home/Systems";
 import TechGrid from "@/components/home/TechGrid";
 import WorldMap from "@/components/home/WorldMap";
 import EnquiryFields from "@/components/site/EnquiryFields";
@@ -35,13 +19,13 @@ import JsonLd from "@/components/ui/JsonLd";
 import { blogPosts } from "@/data/blogPosts";
 import { business, googleMapsLink, whatsappLink } from "@/data/business";
 import { cities, cityPath } from "@/data/cities";
-import { buildOptions, challenges, chooseItems, costRows, delhiAreas, homeFaqs, products } from "@/data/home";
+import { buildOptions, challenges, chooseItems, costRows, delhiAreas, homeFaqs } from "@/data/home";
 import { INDIA_PATH, indiaCities, indiaCityPath } from "@/data/indiaCities";
 import { HUB_PATH, regionPath, regions } from "@/data/regions";
 import { tech, techGroups } from "@/data/tech";
 
 // The home page. Text and links: data/home.js. Styles: styles/homepage.css
-// (wd-) and styles/home-screens.css (the drawn devices and software).
+// (wd-).
 // Motion: HomeMotion.jsx, ScrollScenes.jsx and the small client components
 // imported above; everything is readable without any of them.
 
@@ -52,15 +36,6 @@ const guides = ["website-development-cost-india", "how-to-choose-software-develo
   .map((slug) => blogPosts.find((p) => p.slug === slug))
   .filter(Boolean);
 const guidePhotos = ["guide-cost", "guide-choose", "guide-maps"];
-
-const screens = {
-  crm: [CrmScreen, CrmPhone],
-  field: [FieldScreen, FieldPhone],
-  clinic: [ClinicScreen, ClinicPhone],
-  dash: [DashScreen, DashPhone],
-  store: [StoreScreen, StorePhone],
-  flow: [FlowScreen, ChatPhone]
-};
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -128,55 +103,7 @@ export default function HomePage() {
       <LiveBuild />
 
       {/* ---------- 7. Products ---------- */}
-      <section className="wd-sec is-cobalt" id="software">
-        <div className="container">
-          <Head
-            title={
-              <>
-                CRM, apps and dashboards <em>your team will open every day</em>
-              </>
-            }
-          >
-            <p>
-              Six systems businesses ask us for, built around how you work and linked to Tally, WhatsApp and your other tools. Names on
-              screen are examples.
-            </p>
-          </Head>
-          <Tabs
-            id="product"
-            label="Business software"
-            className="is-top"
-            tabs={products.map(({ key, name, icon }) => ({ key, name, icon }))}
-            panels={products.map((p) => {
-              const [Screen, Handset] = screens[p.key];
-              return (
-                <article key={p.key} className="wd-prod">
-                  <div>
-                    <h3>{p.title}</h3>
-                    <p>{p.text}</p>
-                    <ul className="wd-checks">
-                      {p.points.map((t, i) => (
-                        <li key={t} style={{ "--i": i }}>
-                          <Icon name="check" size={16} /> {t}
-                        </li>
-                      ))}
-                    </ul>
-                    <Link className="wd-btn" href={p.href}>
-                      {p.cta} <Icon name="arrowRight" size={18} />
-                    </Link>
-                  </div>
-                  <div className="wd-prod__art" aria-hidden="true">
-                    <Laptop>
-                      <Screen />
-                    </Laptop>
-                    <Handset />
-                  </div>
-                </article>
-              );
-            })}
-          />
-        </div>
-      </section>
+      <Systems />
 
       {/* ---------- 8. Problems and fixes ---------- */}
       <section className="wd-sec" id="problems">

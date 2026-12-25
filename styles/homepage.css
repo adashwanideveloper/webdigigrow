@@ -1,7 +1,7 @@
 /* ==========================================================================
    Home page (components/home/HomePage.jsx). Prefix wd-.
    One width, one section padding, one heading size, flat colours: deep ink,
-   cobalt, amber, pink and green. Drawn screens: styles/home-screens.css.
+   cobalt, amber, pink and green.
    ========================================================================== */
 
 .wd {
@@ -312,72 +312,7 @@
   opacity: 0.26;
 }
 
-/* ---------- Tabs (services and products) ---------- */
-
-.wd-tabs__list {
-  position: relative;
-}
-
-.wd-tabs__list button {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  overflow: hidden;
-  border: 0;
-  border-radius: 12px;
-  background: none;
-  color: var(--ink);
-  font-weight: 600;
-  line-height: 1.2;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 0.25s, color 0.25s;
-}
-
-.wd-tabs__icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: var(--t, #e6ecff);
-  color: var(--d, #1b3fc9);
-  transition: background-color 0.25s, color 0.25s;
-}
-
-.wd-tabs__list button[aria-selected="true"] {
-  background: var(--ink);
-  color: #fff;
-}
-
-.wd-tabs__list button[aria-selected="true"] .wd-tabs__icon {
-  background: var(--amber);
-  color: var(--ink);
-}
-
-.wd-tabs__panels {
-  display: grid;
-}
-
 /* Panels share one cell, so the height never changes. */
-.wd-tabs__panels > div {
-  grid-area: 1 / 1;
-  min-width: 0;
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.3s, transform 0.5s var(--go), visibility 0s 0.3s;
-}
-
-.wd-tabs__panels > .is-on {
-  visibility: visible;
-  opacity: 1;
-  transform: none;
-  transition-delay: 0s;
-}
-
 .wd-timer {
   position: absolute;
   inset: auto 0 0;
@@ -387,134 +322,11 @@
   transform-origin: 0 50%;
 }
 
-.wd-checks {
-  display: grid;
-  gap: 11px 24px;
-}
-
-.wd-checks li {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  line-height: 1.4;
-  color: var(--ink);
-}
-
-.wd-checks svg {
-  flex: none;
-  width: 22px;
-  height: 22px;
-  padding: 4px;
-  border-radius: 6px;
-  background: #daf4e8;
-  color: var(--green);
-}
-
 .wd-mono {
   display: inline-grid;
   place-items: center;
   font-weight: 800;
   letter-spacing: -0.04em;
-}
-
-/* ---------- 7. Products ---------- */
-
-.is-top .wd-tabs__bar {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 40px;
-}
-
-.is-top .wd-tabs__list {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(max-content, 1fr);
-  flex: 1;
-  gap: 4px;
-  min-width: 0;
-  padding: 6px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  border-radius: 16px;
-  background: #1431b8;
-}
-
-.is-top .wd-tabs__list button {
-  justify-content: center;
-  padding: 7px 12px 7px 7px;
-  color: #fff;
-  white-space: nowrap;
-}
-
-.is-top .wd-tabs__icon {
-  width: 34px;
-  height: 34px;
-  background: none;
-  color: inherit;
-}
-
-.is-top .wd-tabs__list button:hover {
-  background: var(--cobalt);
-}
-
-.is-top .wd-tabs__list button[aria-selected="true"] {
-  background: var(--ink);
-}
-
-.is-top .wd-play {
-  width: 60px;
-  height: auto;
-  border-radius: 16px;
-  background: #1431b8;
-  box-shadow: none;
-  color: #fff;
-}
-
-.is-top .wd-play:hover {
-  background: var(--ink);
-}
-
-.wd-prod {
-  display: grid;
-  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
-  gap: 32px 56px;
-  align-items: center;
-}
-
-.wd-prod h3 {
-  font-size: clamp(25px, 2.35vw, 33px);
-  line-height: 1.12;
-  letter-spacing: -0.035em;
-}
-
-.wd-prod h3 + p {
-  padding: 14px 0 22px;
-  font-size: 17px;
-}
-
-.wd-prod .wd-checks li {
-  color: #fff;
-}
-
-.wd-prod .wd-checks svg {
-  background: var(--ink);
-  color: #4fe0a4;
-}
-
-.wd-prod .wd-btn {
-  margin-top: 28px;
-}
-
-.wd-prod__art {
-  position: relative;
-  padding: 0 11% 0 4.6%;
-}
-
-.wd-prod__art .dv-phone {
-  position: absolute;
-  right: 0;
-  bottom: -4%;
-  width: 21.5%;
 }
 
 /* ---------- 8. Problems and fixes ---------- */
@@ -1689,13 +1501,12 @@ a.wd-map__label:hover {
    Everything above is the finished state; this only plays on top of it. */
 
 @media (prefers-reduced-motion: no-preference) {
-  .wd-rail > ul,
-  .wd-tabs__list {
+  .wd-rail > ul {
     scroll-behavior: smooth;
   }
 
   .wd-timer {
-    animation: wd-timer 7s linear forwards paused;
+    animation: wd-timer 5.5s linear forwards paused;
   }
 
   .is-seen .wd-timer {
@@ -1703,24 +1514,11 @@ a.wd-map__label:hover {
   }
 
   /* Reading, pointing at or tabbing into the content stops the clock. */
-  .wd-tabs:has(.wd-tabs__panels:hover, :focus-visible:not(.wd-play)) .wd-timer,
   .wd-rail:has(ul:hover, :focus-visible:not(.wd-play)) .wd-timer {
     animation-play-state: paused;
   }
 
   /* Panels */
-  .is-live .wd-checks li {
-    animation: wd-in 0.5s calc(0.12s + var(--i) * 0.07s) var(--go) backwards;
-  }
-
-  .is-live .dv-laptop {
-    animation: wd-rise 0.7s var(--go) backwards;
-  }
-
-  .is-live > .wd-prod .dv-phone {
-    animation: wd-rise 0.8s 0.2s var(--go) backwards;
-  }
-
   /* AI: cards arrive, pulses travel through the chip */
   /* Technology: a wave of colour crosses the board */
   .wd-tech.is-live[data-filter="all"]:not(:hover) li:not(.wd-tech__more) {
@@ -1762,14 +1560,6 @@ a.wd-map__label:hover {
 
 @keyframes wd-timer {
   to { transform: scaleX(1); }
-}
-
-@keyframes wd-rise {
-  from { opacity: 0; transform: translateY(46px); }
-}
-
-@keyframes wd-in {
-  from { opacity: 0; transform: translateX(-14px); }
 }
 
 @keyframes wd-pop {
@@ -1827,9 +1617,6 @@ a.wd-map__label:hover {
     grid-column: span 6;
   }
 
-  .is-top .wd-tabs__list button {
-    padding-right: 18px;
-  }
 }
 
 @media (max-width: 1080px) {
@@ -1843,14 +1630,6 @@ a.wd-map__label:hover {
   }
 
   /* The tab list becomes one row that scrolls sideways. */
-  .wd-prod {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .wd-prod .wd-checks {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .wd-fix {
     flex-basis: calc((100% - 20px) / 2);
   }
@@ -1975,29 +1754,6 @@ a.wd-map__label:hover {
   }
 
   /* On phones the dashboard and the phone carry the picture. */
-  .wd-prod .wd-checks {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
-
-  .wd-prod .wd-btn {
-    width: 100%;
-  }
-
-  .wd-prod__art {
-    padding: 0 12% 0 5%;
-  }
-
-  .wd-prod__art .dv-phone {
-    width: 29%;
-    border-radius: 18px;
-    padding: 4px;
-  }
-
-  .wd-prod__art .dv-phone .dv-screen {
-    border-radius: 14px;
-  }
-
   .wd-fix {
     flex-basis: 88%;
     padding: 0 20px 22px;
@@ -2193,18 +1949,7 @@ a.wd-map__label:hover {
 /* Laptops with a short screen. */
 /* Without JavaScript nothing can be switched, so every panel is shown. */
 @media (scripting: none) {
-  .wd-tabs__panels {
-    gap: 20px;
-  }
-
-  .wd-tabs__panels > div {
-    grid-area: auto;
-    visibility: visible;
-    opacity: 1;
-    transform: none;
-  }
-
-  .wd :is(.wd-tabs__bar, .wd-play, .wd-filters, .wd-rail__bar) {
+  .wd :is(.wd-play, .wd-filters, .wd-rail__bar) {
     display: none;
   }
 }

@@ -9,7 +9,7 @@
   --ink: #17181d;
   --soft: #f4f3f1;
   --go: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --ride: 1.7s cubic-bezier(0.55, 0, 0.2, 1);
+  --ride: 1.19s cubic-bezier(0.55, 0, 0.2, 1);
   padding-bottom: clamp(36px, 3.6vw, 58px);
   overflow: clip;
   background: #fff;
@@ -235,7 +235,7 @@
   visibility: visible;
   opacity: 1;
   transform: none;
-  transition: opacity 0.5s 0.55s, transform 0.7s 0.55s var(--go), visibility 0s 0.55s;
+  transition: opacity 0.35s 0.35s, transform 0.5s 0.35s var(--go), visibility 0s 0.35s;
 }
 
 .wd .tw h3 {
@@ -309,7 +309,7 @@
   color: var(--ink);
   font: inherit;
   cursor: pointer;
-  transition: background-color 0.4s, color 0.4s, transform 0.3s var(--go);
+  transition: background-color 0.2s, color 0.2s, transform 0.3s var(--go);
 }
 
 .tw-stops > div > button:hover {
@@ -324,7 +324,7 @@
   border-radius: 50%;
   background: var(--c);
   color: var(--on);
-  transition: background-color 0.4s, color 0.4s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .tw-stops b {
@@ -366,11 +366,11 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .tw-stage {
-    transition: background-color 1.4s 0.2s, color 0.8s 0.4s;
+    transition: background-color 0.98s 0.14s, color 0.56s 0.28s;
   }
 
   .tw-sky.is-new {
-    animation: tw-dawn 1.3s 0.2s backwards;
+    animation: tw-dawn 0.91s 0.14s backwards;
   }
 
   .tw-clouds,
@@ -385,27 +385,27 @@
   }
 
   .tw-street p {
-    transition: opacity 0.3s, transform 0.6s var(--go);
+    transition: opacity 0.21s, transform 0.42s var(--go);
   }
 
   .tw-street .is-on p {
-    transition-delay: 1.9s;
+    transition-delay: 1.33s;
   }
 
   .is-seen .tw-van {
-    animation: tw-drive 1.9s ease-in-out both;
+    animation: tw-drive 1.33s ease-in-out both;
   }
 
   .is-seen .tw-van > div {
-    animation: tw-bump 0.24s ease-in-out 7 alternate;
+    animation: tw-bump 0.17s ease-in-out 7 alternate;
   }
 
   .is-seen .tw-van img + img {
-    animation: tw-wheel 1.9s cubic-bezier(0.4, 0, 0.3, 1) both;
+    animation: tw-wheel 1.33s cubic-bezier(0.4, 0, 0.3, 1) both;
   }
 
   .tw-timer {
-    animation: hx-timer 7.5s linear forwards paused;
+    animation: hx-timer 5.25s linear forwards paused;
   }
 
   .is-seen .tw-timer {

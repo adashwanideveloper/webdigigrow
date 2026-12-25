@@ -320,7 +320,7 @@
   line-height: 1.25;
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.35s, color 0.35s, transform 0.3s var(--go);
+  transition: background-color 0.2s, color 0.2s, transform 0.3s var(--go);
 }
 
 .am-jobs > div > button:hover {
@@ -357,7 +357,7 @@
   font-size: 14px;
   font-weight: 500;
   color: #45474f;
-  transition: color 0.35s;
+  transition: color 0.2s;
 }
 
 .am-jobs > div > [aria-pressed="true"] {
@@ -402,11 +402,11 @@
   padding-top: 26px;
 }
 
-/* ---------- Motion: one job takes 8 seconds ---------- */
+/* ---------- Motion: one job takes 5.6 seconds ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
   .am-timer {
-    animation: hx-timer 8s linear forwards paused;
+    animation: hx-timer 5.6s linear forwards paused;
   }
 
   .is-seen .am-timer {
@@ -414,36 +414,36 @@
   }
 
   .is-seen .am-belt {
-    animation: am-roll 1.6s linear infinite;
+    animation: am-roll 1.12s linear infinite;
   }
 
   .is-seen .is-in > .am-thing {
-    animation: am-in 2.3s linear both;
+    animation: am-in 1.61s linear both;
   }
 
   .is-seen .is-out > .am-thing {
-    animation: am-out 1.9s 4.9s cubic-bezier(0.3, 0.5, 0.5, 1) both;
+    animation: am-out 1.33s 3.43s cubic-bezier(0.3, 0.5, 0.5, 1) both;
   }
 
   .is-seen .am-label.is-in {
-    animation: am-show 8s var(--go) both;
+    animation: am-show 5.6s var(--go) both;
   }
 
   .is-seen .am-label.is-out {
-    animation: hx-in 0.6s 5.9s var(--go) backwards;
+    animation: hx-in 0.42s 4.13s var(--go) backwards;
   }
 
   .is-seen .am-screen li {
-    animation: am-step 0.5s calc(2.3s + var(--i) * 0.85s) var(--go) backwards;
+    animation: am-step 0.35s calc(1.61s + var(--i) * 0.59s) var(--go) backwards;
   }
 
   .is-seen .am-screen li i {
-    animation: hx-pop 0.5s calc(2.7s + var(--i) * 0.85s) var(--go) backwards;
+    animation: hx-pop 0.35s calc(1.89s + var(--i) * 0.59s) var(--go) backwards;
   }
 
   /* It looks at what comes, blinks, and looks after what goes. */
   .is-seen .am-eyes {
-    animation: am-look 8s ease-in-out both;
+    animation: am-look 5.6s ease-in-out both;
   }
 
   .is-seen .am-eyes i {
@@ -451,7 +451,7 @@
   }
 
   .is-seen .am-lamp {
-    animation: am-lamp 0.7s 1.7s ease-in-out 6 alternate;
+    animation: am-lamp 0.49s 1.19s ease-in-out 6 alternate;
   }
 
   .is-seen .am-puffs i {
