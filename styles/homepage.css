@@ -223,172 +223,6 @@
 
 /* ---------- 13. Places ---------- */
 
-.wd-map {
-  position: relative;
-  max-width: 1010px;
-  margin: 0 auto;
-}
-
-.wd-map svg {
-  width: 100%;
-  overflow: visible;
-}
-
-.wd-map__land {
-  fill: none;
-  stroke: #46549f;
-  stroke-width: 1.35;
-  stroke-linecap: round;
-}
-
-.wd-map__arc {
-  fill: none;
-  stroke: var(--amber);
-  stroke-width: 0.55;
-  stroke-dasharray: 1;
-}
-
-.wd-map__pulse {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 1.1;
-  stroke-linecap: round;
-  stroke-dasharray: 0.05 1.2;
-  stroke-dashoffset: 0.05;
-}
-
-.wd-map__pin {
-  fill: #fff;
-}
-
-.wd-map__hub {
-  fill: var(--amber);
-}
-
-.wd-map__ring {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 0.4;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.wd-map__ring.is-hub {
-  stroke: var(--amber);
-}
-
-.wd-map__label {
-  position: absolute;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  padding: 6px 11px;
-  border-radius: 9px;
-  background: var(--ink-card);
-  box-shadow: inset 0 0 0 1px var(--ink-line);
-  font-size: 15px;
-  line-height: 1.3;
-  white-space: nowrap;
-  color: #fff;
-  transform: translate(-50%, calc(-100% - 14px));
-}
-
-.wd-map__label small {
-  font-size: 14px;
-  color: var(--pale);
-}
-
-.wd-map__label.is-below {
-  transform: translate(-50%, 14px);
-}
-
-.wd-map__label.is-left {
-  transform: translate(calc(-100% - 14px), -50%);
-}
-
-.wd-map__label.is-hub {
-  align-items: center;
-  background: var(--amber);
-  box-shadow: none;
-  font-weight: 650;
-  color: var(--ink);
-  transform: translate(-12px, calc(-100% - 16px));
-}
-
-a.wd-map__label:hover {
-  background: var(--blue);
-}
-
-.wd-where__lists {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 6px;
-}
-
-.wd-where__lists > div {
-  padding: 22px 26px 24px;
-  border-radius: 18px;
-  background: var(--ink-card);
-  box-shadow: inset 0 0 0 1px var(--ink-line);
-}
-
-.wd-where__lists h3 {
-  padding-bottom: 10px;
-  font-size: 21px;
-}
-
-.wd-where__lists ul {
-  display: grid;
-  gap: 3px;
-  font-size: 16px;
-}
-
-.wd-where__lists li a {
-  color: var(--pale);
-}
-
-.wd-where__lists li a:hover {
-  color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.wd-where__lists .wd-go {
-  margin-top: 12px;
-}
-
-.wd-where__areas {
-  display: grid;
-  grid-template-columns: minmax(0, 0.72fr) repeat(3, minmax(0, 1fr));
-  gap: 14px 32px;
-  margin-top: 16px;
-  padding: 20px 26px 22px;
-  border-radius: 18px;
-  box-shadow: inset 0 0 0 1px var(--ink-line);
-  font-size: 15px;
-}
-
-.wd-where__areas h3 {
-  display: flex;
-  gap: 9px;
-  font-size: 19px;
-  line-height: 1.25;
-}
-
-.wd-where__areas h3 svg {
-  flex: none;
-  color: var(--amber);
-}
-
-.wd-where__areas b {
-  display: block;
-  font-size: 16px;
-  font-weight: 650;
-  color: #fff;
-}
-
 /* ---------- 14. Guides ---------- */
 
 .wd-guides {
@@ -760,18 +594,6 @@ a.wd-map__label:hover {
    Everything above is the finished state; this only plays on top of it. */
 
 @media (prefers-reduced-motion: no-preference) {
-  .is-live .wd-map__arc {
-    animation: wd-draw 1.4s calc(0.3s + var(--i) * 0.2s) ease-out backwards;
-  }
-
-  .is-live .wd-map__pulse {
-    animation: wd-pulse-map 3.8s calc(1.6s + var(--i) * 0.6s) linear infinite;
-  }
-
-  .is-live .wd-map__ring {
-    animation: wd-ping 2.6s calc(var(--i, 0) * 0.35s) ease-out infinite;
-  }
-
   /* Photos drift a little slower than the page. */
   @supports (animation-timeline: view()) {
     .wd-contact__bg {
@@ -838,25 +660,6 @@ a.wd-map__label:hover {
 }
 
 @media (max-width: 900px) {
-  .wd-where__lists {
-    grid-template-columns: minmax(0, 1fr);
-    margin-top: 28px;
-  }
-
-  .wd-where__lists ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 3px 24px;
-  }
-
-  .wd-where__areas {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px 24px;
-  }
-
-  .wd-where__areas h3 {
-    grid-column: 1 / -1;
-  }
-
   .wd-guides {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -867,15 +670,6 @@ a.wd-map__label:hover {
 
   .wd-guides article:not(:first-child) {
     min-height: 220px;
-  }
-
-  .wd-map__label {
-    padding: 4px 8px;
-    font-size: 14px;
-  }
-
-  .wd-map__label small {
-    display: none;
   }
 }
 
@@ -893,25 +687,7 @@ a.wd-map__label:hover {
     font-size: 17px;
   }
 
-  .wd-where__lists > div,
-  .wd-where__areas {
-    padding-inline: 20px;
-  }
-
-  .wd-where__areas {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .wd-where__lists ul {
-    grid-template-columns: minmax(0, 1fr);
-    font-size: 15px;
-  }
-
   /* Each project becomes a card. */
-
-  .wd-map {
-    margin: 26px -4px 0;
-  }
 
   .wd-guides article:not(:first-child) {
     grid-template-columns: minmax(0, 1fr);

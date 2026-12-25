@@ -12,19 +12,16 @@ import HomeMotion from "@/components/home/HomeMotion";
 import Industries from "@/components/home/Industries";
 import LiveBuild from "@/components/home/LiveBuild";
 import Services from "@/components/home/Services";
+import Places from "@/components/home/Places";
 import Problems from "@/components/home/Problems";
 import Systems from "@/components/home/Systems";
 import Technology from "@/components/home/Technology";
-import WorldMap from "@/components/home/WorldMap";
 import EnquiryFields from "@/components/site/EnquiryFields";
 import Icon from "@/components/ui/Icon";
 import JsonLd from "@/components/ui/JsonLd";
 import { blogPosts } from "@/data/blogPosts";
 import { business, whatsappLink } from "@/data/business";
-import { cities, cityPath } from "@/data/cities";
-import { delhiAreas, homeFaqs } from "@/data/home";
-import { INDIA_PATH, indiaCities, indiaCityPath } from "@/data/indiaCities";
-import { HUB_PATH, regionPath, regions } from "@/data/regions";
+import { homeFaqs } from "@/data/home";
 
 // The home page. Text and links: data/home.js. Styles: styles/homepage.css
 // (wd-).
@@ -104,65 +101,7 @@ export default function HomePage() {
       <Cost />
 
       {/* ---------- 13. Places ---------- */}
-      <section className="wd-sec is-ink wd-where" id="where-we-work">
-        <div className="container">
-          <Head
-            title={
-              <>
-                Based in Delhi, <em>working across India and abroad</em>
-              </>
-            }
-          >
-            <p>One contact, weekly previews and everything in writing, whether you are in Wazirpur or in London.</p>
-          </Head>
-          <WorldMap />
-          <div className="wd-where__lists">
-            <div data-reveal>
-              <h3>Delhi NCR</h3>
-              <ul>
-                {cities.map((c) => (
-                  <li key={c.slug}>
-                    <Link href={cityPath(c.slug)}>Website development in {c.name}</Link>
-                  </li>
-                ))}
-              </ul>
-              <Go href={cityPath("delhi")}>What Delhi businesses ask for</Go>
-            </div>
-            <div data-reveal style={{ "--delay": "90ms" }}>
-              <h3>Across India</h3>
-              <ul>
-                {indiaCities.map((c) => (
-                  <li key={c.slug}>
-                    <Link href={indiaCityPath(c.slug)}>Website and app development in {c.name}</Link>
-                  </li>
-                ))}
-              </ul>
-              <Go href={INDIA_PATH}>All of India</Go>
-            </div>
-            <div data-reveal style={{ "--delay": "180ms" }}>
-              <h3>Worldwide</h3>
-              <ul>
-                {regions.map((r) => (
-                  <li key={r.slug}>
-                    <Link href={regionPath(r.slug)}>Web and app development for {r.name}</Link>
-                  </li>
-                ))}
-              </ul>
-              <Go href={HUB_PATH}>How we work with clients abroad</Go>
-            </div>
-          </div>
-          <div className="wd-where__areas" data-reveal>
-            <h3>
-              <Icon name="mapPin" size={22} /> In Delhi we cover
-            </h3>
-            {delhiAreas.map((g) => (
-              <p key={g.title}>
-                <b>{g.title}</b> {g.areas.join(", ")}
-              </p>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Places />
 
       {/* ---------- 14. Guides ---------- */}
       <section className="wd-sec" id="guides">
